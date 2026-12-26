@@ -92,7 +92,7 @@ export function PulseRadarHero({
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* ── Left: editorial ──────────────────────── */}
-          <div className="max-w-xl">
+          <div className="max-w-[380px]l">
             <motion.p
               {...entrance}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}

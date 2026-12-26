@@ -97,7 +97,7 @@ export const ui = {
     ctaPrimary: { en: '▶ Run Live', 'zh-tw': '▶ 立即 Run 起來', es: '▶ Run en vivo' } as T,
     ctaSecondary: { en: 'Play Demo', 'zh-tw': '搶先 Play 看看', es: 'Play Demo' } as T,
     runPlaybook: { en: 'Run Playbook →', 'zh-tw': '一鍵 Run 起來 →', es: 'Run Playbook →' } as T,
-    openOriginal: { en: 'Original ↗', 'zh-tw': '原始來源 ↗', es: 'Original ↗' } as T,
+    openOriginal: { en: 'Original', 'zh-tw': '原始來源', es: 'Original' } as T,
     legendLabel: { en: 'Live platforms', 'zh-tw': '即時平台', es: 'Plataformas en vivo' } as T,
   },
   marquee: {
@@ -202,7 +202,7 @@ export const ui = {
     open: { en: 'Open signal search', 'zh-tw': '開啟訊號搜尋', es: 'Abrir búsqueda de señales' } as T,
   },
   drawer: {
-    openOriginal: { en: 'Open Original Source ↗', 'zh-tw': '開啟原始來源 ↗', es: 'Abrir fuente original ↗' } as T,
+    openOriginal: { en: 'Open Original Source', 'zh-tw': '開啟原始來源', es: 'Abrir fuente original' } as T,
     copyPrompt: { en: 'Copy Prompt', 'zh-tw': '複製指令', es: 'Copiar prompt' } as T,
     copied: { en: 'Copied', 'zh-tw': '已複製', es: 'Copiado' } as T,
     openIn: { en: 'Open in', 'zh-tw': '在以下工具開啟', es: 'Abrir en' } as T,
