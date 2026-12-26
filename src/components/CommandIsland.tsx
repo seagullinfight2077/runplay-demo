@@ -1,22 +1,25 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Sparkles, Search, X, CornerDownLeft, Clock } from 'lucide-react'
+import { Sparkles, Search, X, CornerDownLeft } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
-import type { Lang, T } from '../i18n'
-import { exhibits, categoryMap, searchTags } from '../data'
-import type { Exhibit } from '../data'
+import type { Lang } from '../i18n'
+import {
+  sourceColors,
+  localTitle,
+  localSummary,
+  formatMetric,
+} from '../data'
+import type { LiveItem } from '../data'
 
-const LANGS: Lang[] = ['en', 'zh-tw', 'es']
 const ISLAND_SPRING = { type: 'spring' as const, stiffness: 380, damping: 32, mass: 0.8 }
-
-/* ── Fuzzy matching across EN / ZH-TW / ES ─────────────────────── */
+const LANGS: Lang[] = ['en', 'zh-tw', 'es']
 
 const norm = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
-    .replace(/[·•→:：,，、。.!?()「」"“”'’/\\-]+/g, ' ')
+    .replace(/[·•→:：,，、。.!?()「」"""''/\\-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 
@@ -28,61 +31,44 @@ function editDistanceAtMostOne(a: string, b: string) {
   let j = 0
   let edits = 0
   while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) {
-      i++
-      j++
-      continue
-    }
+    if (a[i] === b[j]) { i++; j++; continue }
     if (++edits > 1) return false
     if (a.length > b.length) i++
     else if (b.length > a.length) j++
-    else {
-      i++
-      j++
-    }
+    else { i++; j++ }
   }
   return edits + (a.length - i) + (b.length - j) <= 1
 }
 
 interface Indexed {
-  exhibit: Exhibit
+  item: LiveItem
   title: string
   hay: string
   words: string[]
 }
 
-const all = (t: T) => LANGS.map(l => t[l]).join(' ')
-
-const index: Indexed[] = exhibits.map(e => {
-  const title = norm(`${all(e.title)} ${all(e.tabTitle)}`)
-  const hay = norm(
-    [
-      all(e.title),
-      all(e.tabTitle),
-      all(e.summary),
-      all(e.timeSaved),
-      all(e.difficulty),
-      all(categoryMap[e.category]),
-      e.tools,
-      ...e.steps.map(all),
-      searchTags[e.id] ? all(searchTags[e.id]) : '',
-    ].join(' '),
-  )
-  return { exhibit: e, title, hay, words: Array.from(new Set(hay.split(' '))) }
-})
+function buildIndex(items: LiveItem[]): Indexed[] {
+  return items.map(item => {
+    const titles = LANGS.map(l => item.title_i18n[l] ?? '').join(' ') + ' ' + item.title
+    const summaries = LANGS.map(l => item.summary[l] ?? '').join(' ')
+    const title = norm(titles)
+    const hay = norm(
+      [titles, summaries, item.source, item.category, item.author, item.tags.join(' ')].join(' '),
+    )
+    return { item, title, hay, words: Array.from(new Set(hay.split(' '))) }
+  })
+}
 
 function scoreToken(it: Indexed, tok: string): number {
   if (it.title.includes(tok)) return 4
   if (it.hay.includes(tok)) return 3
   if (isCJK(tok)) {
-    // Character-overlap fallback for Chinese phrasing (e.g. 「整理帳單」 vs 「帳單整理」)
     const chars = Array.from(new Set(Array.from(tok)))
     const hits = chars.filter(c => it.hay.includes(c)).length
     const ratio = hits / chars.length
     return ratio >= 0.6 ? 2 * ratio : 0
   }
   if (tok.length >= 4) {
-    // Typo tolerance: whole word or word prefix within one edit
     for (const w of it.words) {
       if (
         editDistanceAtMostOne(tok, w) ||
@@ -96,9 +82,9 @@ function scoreToken(it: Indexed, tok: string): number {
   return 0
 }
 
-function search(query: string): Exhibit[] {
+function searchItems(index: Indexed[], query: string): LiveItem[] {
   const toks = norm(query).split(' ').filter(Boolean)
-  if (toks.length === 0) return exhibits
+  if (toks.length === 0) return index.map(i => i.item)
   return index
     .map(it => {
       let total = 0
@@ -107,24 +93,22 @@ function search(query: string): Exhibit[] {
         if (s === 0) return null
         total += s
       }
-      return { e: it.exhibit, total }
+      return { item: it.item, total }
     })
-    .filter((r): r is { e: Exhibit; total: number } => r !== null)
+    .filter((r): r is { item: LiveItem; total: number } => r !== null)
     .sort((a, b) => b.total - a.total)
-    .map(r => r.e)
+    .map(r => r.item)
 }
 
-/* ── Component ──────────────────────────────────────────────────── */
-
 export function CommandIsland({
+  items,
   hidden,
   onSelect,
   onOpenChange,
 }: {
-  /** True while the Drawer is present (incl. its exit animation). */
+  items: LiveItem[]
   hidden: boolean
-  onSelect: (e: Exhibit) => void
-  /** Lets App share its scroll lock + background inert management. */
+  onSelect: (item: LiveItem) => void
   onOpenChange: (open: boolean) => void
 }) {
   const { lang } = useLang()
@@ -132,7 +116,6 @@ export function CommandIsland({
   const uid = useId()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [chip, setChip] = useState<number | null>(null)
   const [activeIdx, setActiveIdx] = useState(0)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -140,24 +123,18 @@ export function CommandIsland({
   const listRef = useRef<HTMLUListElement>(null)
   const [isMac] = useState(() => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform))
 
-  const results = useMemo(() => {
-    if (chip !== null && !query.trim()) {
-      const ids = ui.island.chips[chip].ids
-      return ids.map(id => exhibits.find(e => e.id === id)).filter((e): e is Exhibit => !!e)
-    }
-    return search(query)
-  }, [query, chip])
+  const index = useMemo(() => buildIndex(items), [items])
+
+  const results = useMemo(() => searchItems(index, query), [index, query])
 
   const active = Math.min(activeIdx, Math.max(results.length - 1, 0))
 
-  // Element focused before the island opened; restored on close.
   const returnFocus = useRef<HTMLElement | null>(null)
 
   const openIsland = useCallback(() => {
     const el = document.activeElement
     returnFocus.current = el instanceof HTMLElement && el !== document.body ? el : null
     setQuery('')
-    setChip(null)
     setActiveIdx(0)
     setOpen(true)
   }, [])
@@ -166,7 +143,6 @@ export function CommandIsland({
     setOpen(false)
     const target = returnFocus.current
     returnFocus.current = null
-    // rAF: wait for App to drop `inert` from the page before moving focus back.
     if (restoreFocus) {
       requestAnimationFrame(() => {
         const el = target && target.isConnected ? target : triggerRef.current
@@ -175,20 +151,17 @@ export function CommandIsland({
     }
   }, [])
 
-  // Share open state with App (scroll lock + inert background)
   useEffect(() => {
     onOpenChange(open)
   }, [open, onOpenChange])
 
-  // After a pick opens the Drawer, return focus to the pill once the Drawer closes.
-  // `hidden` stays true until the Drawer's exit animation completes, so this never races it.
   const restoreAfterDrawer = useRef(false)
   const afterDrawerFocus = useRef<HTMLElement | null>(null)
-  const choose = (e: Exhibit) => {
+  const choose = (item: LiveItem) => {
     restoreAfterDrawer.current = true
     afterDrawerFocus.current = returnFocus.current
     close(false)
-    onSelect(e)
+    onSelect(item)
   }
 
   useEffect(() => {
@@ -203,16 +176,12 @@ export function CommandIsland({
     return () => cancelAnimationFrame(id)
   }, [hidden])
 
-  // Global ⌘K / Ctrl+K
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
         if (e.isComposing || e.keyCode === 229) return
         if (hidden) return
-        if (e.repeat) {
-          e.preventDefault()
-          return
-        }
+        if (e.repeat) { e.preventDefault(); return }
         e.preventDefault()
         if (open) close()
         else openIsland()
@@ -222,26 +191,26 @@ export function CommandIsland({
     return () => window.removeEventListener('keydown', onKey)
   }, [hidden, open, close, openIsland])
 
-  // Auto-focus the search field once the island has opened
   useEffect(() => {
     if (!open) return
     const id = requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
     return () => cancelAnimationFrame(id)
   }, [open])
 
-  // Close if the Drawer opens underneath
   useEffect(() => {
     if (hidden && open) setOpen(false)
   }, [hidden, open])
 
-  // Mobile keyboards: track the visual viewport so the panel sits above the keyboard
+  useEffect(() => {
+    const handler = () => { if (!hidden) openIsland() }
+    window.addEventListener('runplay:search', handler)
+    return () => window.removeEventListener('runplay:search', handler)
+  }, [hidden, openIsland])
+
   const [vv, setVv] = useState<{ inset: number; maxH: number } | null>(null)
   useEffect(() => {
     const view = window.visualViewport
-    if (!open || !view) {
-      setVv(null)
-      return
-    }
+    if (!open || !view) { setVv(null); return }
     const update = () => {
       const inset = Math.max(0, window.innerHeight - (view.height + view.offsetTop))
       setVv({ inset, maxH: Math.max(220, view.height - 40) })
@@ -255,7 +224,6 @@ export function CommandIsland({
     }
   }, [open])
 
-  // Keep the active option in view
   useEffect(() => {
     if (!open) return
     listRef.current?.querySelector<HTMLElement>(`[data-idx="${active}"]`)?.scrollIntoView({ block: 'nearest' })
@@ -263,25 +231,23 @@ export function CommandIsland({
 
   const onPanelKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Escape') {
-      if (e.nativeEvent.isComposing || e.keyCode === 229) return // IME candidate cancel, not a close
+      if (e.nativeEvent.isComposing || e.keyCode === 229) return
       e.preventDefault()
       e.stopPropagation()
       close()
       return
     }
-    if (e.key === 'Tab') {
-      // Focus trap
-      const nodes = panelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')
-      if (!nodes || nodes.length === 0) return
-      const first = nodes[0]
-      const last = nodes[nodes.length - 1]
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        first.focus()
-      }
+    if (e.key !== 'Tab' || !panelRef.current) return
+    const nodes = panelRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')
+    if (!nodes || nodes.length === 0) return
+    const first = nodes[0]
+    const last = nodes[nodes.length - 1]
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
     }
   }
 
@@ -394,7 +360,6 @@ export function CommandIsland({
                   autoComplete="off"
                   onChange={e => {
                     setQuery(e.target.value)
-                    setChip(null)
                     setActiveIdx(0)
                   }}
                   onKeyDown={onInputKeyDown}
@@ -416,35 +381,6 @@ export function CommandIsland({
                 )}
               </div>
 
-              {/* Intent chips (collapsed once the user types, so results stay visible above the keyboard) */}
-              {!query.trim() && (
-                <div role="group" aria-label={tx(ui.island.intents, lang)} className="flex flex-wrap gap-2 px-4 pt-3">
-                  {ui.island.chips.map((c, i) => {
-                    const on = chip === i && !query.trim()
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => {
-                          setQuery('')
-                          setChip(on ? null : i)
-                          setActiveIdx(0)
-                          inputRef.current?.focus()
-                        }}
-                        className={`min-h-11 cursor-pointer rounded-full border px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
-                          on
-                            ? 'border-[rgba(0,113,227,0.35)] bg-[rgba(0,113,227,0.08)] text-accent-ink'
-                            : 'border-black/[0.08] bg-white text-ink hover:bg-studio'
-                        }`}
-                      >
-                        {tx(c.label, lang)}
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-
               {/* Results */}
               <div className="flex items-center justify-between px-4 pt-3 pb-1.5 text-[12px] font-medium text-ink-2">
                 <span id={`${listId}-label`}>{tx(ui.island.results, lang)}</span>
@@ -457,7 +393,6 @@ export function CommandIsland({
                 id={listId}
                 role="listbox"
                 aria-labelledby={`${listId}-label`}
-                data-lenis-prevent
                 className="soft-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-2"
               >
                 {results.length === 0 && (
@@ -465,38 +400,38 @@ export function CommandIsland({
                     {tx(ui.island.noResults, lang)}
                   </li>
                 )}
-                {results.map((e, i) => {
+                {results.map((item, i) => {
                   const sel = i === active
+                  const color = sourceColors[item.source]
                   return (
                     <li
-                      key={e.id}
+                      key={item.id}
                       id={optId(i)}
                       data-idx={i}
                       role="option"
                       aria-selected={sel}
                       onPointerMove={() => i !== active && setActiveIdx(i)}
-                      onClick={() => choose(e)}
+                      onClick={() => choose(item)}
                       className={`flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors ${
                         sel ? 'bg-studio ring-1 ring-[rgba(0,113,227,0.22)]' : ''
                       }`}
                     >
-                      <img
-                        src={e.cover}
-                        alt=""
-                        width={64}
-                        height={40}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-10 w-16 shrink-0 rounded-lg object-cover ring-1 ring-black/[0.05]"
-                      />
+                      <span
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                        style={{ backgroundColor: `${color}10` }}
+                      >
+                        <span
+                          className="h-3 w-3 rounded-full"
+                          style={{ backgroundColor: color }}
+                          aria-hidden="true"
+                        />
+                      </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[14px] font-semibold text-ink">{tx(e.title, lang)}</span>
+                        <span className="block truncate text-[14px] font-semibold text-ink">{localTitle(item, lang)}</span>
                         <span className="mt-0.5 flex items-center gap-2 text-[12px] text-ink-2">
-                          <span className="inline-flex shrink-0 items-center gap-1 text-accent-ink">
-                            <Clock size={11} aria-hidden="true" />
-                            {tx(e.timeSaved, lang)}
-                          </span>
-                          <span className="min-w-0 truncate">{e.tools}</span>
+                          <span className="shrink-0 font-medium">{item.source}</span>
+                          <span className="shrink-0 font-mono">{formatMetric(item)}</span>
+                          <span className="min-w-0 truncate">{localSummary(item, lang)}</span>
                         </span>
                       </span>
                       <CornerDownLeft

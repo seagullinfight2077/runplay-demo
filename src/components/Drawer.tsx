@@ -1,12 +1,22 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Copy, Check, Download, ArrowUpRight, RotateCcw, Sparkles } from 'lucide-react'
-import { useLang, tx, ui, resolveDefault } from '../i18n'
-import type { Exhibit, WorkflowEdits } from '../data'
-import { copyText } from '../clipboard'
-import { categoryMap, fillPrompt } from '../data'
+import { X, Copy, Check, Download, ArrowUpRight, RotateCcw, Flame } from 'lucide-react'
+import { useLang, tx, ui } from '../i18n'
+import {
+  sourceColors,
+  categoryI18n,
+  localTitle,
+  localSummary,
+  formatMetric,
+  isValidUrl,
+  isEnriched,
+  fillPrompt,
+  generatePendingPrompt,
+} from '../data'
+import type { LiveItem, Category } from '../data'
+import type { Lang } from '../i18n'
 import { PromptView } from './PromptView'
-import { validateInputs, errorMessage, errorToast } from '../validation'
+import { copyText } from '../clipboard'
 
 const MAX_URL = 2048
 
@@ -20,50 +30,50 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
 
 function yamlStr(s: string) {
-  // JSON strings are valid YAML double-quoted scalars
   return JSON.stringify(s.replace(/\s+/g, ' ').trim())
 }
 
 export function Drawer({
-  exhibit,
+  item,
   onClose,
   onExitComplete,
-  edits: allEdits,
-  onEdit,
-  onResetEdits,
-  fromStudio,
 }: {
-  exhibit: Exhibit | null
+  item: LiveItem | null
   onClose: () => void
   onExitComplete: () => void
-  edits: WorkflowEdits
-  onEdit: (id: number, key: string, value: string) => void
-  onResetEdits: (id: number) => void
-  fromStudio: boolean
 }) {
   const { lang } = useLang()
   const [copied, setCopied] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
-  const [showMissing, setShowMissing] = useState(false)
+  const [vars, setVars] = useState<Record<string, string>>({})
+  const [goal, setGoal] = useState('')
   const panelRef = useRef<HTMLDivElement>(null)
   const copiedTimer = useRef<number | undefined>(undefined)
   const toastTimer = useRef<number | undefined>(undefined)
-  const lastExhibit = useRef<Exhibit | null>(null)
+  const lastItem = useRef<LiveItem | null>(null)
 
-  if (exhibit) lastExhibit.current = exhibit
-  const ex = exhibit ?? lastExhibit.current
+  if (item) lastItem.current = item
+  const it = item ?? lastItem.current
 
-  const edits = (ex && allEdits[ex.id]) || {}
+  const enriched = it ? isEnriched(it) : false
 
-  // Reset transient UI whenever a new exhibit opens (edits live in App)
   useEffect(() => {
-    if (!exhibit) return
+    if (!item) return
     setCopied(false)
     setToast(null)
-    setShowMissing(false)
+    setGoal('')
     clearTimeout(copiedTimer.current)
     clearTimeout(toastTimer.current)
-  }, [exhibit])
+    if (isEnriched(item)) {
+      const defaults: Record<string, string> = {}
+      for (const v of item.remixVariables) {
+        defaults[v.key] = v.defaultValue[lang] ?? v.defaultValue.en ?? ''
+      }
+      setVars(defaults)
+    } else {
+      setVars({})
+    }
+  }, [item, lang])
 
   useEffect(
     () => () => {
@@ -73,12 +83,11 @@ export function Drawer({
     [],
   )
 
-  // Escape + focus trap + initial focus
   useEffect(() => {
-    if (!exhibit) return
+    if (!item) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (e.isComposing || e.keyCode === 229) return // IME candidate cancel, not a close
+        if (e.isComposing || e.keyCode === 229) return
         e.preventDefault()
         onClose()
         return
@@ -110,7 +119,7 @@ export function Drawer({
       window.removeEventListener('keydown', onKey)
       cancelAnimationFrame(raf)
     }
-  }, [exhibit, onClose])
+  }, [item, onClose])
 
   const flash = (msg: string) => {
     setToast(msg)
@@ -118,25 +127,16 @@ export function Drawer({
     toastTimer.current = window.setTimeout(() => setToast(null), 3800)
   }
 
-  const vars: Record<string, string> = ex
-    ? Object.fromEntries(ex.inputs.map(i => [i.key, edits[i.key] ?? resolveDefault(i.defaultValue, lang)]))
-    : {}
-  const errors = ex ? validateInputs(ex.inputs, vars) : {}
-  const invalidKeys = Object.keys(errors)
-  const promptText = ex ? fillPrompt(tx(ex.prompt, lang), vars) : ''
-
-  const guardMissing = () => {
-    if (invalidKeys.length === 0) return false
-    setShowMissing(true)
-    flash(errorToast(errors, lang))
-    const field = panelRef.current?.querySelector<HTMLInputElement>(`#drawer-${invalidKeys[0]}`)
-    field?.focus({ preventScroll: true })
-    field?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-    return true
-  }
+  const promptText = useMemo(() => {
+    if (!it) return ''
+    if (enriched) {
+      const template = it.remixPrompt[lang] ?? it.remixPrompt.en ?? ''
+      return fillPrompt(template, vars)
+    }
+    return generatePendingPrompt(it, lang, goal)
+  }, [it, enriched, vars, goal, lang])
 
   const handleCopy = async () => {
-    if (guardMissing()) return
     try {
       await copyText(promptText)
       setCopied(true)
@@ -148,14 +148,11 @@ export function Drawer({
   }
 
   const handleOpenIn = (tool: (typeof tools)[number]) => {
-    if (guardMissing()) return
     const fullUrl = `${tool.url}?${tool.param}=${encodeURIComponent(promptText)}`
     if (fullUrl.length <= MAX_URL) {
       window.open(fullUrl, '_blank', 'noopener,noreferrer')
       return
     }
-    // Too long for a URL: start the clipboard copy FIRST (while this document still
-    // has focus + user activation), then open the tool clean.
     const copying = copyText(promptText)
     window.open(tool.url, '_blank', 'noopener,noreferrer')
     copying.then(
@@ -165,38 +162,32 @@ export function Drawer({
   }
 
   const handleDownloadSkill = () => {
-    if (!ex || guardMissing()) return
-    const slug = tx(ex.title, 'en')
+    if (!it) return
+    const idSuffix = it.id.slice(-6)
+    const slug = localTitle(it, 'en')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 64)
-    const params = ex.inputs.map(i => `- **${tx(i.label, lang)}** (\`${i.key}\`): ${vars[i.key]}`).join('\n')
-    const steps = ex.steps.map((s, i) => `${i + 1}. ${tx(s, lang)}`).join('\n')
+      .slice(0, 57)
+      .replace(/-+$/, '')
+      + '-' + idSuffix
     const content = `---
-name: ${slug}
-description: ${yamlStr(tx(ex.summary, lang))}
+name: ${yamlStr(slug)}
+description: ${yamlStr(localSummary(it, lang))}
 metadata:
-  source: "RunPlay"
-  id: "${ex.id}"
-  category: ${yamlStr(tx(categoryMap[ex.category], 'en'))}
-  tools: ${yamlStr(ex.tools)}
-  verified: "${ex.verified}"
-  difficulty: ${yamlStr(tx(ex.difficulty, 'en'))}
-  language: "${lang}"
+  source: ${yamlStr(it.source)}
+  id: ${yamlStr(it.id)}
+  category: ${yamlStr(it.category)}
+  author: ${yamlStr(it.author)}
+  url: ${yamlStr(it.url)}
+  language: ${yamlStr(lang)}
 ---
 
-# ${tx(ex.title, lang)}
+# ${localTitle(it, lang)}
 
-${tx(ex.overview, lang)}
+> **Source metadata (review before running in an agent):**
+> ${it.source} · ${it.author} · ${localSummary(it, lang)}
 
-## Workflow
-
-${steps}
-
-## Parameters
-
-${params}
+---
 
 ## Prompt
 
@@ -215,16 +206,21 @@ ${promptText}
   }
 
   const handleReset = () => {
-    if (ex) onResetEdits(ex.id)
-    setShowMissing(false)
+    if (!it) return
+    if (enriched) {
+      const defaults: Record<string, string> = {}
+      for (const v of it.remixVariables) {
+        defaults[v.key] = v.defaultValue[lang] ?? v.defaultValue.en ?? ''
+      }
+      setVars(defaults)
+    }
+    setGoal('')
   }
-
-  const hasStudioEdits = fromStudio && Object.keys(edits).length > 0
 
   return (
     <>
       <AnimatePresence onExitComplete={onExitComplete}>
-        {exhibit && ex && (
+        {item && it && (
           <>
             <motion.div
               key="backdrop"
@@ -248,12 +244,16 @@ ${promptText}
               role="dialog"
               aria-modal="true"
               aria-labelledby="drawer-title"
-              data-lenis-prevent
             >
               {/* Sticky top bar */}
               <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-black/[0.06] bg-white/85 px-4 backdrop-blur-xl md:px-6">
-                <span className="truncate text-[13px] font-medium text-ink-2">
-                  {tx(categoryMap[ex.category], lang)} · {tx(ex.runtime, lang)}
+                <span className="flex items-center gap-2 truncate text-[13px] font-medium text-ink-2">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: sourceColors[it.source] }}
+                    aria-hidden="true"
+                  />
+                  {it.source} · {tx(categoryI18n[it.category as Category], lang)}
                 </span>
                 <button
                   type="button"
@@ -267,105 +267,83 @@ ${promptText}
               </div>
 
               <div className="px-4 pt-4 pb-10 md:px-6 md:pt-5">
-                {/* Cover */}
-                <div className="overflow-hidden rounded-[20px] border border-black/[0.05] bg-studio">
-                  <img src={ex.cover} alt="" width={1280} height={800} className="aspect-[16/9] w-full object-cover" />
-                </div>
-
-                {/* Title */}
-                <div className="mt-6">
+                {/* Title + meta */}
+                <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-studio px-2.5 py-1 text-[12px] font-medium text-ink">
-                      {tx(categoryMap[ex.category], lang)}
+                    <SourceBadge source={it.source} />
+                    <span className="rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 font-mono text-[12px] font-medium tabular-nums text-accent-ink">
+                      {formatMetric(it)}
                     </span>
-                    <span className="rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 text-[12px] font-medium text-accent-ink">
-                      {tx(ex.timeSaved, lang)}
-                    </span>
+                    <HeatPill score={it.heatScore} />
+                    {!enriched && (
+                      <span className="rounded-full bg-studio px-2.5 py-1 text-[11px] font-medium text-ink-2">
+                        PENDING
+                      </span>
+                    )}
                   </div>
-                  <h2 id="drawer-title" className="mt-3 text-balance text-[26px] font-semibold leading-tight tracking-[-0.025em] text-ink md:text-[30px]">
-                    {tx(ex.title, lang)}
+                  <h2 id="drawer-title" className="mt-4 text-balance text-[26px] font-semibold leading-tight tracking-[-0.025em] text-ink md:text-[30px]">
+                    {localTitle(it, lang)}
                   </h2>
-                  <p className="mt-3 text-pretty text-[16px] leading-relaxed text-ink-2">{tx(ex.overview, lang)}</p>
+                  <p className="mt-3 text-pretty text-[16px] leading-relaxed text-ink-2">{localSummary(it, lang)}</p>
                 </div>
 
                 {/* Meta grid */}
                 <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-black/[0.06] bg-black/[0.06] sm:grid-cols-4">
                   {[
-                    { label: ui.drawer.toolStack, value: ex.tools },
-                    { label: ui.drawer.runtime, value: tx(ex.runtime, lang) },
-                    { label: ui.drawer.verified, value: ex.verified },
-                    { label: ui.drawer.difficulty, value: tx(ex.difficulty, lang) },
-                  ].map((c, i) => (
-                    <div key={i} className="min-w-0 bg-studio px-4 py-3">
+                    { label: ui.drawer.source, value: it.source },
+                    { label: ui.drawer.author, value: it.author },
+                    { label: ui.drawer.heat, value: String(it.heatScore) },
+                    { label: ui.drawer.published, value: it.publishedAt.slice(0, 10) },
+                  ].map((c, ci) => (
+                    <div key={ci} className="min-w-0 bg-studio px-4 py-3">
                       <dt className="text-[12px] text-ink-2">{tx(c.label, lang)}</dt>
                       <dd className="mt-0.5 text-[13px] font-medium leading-snug text-ink [overflow-wrap:anywhere]">{c.value}</dd>
                     </div>
                   ))}
                 </dl>
 
-                {/* Parameters */}
-                <div className="mt-8">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{tx(ui.drawer.parameters, lang)}</h3>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="-mr-2 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-accent-ink transition-colors hover:bg-[rgba(0,113,227,0.08)] focus-visible:outline-2 focus-visible:outline-accent"
-                    >
-                      <RotateCcw size={13} aria-hidden="true" />
-                      {tx(ui.drawer.reset, lang)}
-                    </button>
+                {/* Tags */}
+                {it.tags.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {it.tags.map(tag => (
+                      <span key={tag} className="rounded-full bg-studio px-2.5 py-1 text-[11px] font-medium text-ink-2">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                  {hasStudioEdits && (
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-accent-ink">
-                      <Sparkles size={13} aria-hidden="true" />
-                      {tx(ui.drawer.fromStudio, lang)}
-                    </p>
-                  )}
-                  <div className="mt-4 space-y-4">
-                    {ex.inputs.map(inp => {
-                      const id = `drawer-${inp.key}`
-                      const err = showMissing ? errors[inp.key] : undefined
-                      const invalid = !!err
-                      return (
-                        <div key={id}>
-                          <label htmlFor={id} className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 text-[13px] font-medium text-ink">
-                            {tx(inp.label, lang)}
-                            {err && (
-                              <span id={`${id}-err`} className="text-[12px] font-medium text-[#B3261E]">
-                                {errorMessage(err, lang)}
-                              </span>
-                            )}
-                          </label>
-                          <input
-                            id={id}
-                            type="text"
-                            value={vars[inp.key]}
-                            aria-invalid={invalid || undefined}
-                            aria-describedby={err ? `${id}-err` : undefined}
-                            spellCheck={false}
-                            onChange={e => onEdit(ex.id, inp.key, e.target.value)}
-                            className={`h-12 w-full rounded-xl border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] focus:ring-4 md:text-[15px] ${
-                              invalid
-                                ? 'border-[#B3261E] focus:ring-[#B3261E]/15'
-                                : 'border-black/[0.12] hover:border-black/20 focus:border-accent focus:ring-accent/25'
-                            }`}
-                          />
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
+                )}
 
-                {/* Prompt preview */}
-                <div className="mt-8">
-                  <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{tx(ui.drawer.generatedPrompt, lang)}</h3>
-                  <div
-                    className="soft-scroll mt-3 max-h-64 overflow-y-auto overscroll-contain whitespace-pre-wrap rounded-2xl border border-black/[0.06] bg-studio p-4 text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere] md:p-5"
-                    data-lenis-prevent
+                {/* Original link */}
+                {isValidUrl(it.url) && (
+                  <a
+                    href={it.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-black/[0.1] px-5 text-[14px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
                   >
-                    <PromptView template={tx(ex.prompt, lang)} vars={vars} />
-                  </div>
+                    {tx(ui.drawer.openOriginal, lang)}
+                    <ArrowUpRight size={14} className="text-ink-2" aria-hidden="true" />
+                  </a>
+                )}
+
+                {/* Remix / Pending section */}
+                <div className="mt-8">
+                  {enriched ? (
+                    <EnrichedSection
+                      item={it}
+                      vars={vars}
+                      setVars={setVars}
+                      onReset={handleReset}
+                      lang={lang}
+                    />
+                  ) : (
+                    <PendingSection
+                      goal={goal}
+                      setGoal={setGoal}
+                      promptText={promptText}
+                      lang={lang}
+                    />
+                  )}
                 </div>
 
                 {/* Actions */}
@@ -435,5 +413,138 @@ ${promptText}
         )}
       </AnimatePresence>
     </>
+  )
+}
+
+function EnrichedSection({
+  item,
+  vars,
+  setVars,
+  onReset,
+  lang,
+}: {
+  item: LiveItem
+  vars: Record<string, string>
+  setVars: (v: Record<string, string>) => void
+  onReset: () => void
+  lang: Lang
+}) {
+  return (
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
+          {tx(ui.drawer.remixEngine, lang)}
+        </h3>
+        <button
+          type="button"
+          onClick={onReset}
+          className="-mr-2 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-accent-ink transition-colors hover:bg-[rgba(0,113,227,0.08)] focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <RotateCcw size={13} aria-hidden="true" />
+          {tx(ui.drawer.reset, lang)}
+        </button>
+      </div>
+      <p className="mt-1 text-[13px] text-ink-2">{tx(ui.drawer.customize, lang)}</p>
+
+      <div className="mt-4 space-y-4">
+        {item.remixVariables.map(rv => {
+          const id = `drawer-${rv.key}`
+          return (
+            <div key={rv.key}>
+              <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium text-ink">
+                {rv.label[lang] ?? rv.label.en ?? rv.key}
+              </label>
+              <input
+                id={id}
+                type="text"
+                value={vars[rv.key] ?? ''}
+                spellCheck={false}
+                onChange={e =>
+                  setVars({ ...vars, [rv.key]: e.target.value })
+                }
+                className="h-12 w-full rounded-xl border border-black/[0.12] bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] hover:border-black/20 focus:border-accent focus:ring-4 focus:ring-accent/25 md:text-[15px]"
+              />
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Prompt preview */}
+      <div className="mt-6">
+        <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{tx(ui.drawer.promptPreview, lang)}</h3>
+        <div className="soft-scroll mt-3 max-h-64 overflow-y-auto overscroll-contain whitespace-pre-wrap rounded-2xl border border-black/[0.06] bg-studio p-4 text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere] md:p-5">
+          <PromptView
+            template={item.remixPrompt[lang] ?? item.remixPrompt.en ?? ''}
+            vars={vars}
+          />
+        </div>
+      </div>
+    </>
+  )
+}
+
+function PendingSection({
+  goal,
+  setGoal,
+  promptText,
+  lang,
+}: {
+  goal: string
+  setGoal: (g: string) => void
+  promptText: string
+  lang: Lang
+}) {
+  return (
+    <>
+      <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{tx(ui.drawer.pendingTitle, lang)}</h3>
+      <p className="mt-1 text-[13px] text-ink-2">{tx(ui.drawer.pendingHint, lang)}</p>
+
+      <div className="mt-4">
+        <label htmlFor="drawer-goal" className="mb-1.5 block text-[13px] font-medium text-ink">
+          {tx(ui.drawer.goalLabel, lang)}
+        </label>
+        <input
+          id="drawer-goal"
+          type="text"
+          value={goal}
+          spellCheck={false}
+          placeholder={tx(ui.drawer.goalPlaceholder, lang)}
+          onChange={e => setGoal(e.target.value)}
+          className="h-12 w-full rounded-xl border border-black/[0.12] bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink-2 hover:border-black/20 focus:border-accent focus:ring-4 focus:ring-accent/25 md:text-[15px]"
+        />
+      </div>
+
+      <div className="mt-6">
+        <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{tx(ui.drawer.promptPreview, lang)}</h3>
+        <div className="soft-scroll mt-3 max-h-64 overflow-y-auto overscroll-contain whitespace-pre-wrap rounded-2xl border border-black/[0.06] bg-studio p-4 text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere] md:p-5">
+          {promptText}
+        </div>
+      </div>
+    </>
+  )
+}
+
+function SourceBadge({ source }: { source: string }) {
+  const color = sourceColors[source as keyof typeof sourceColors] ?? '#6E6E73'
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium text-white" style={{ backgroundColor: color }}>
+      <span className="h-1.5 w-1.5 rounded-full bg-white/60" aria-hidden="true" />
+      {source}
+    </span>
+  )
+}
+
+function HeatPill({ score }: { score: number }) {
+  const bg =
+    score >= 80
+      ? 'bg-[rgba(239,68,68,0.10)] text-[#DC2626]'
+      : score >= 50
+        ? 'bg-[rgba(245,158,11,0.10)] text-[#D97706]'
+        : 'bg-[rgba(0,113,227,0.08)] text-accent-ink'
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums ${bg}`}>
+      <Flame size={12} aria-hidden="true" />
+      {score}
+    </span>
   )
 }

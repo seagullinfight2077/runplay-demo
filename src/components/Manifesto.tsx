@@ -20,7 +20,7 @@ export function SiteFooter() {
 function StandardStrip({ lang }: { lang: Lang }) {
   const reduce = useReducedMotion()
   return (
-    <section id="standard" className="px-4 pb-24 md:px-6 md:pb-32">
+    <section id="manifesto" className="px-4 pb-24 md:px-6 md:pb-32">
       <div className="mx-auto max-w-[1200px]">
         <div className="max-w-2xl">
           <p className="text-[15px] font-semibold text-accent-ink">{tx(ui.manifesto.eyebrow, lang)}</p>
