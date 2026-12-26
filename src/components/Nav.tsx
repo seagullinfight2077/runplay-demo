@@ -1,81 +1,89 @@
 import { motion } from 'framer-motion'
 import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
+import { Emblem } from './Logo'
 
-const langs: { code: Lang; label: string }[] = [
-  { code: 'en', label: 'EN' },
-  { code: 'zh-tw', label: '繁中' },
-  { code: 'es', label: 'ES' },
+export const langs: { code: Lang; label: string; name: string }[] = [
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'zh-tw', label: '繁中', name: '繁體中文' },
+  { code: 'es', label: 'ES', name: 'Español' },
 ]
 
-export function Nav({ onScrollToTop }: { onScrollToTop: () => void }) {
+const links = [
+  { href: '#studio', label: ui.nav.studio },
+  { href: '#workflows', label: ui.nav.workflows },
+  { href: '#standard', label: ui.nav.standard },
+]
+
+export function Nav({ onScrollToTop, onNavigate }: { onScrollToTop: () => void; onNavigate: (hash: string) => void }) {
   const { lang, setLang } = useLang()
 
   return (
-    <header className="fixed top-4 left-1/2 z-50 -translate-x-1/2">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
       <nav
-        className="flex items-center gap-2 md:gap-4 rounded-full px-3 md:px-5 py-2 w-max max-w-[calc(100vw-24px)] whitespace-nowrap"
-        style={{
-          background: 'rgba(17,17,20,0.78)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(255,255,255,0.09)',
-        }}
+        aria-label={tx(ui.aria.primaryNav, lang)}
+        className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 md:h-16 md:px-6"
       >
-        {/* Logo */}
         <a
           href="#"
-          className="flex items-center gap-1.5 shrink-0 min-h-[44px]"
+          className="flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           aria-label={tx(ui.aria.home, lang)}
           onClick={e => {
             e.preventDefault()
             onScrollToTop()
           }}
         >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-            <rect x="3" y="3" width="13" height="18" rx="2" stroke="#F4F3EE" strokeWidth="1.5" />
-            <rect x="8" y="7" width="5" height="1" rx="0.5" fill="#9A9890" />
-            <rect x="8" y="10" width="5" height="1" rx="0.5" fill="#9A9890" />
-            <circle cx="18" cy="6" r="3" fill="#FF4D1C" />
-          </svg>
-          <span className="hidden sm:inline text-sm font-medium tracking-tight text-bone">
-            RunPlay
-          </span>
+          <Emblem size={26} />
+          <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">RunPlay</span>
         </a>
 
-        {/* Links */}
-        <div className="flex items-center gap-2 md:gap-4 text-[11px] md:text-sm">
-          <a href="#gallery" className="text-muted hover:text-bone transition-colors min-h-[44px] flex items-center">
-            {tx(ui.nav.index, lang)}
-          </a>
-          <a href="#stage" className="text-muted hover:text-bone transition-colors min-h-[44px] flex items-center">
-            {tx(ui.nav.stage, lang)}
-          </a>
-          <a href="#method" className="text-muted hover:text-bone transition-colors min-h-[44px] flex items-center">
-            {tx(ui.nav.method, lang)}
-          </a>
-        </div>
-
-        {/* Language switcher */}
-        <div className="flex items-center gap-0.5 ml-1 md:ml-2 rounded-full p-0.5" style={{ background: 'rgba(255,255,255,0.04)' }}>
-          {langs.map(l => (
-            <button
-              key={l.code}
-              onClick={() => setLang(l.code)}
-              className="relative px-2 py-1 min-h-[44px] min-w-[40px] text-[10px] md:text-xs rounded-full transition-colors cursor-pointer flex items-center justify-center"
-              style={{ color: lang === l.code ? '#F4F3EE' : '#9A9890' }}
-            >
-              {lang === l.code && (
-                <motion.div
-                  layoutId="lang-pill"
-                  className="absolute inset-0 rounded-full"
-                  style={{ background: 'rgba(255,255,255,0.1)' }}
-                  transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
-                />
-              )}
-              <span className="relative z-10">{l.label}</span>
-            </button>
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map(l => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                onClick={e => {
+                  e.preventDefault()
+                  onNavigate(l.href)
+                }}
+                className="flex min-h-[44px] items-center rounded-full px-4 text-sm text-ink/80 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                {tx(l.label, lang)}
+              </a>
+            </li>
           ))}
+        </ul>
+
+        <div
+          role="group"
+          aria-label={tx(ui.nav.language, lang)}
+          className="flex shrink-0 items-center rounded-full bg-studio p-1"
+        >
+          {langs.map(l => {
+            const active = lang === l.code
+            return (
+              <button
+                key={l.code}
+                type="button"
+                lang={l.code === 'zh-tw' ? 'zh-TW' : l.code}
+                aria-pressed={active}
+                aria-label={l.name}
+                onClick={() => setLang(l.code)}
+                className={`relative flex h-11 min-w-[44px] cursor-pointer items-center justify-center rounded-full px-3 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                  active ? 'text-ink' : 'text-ink-2 hover:text-ink'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="lang-pill"
+                    className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.06]"
+                    transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
+                  />
+                )}
+                <span className="relative z-10">{l.label}</span>
+              </button>
+            )
+          })}
         </div>
       </nav>
     </header>

@@ -1,56 +1,97 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #09090B;
-  --color-elevated: #111114;
-  --color-elevated-alt: #16161A;
-  --color-bone: #F4F3EE;
-  --color-muted: #9A9890;
-  --color-vermilion: #FF4D1C;
-  --color-vermilion-aa: #FF6B3D;
-  --color-vermilion-light: #FF7A52;
+  --color-canvas: #FFFFFF;
+  --color-studio: #F5F5F7;
+  --color-studio-hover: #EFEFF2;
+  --color-ink: #1D1D1F;
+  --color-ink-hover: #333336;
+  --color-ink-2: #636366;
+  /* Apple blue — fills, rings, dots */
+  --color-accent: #0071E3;
+  --color-accent-hover: #0077ED;
+  /* AA-safe blue for small text on #FFFFFF and #F5F5F7 (≥5:1) */
+  --color-accent-ink: #0066CC;
 
-  --font-serif: 'Instrument Serif', 'Noto Serif TC', serif;
-  --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang TC", "Noto Sans TC", "Helvetica Neue", "Microsoft JhengHei", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
-  background-color: #09090B;
-  color: #F4F3EE;
+  scrollbar-gutter: stable;
+  background-color: #FFFFFF;
+  color: #1D1D1F;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-::selection {
-  background-color: rgba(255, 77, 28, 0.3);
-  color: #F4F3EE;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  background-color: #FFFFFF;
+  overflow-x: clip;
 }
 
-.console-scrollbar {
+h1, h2, h3, h4, button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: rgba(0, 113, 227, 0.18);
+  color: #1D1D1F;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* ── Type hierarchy ─────────────────────────────── */
+.display-1 {
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.display-2 {
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+html:lang(zh-TW) .display-1 {
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+html:lang(zh-TW) .display-2 {
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+html:lang(zh-TW) body {
+  letter-spacing: 0.01em;
+}
+
+/* ── Quiet scrollbars for inner panes ───────────── */
+.soft-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  scrollbar-color: rgba(0, 0, 0, 0.14) transparent;
 }
-.console-scrollbar::-webkit-scrollbar {
-  width: 4px;
-}
-.console-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-.console-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 2px;
-}
+.soft-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.soft-scroll::-webkit-scrollbar-track { background: transparent; }
+.soft-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.14); border-radius: 3px; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

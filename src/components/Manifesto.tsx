@@ -1,60 +1,54 @@
+import { BadgeCheck, SlidersHorizontal, Globe, RefreshCw } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
+import { Emblem } from './Logo'
+import { langs } from './Nav'
+
+const icons = { check: BadgeCheck, sliders: SlidersHorizontal, globe: Globe, refresh: RefreshCw } as const
 
 export function Manifesto() {
   const { lang } = useLang()
-
-  return (
-    <>
-      <ManifestoStrip lang={lang} />
-      <Footer lang={lang} />
-    </>
-  )
+  return <StandardStrip lang={lang} />
 }
 
-function ManifestoStrip({ lang }: { lang: Lang }) {
-  return (
-    <section
-      id="method"
-      className="px-4 md:px-8 py-20 max-w-7xl mx-auto"
-      style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
-    >
-      <h2 className="font-serif text-3xl md:text-4xl text-bone tracking-[-0.02em] leading-[1.02] mb-12">
-        {tx(ui.manifesto.title, lang)}
-      </h2>
+export function SiteFooter() {
+  const { lang } = useLang()
+  return <Footer lang={lang} />
+}
 
-      <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-        style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
-      >
-        {ui.manifesto.items.map((item, i) => (
-          <div
-            key={i}
-            className="py-6 sm:px-4 lg:px-6 first:sm:pl-0 last:lg:pr-0"
-            style={{
-              borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.06)' : undefined,
-              borderRight: undefined,
-            }}
-          >
-            <div
-              className="h-full"
-              style={{
-                borderRight:
-                  i < 3 ? '1px solid rgba(255,255,255,0.06)' : undefined,
-              }}
-            >
-              <span className="font-mono text-xs text-vermilion-aa block mb-3">
-                {item.num}
-              </span>
-              <h3 className="text-sm font-medium text-bone mb-2">
-                {tx(item.label, lang)}
-              </h3>
-              <p className="text-sm text-muted leading-relaxed pr-4">
-                {tx(item.desc, lang)}
-              </p>
-            </div>
-          </div>
-        ))}
+function StandardStrip({ lang }: { lang: Lang }) {
+  return (
+    <section id="standard" className="px-4 pb-24 md:px-6 md:pb-32">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="max-w-2xl">
+          <p className="text-[15px] font-semibold text-accent-ink">{tx(ui.manifesto.eyebrow, lang)}</p>
+          <h2 className="display-2 mt-2 text-balance text-ink">{tx(ui.manifesto.title, lang)}</h2>
+        </div>
+
+        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-5">
+          {ui.manifesto.items.map((item, i) => {
+            const Icon = icons[item.icon]
+            return (
+              <motion.li
+                key={item.icon}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-[24px] bg-studio p-6 transition-colors duration-300 hover:bg-studio-hover md:p-7"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.06]">
+                  <Icon size={20} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+                </span>
+                <h3 className="mt-6 text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+                  {tx(item.label, lang)}
+                </h3>
+                <p className="mt-2 text-pretty text-[15px] leading-relaxed text-ink-2">{tx(item.desc, lang)}</p>
+              </motion.li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
@@ -62,46 +56,38 @@ function ManifestoStrip({ lang }: { lang: Lang }) {
 
 function Footer({ lang }: { lang: Lang }) {
   const { setLang } = useLang()
-
   return (
-    <footer
-      className="px-4 md:px-8 py-10 max-w-7xl mx-auto"
-      style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
-    >
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        {/* Logo */}
+    <footer className="border-t border-black/[0.06] bg-white px-4 md:px-6">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-            <rect x="3" y="3" width="13" height="18" rx="2" stroke="#F4F3EE" strokeWidth="1.5" />
-            <circle cx="18" cy="6" r="3" fill="#FF4D1C" />
-          </svg>
-          <span className="text-sm text-muted">
-            runplay.ai &mdash; {tx(ui.footer.tagline, lang)}
-          </span>
+          <Emblem size={24} />
+          <div>
+            <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">RunPlay</p>
+            <p className="text-[13px] text-ink-2">{tx(ui.footer.tagline, lang)}</p>
+          </div>
         </div>
 
-        {/* Quick lang switch */}
-        <div className="flex items-center gap-1 text-xs text-muted">
-          <button
-            onClick={() => setLang('en')}
-            className="hover:text-bone transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
-          >
-            EN
-          </button>
-          <span className="text-white/20">/</span>
-          <button
-            onClick={() => setLang('zh-tw')}
-            className="hover:text-bone transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
-          >
-            繁中
-          </button>
-          <span className="text-white/20">/</span>
-          <button
-            onClick={() => setLang('es')}
-            className="hover:text-bone transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
-          >
-            ES
-          </button>
+        <div className="flex flex-col gap-2 md:items-end">
+          <div className="-ml-3 flex items-center md:ml-0 md:-mr-3">
+            {langs.map((l, i) => (
+              <span key={l.code} className="flex items-center">
+                {i > 0 && <span className="text-[13px] text-black/20" aria-hidden="true">/</span>}
+                <button
+                  type="button"
+                  lang={l.code === 'zh-tw' ? 'zh-TW' : l.code}
+                  aria-pressed={lang === l.code}
+                  aria-label={l.name}
+                  onClick={() => setLang(l.code)}
+                  className={`flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center px-2 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                    lang === l.code ? 'font-medium text-ink' : 'text-ink-2 hover:text-ink'
+                  }`}
+                >
+                  {l.label}
+                </button>
+              </span>
+            ))}
+          </div>
+          <p className="text-[12px] text-ink-2">© 2026 RunPlay. {tx(ui.footer.rights, lang)}</p>
         </div>
       </div>
     </footer>

@@ -1,160 +1,136 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowRight, Clock } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
 import { exhibits, categoryMap } from '../data'
-import type { Exhibit } from '../data'
+import type { Exhibit, Category } from '../data'
 import type { Lang } from '../i18n'
 
-type Filter = 'All' | 'Engineering' | 'Automation' | 'Research'
+type Filter = 'All' | Category
+const filters: Filter[] = ['All', 'Build', 'Productivity', 'Research']
 
-const filters: { key: Filter; label: typeof ui.gallery.all }[] = [
-  { key: 'All', label: ui.gallery.all },
-  { key: 'Engineering', label: ui.gallery.engineering },
-  { key: 'Automation', label: ui.gallery.automation },
-  { key: 'Research', label: ui.gallery.research },
-]
+/* Editorial 12-col rhythm: 7·5 / 5·7 / 6·6 */
+const spanAll = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7', 'lg:col-span-6', 'lg:col-span-6']
 
 export function Gallery({ onSelectExhibit }: { onSelectExhibit: (e: Exhibit) => void }) {
   const { lang } = useLang()
   const [filter, setFilter] = useState<Filter>('All')
 
-  const filtered = filter === 'All' ? exhibits : exhibits.filter(e => e.category === filter)
   const isAll = filter === 'All'
+  const list = isAll ? exhibits : exhibits.filter(e => e.category === filter)
 
   return (
-    <section id="gallery" className="px-4 md:px-8 py-20 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="mb-10">
-        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-bone tracking-[-0.02em] leading-[1.02] mb-3">
-          {tx(ui.gallery.title, lang)}
-        </h2>
-        <p className="text-muted text-sm md:text-base max-w-xl">
-          {tx(ui.gallery.subtitle, lang)}
-        </p>
-      </div>
+    <section id="workflows" className="px-4 py-24 md:px-6 md:py-32">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-[15px] font-semibold text-accent-ink">{tx(ui.gallery.eyebrow, lang)}</p>
+            <h2 className="display-2 mt-2 text-balance text-ink">{tx(ui.gallery.title, lang)}</h2>
+            <p className="mt-4 text-pretty text-[17px] leading-relaxed text-ink-2 md:text-lg">
+              {tx(ui.gallery.subtitle, lang)}
+            </p>
+          </div>
 
-      {/* Filter pills */}
-      <div className="flex gap-1 mb-8 flex-wrap">
-        {filters.map(f => (
-          <button
-            key={f.key}
-            onClick={() => setFilter(f.key)}
-            className="relative px-4 py-1.5 min-h-[44px] rounded-full text-sm transition-colors cursor-pointer"
-            style={{ color: filter === f.key ? '#F4F3EE' : '#9A9890' }}
+          <div
+            role="group"
+            aria-label={tx(ui.gallery.filterLabel, lang)}
+            className="no-scrollbar -mx-4 flex overflow-x-auto px-4 md:mx-0 md:px-0"
           >
-            {filter === f.key && (
-              <motion.div
-                layoutId="gallery-filter"
-                className="absolute inset-0 rounded-full"
-                style={{ background: '#16161A', border: '1px solid rgba(255,255,255,0.08)' }}
-                transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
-              />
-            )}
-            <span className="relative z-10">{tx(f.label, lang)}</span>
-          </button>
-        ))}
-      </div>
+            <div className="flex shrink-0 rounded-full bg-studio p-1">
+              {filters.map(f => {
+                const active = filter === f
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setFilter(f)}
+                    className={`relative flex min-h-[44px] cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                      active ? 'text-ink' : 'text-ink-2 hover:text-ink'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="gallery-filter"
+                        className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]"
+                        transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {f === 'All' ? tx(ui.gallery.all, lang) : tx(categoryMap[f], lang)}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
 
-      {/* Grid */}
-      <motion.div
-        layout
-        className={`grid gap-5 ${
-          isAll
-            ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
-            : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-        }`}
-      >
-        <AnimatePresence mode="popLayout">
-          {filtered.map((exhibit, idx) => {
-            const featured = isAll && idx < 2
-            return (
-              <motion.div
+        <motion.ul layout className="mt-12 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-2 md:gap-6 lg:grid-cols-12">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {list.map((exhibit, idx) => (
+              <motion.li
                 key={exhibit.id}
                 layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35 }}
-                className={featured ? 'lg:col-span-2' : ''}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className={`min-w-0 ${isAll ? spanAll[idx] : 'lg:col-span-6'}`}
               >
-                <ExhibitCard
-                  exhibit={exhibit}
-                  featured={featured}
-                  lang={lang}
-                  onClick={() => onSelectExhibit(exhibit)}
-                />
-              </motion.div>
-            )
-          })}
-        </AnimatePresence>
-      </motion.div>
+                <ExhibitCard exhibit={exhibit} lang={lang} onClick={() => onSelectExhibit(exhibit)} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </motion.ul>
+      </div>
     </section>
   )
 }
 
-function ExhibitCard({
-  exhibit,
-  featured,
-  lang,
-  onClick,
-}: {
-  exhibit: Exhibit
-  featured: boolean
-  lang: Lang
-  onClick: () => void
-}) {
+function ExhibitCard({ exhibit, lang, onClick }: { exhibit: Exhibit; lang: Lang; onClick: () => void }) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onClick()
-        }
-      }}
-      className={`relative overflow-hidden rounded-lg cursor-pointer group ${
-        featured ? 'aspect-[16/10]' : 'aspect-[4/3]'
-      }`}
-      style={{ border: '1px solid rgba(255,255,255,0.08)' }}
-    >
-      {/* Cover */}
-      <img
-        src={exhibit.cover}
-        alt={tx(exhibit.title, lang)}
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-        loading="lazy"
-      />
+    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-[24px] border border-black/[0.05] bg-studio text-left transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:bg-studio-hover hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.18)] has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-accent">
+      {/* Unobstructed 16:10 studio photograph */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:h-[340px] xl:h-[380px]">
+        <img
+          src={exhibit.cover}
+          alt=""
+          width={1280}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+        />
+      </div>
 
-      {/* Hover sheen */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{
-          background: 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%)',
-        }}
-      />
-
-      {/* Bottom gradient scrim */}
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-
-      {/* Content */}
-      <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-        <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <span className="font-mono text-xs text-muted">
-            {String(exhibit.id).padStart(2, '0')}
-          </span>
-          <span className="text-xs text-vermilion-aa">
+      {/* Caption block — always dark ink on light surface */}
+      <div className="flex flex-1 flex-col bg-white px-6 pt-5 pb-6 md:px-7 md:pt-6 md:pb-7">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-studio px-2.5 py-1 text-[12px] font-medium text-ink">
             {tx(categoryMap[exhibit.category], lang)}
           </span>
-          <span className="text-xs text-bone/70">{exhibit.verified}</span>
-          <span className="text-xs text-bone/60 hidden sm:inline">{exhibit.tools}</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 text-[12px] font-medium text-accent-ink">
+            <Clock size={12} aria-hidden="true" />
+            {tx(exhibit.timeSaved, lang)}
+          </span>
         </div>
-        <h3 className="font-serif text-lg md:text-xl text-bone leading-tight">
-          {tx(exhibit.title, lang)}
+        <h3 className="mt-3 text-balance text-xl font-semibold leading-snug tracking-[-0.02em] text-ink md:text-[22px]">
+          {/* Stretched button: its ::after covers the whole card, so the entire card stays clickable */}
+          <button
+            type="button"
+            onClick={onClick}
+            className="cursor-pointer text-left outline-none after:absolute after:inset-0 after:z-10 after:rounded-[24px] after:content-['']"
+          >
+            {tx(exhibit.title, lang)}
+          </button>
         </h3>
-        <p className="text-sm text-bone/70 mt-1 line-clamp-2">{tx(exhibit.outcome, lang)}</p>
+        <p className="mt-2 text-pretty text-[15px] leading-relaxed text-ink-2">{tx(exhibit.summary, lang)}</p>
+        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-[15px] font-medium text-accent-ink">
+          {tx(ui.gallery.cta, lang)}
+          <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+        </span>
       </div>
-    </div>
+    </article>
   )
 }
