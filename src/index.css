@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #09090B;
+  --color-elevated: #111114;
+  --color-elevated-alt: #16161A;
+  --color-bone: #F4F3EE;
+  --color-muted: #9A9890;
+  --color-vermilion: #FF4D1C;
+  --color-vermilion-aa: #FF6B3D;
+  --color-vermilion-light: #FF7A52;
+
+  --font-serif: 'Instrument Serif', 'Noto Serif TC', serif;
+  --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  background-color: #09090B;
+  color: #F4F3EE;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(255, 77, 28, 0.3);
+  color: #F4F3EE;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.console-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+.console-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.console-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.console-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
