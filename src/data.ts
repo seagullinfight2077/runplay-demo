@@ -164,7 +164,7 @@ export const exhibits: Exhibit[] = [
     difficulty: { en: 'Advanced', 'zh-tw': '進階', es: 'Avanzado' },
     title: {
       en: 'Smart Project & Code Review',
-      'zh-tw': '專案與程式碼：專案與程式碼智慧審查',
+      'zh-tw': '專案與程式碼智慧審查',
       es: 'Revisión inteligente de proyectos y código',
     },
     tabTitle: { en: 'Code Review', 'zh-tw': '程式碼審查', es: 'Revisión de código' },
@@ -300,4 +300,103 @@ export function fillPrompt(template: string, vars: Record<string, string>) {
 
 export function splitPrompt(template: string) {
   return template.split(/(\{\{[^}]+\}\})/)
+}
+
+/* ── Live simulator content (localized sample output) ───────── */
+
+export const simContent = {
+  repos: [
+    {
+      owner: 'lumen-labs',
+      suffix: 'forge',
+      stars: 12.4,
+      velocity: '+1.8k',
+      desc: {
+        en: 'Production-ready {focus} toolkit with evals, tracing, and one-command deploys.',
+        'zh-tw': '可直接上線的「{focus}」工具組，內建評測、追蹤與一鍵部署。',
+        es: 'Kit de {focus} listo para producción con evaluaciones, trazas y despliegue en un comando.',
+      } as T,
+    },
+    {
+      owner: 'northwind-ai',
+      suffix: 'bench',
+      stars: 8.7,
+      velocity: '+1.1k',
+      desc: {
+        en: 'Reproducible benchmarks comparing {focus} patterns across leading models.',
+        'zh-tw': '可重現的基準測試，橫向比較主流模型上的「{focus}」做法。',
+        es: 'Benchmarks reproducibles que comparan patrones de {focus} entre los modelos líderes.',
+      } as T,
+    },
+    {
+      owner: 'quiet-harbor',
+      suffix: 'recipes',
+      stars: 5.2,
+      velocity: '+640',
+      desc: {
+        en: 'Curated, copy-paste {focus} recipes with tests and real-world examples.',
+        'zh-tw': '精選「{focus}」實作範例，附測試與真實案例，可直接複製使用。',
+        es: 'Recetas de {focus} listas para copiar, con pruebas y ejemplos reales.',
+      } as T,
+    },
+  ],
+  ledger: [
+    { day: 2, vendor: 'Figma', usd: 45, cat: { en: 'Software', 'zh-tw': '軟體訂閱', es: 'Software' } as T },
+    { day: 5, vendor: 'AWS', usd: 312.4, cat: { en: 'Cloud', 'zh-tw': '雲端服務', es: 'Nube' } as T },
+    { day: 9, vendor: 'Uber', usd: 28.6, cat: { en: 'Travel', 'zh-tw': '交通差旅', es: 'Viajes' } as T },
+    { day: 14, vendor: 'Blue Bottle', usd: 18.2, cat: { en: 'Meals', 'zh-tw': '餐飲', es: 'Comidas' } as T },
+    { day: 21, vendor: 'MUJI', usd: 64.9, cat: { en: 'Office', 'zh-tw': '辦公用品', es: 'Oficina' } as T },
+  ],
+  /** Units of currency per 1 USD (illustrative demo rates). */
+  rates: { USD: 1, TWD: 32.4, EUR: 0.92, GBP: 0.79, JPY: 155, CNY: 7.2, HKD: 7.8, MXN: 17.1, CAD: 1.36, AUD: 1.52, KRW: 1350, SGD: 1.34 } as Record<string, number>,
+  chapterSource: {
+    en: 'Top stories from {source}',
+    'zh-tw': '{source} 重點摘要',
+    es: 'Lo más destacado de {source}',
+  } as T,
+  chapterSnippet: {
+    en: 'Three headlines from {source}, condensed into what matters for your day and why.',
+    'zh-tw': '從 {source} 挑出三則重點新聞，濃縮成今天最需要知道的事與原因。',
+    es: 'Tres titulares de {source}, resumidos en lo que importa para tu día y por qué.',
+  } as T,
+  chapterWrap: { en: 'Key takeaways', 'zh-tw': '今日重點整理', es: 'Conclusiones clave' } as T,
+  chapterWrapSnippet: {
+    en: 'A {duration} recap: the one trend to watch and two actions worth taking today.',
+    'zh-tw': '{duration}精華回顧：一個值得關注的趨勢，加上今天就能採取的兩個行動。',
+    es: 'Resumen de {duration}: la tendencia a seguir y dos acciones para hoy.',
+  } as T,
+}
+
+/** Extra trilingual intent keywords per workflow (search tags for the ⌘K matcher). */
+export const searchTags: Record<number, T> = {
+  1: {
+    en: 'github repos open source trending skill discovery scout agents',
+    'zh-tw': 'GitHub 開源 專案 熱門 技能 情報 追蹤 新專案',
+    es: 'github repositorios código abierto tendencias skill novedades',
+  },
+  2: {
+    en: 'expenses bills receipts invoices bookkeeping accounting spreadsheet budget',
+    'zh-tw': '帳單 帳本 記帳 發票 收據 報帳 支出 費用 試算表 月結',
+    es: 'gastos facturas recibos contabilidad hoja de cálculo presupuesto',
+  },
+  3: {
+    en: 'newsletter email digest audio podcast morning brief summary',
+    'zh-tw': '電子報 新聞 摘要 語音 播客 晨間 簡報',
+    es: 'boletines correo resumen audio pódcast mañana noticias',
+  },
+  4: {
+    en: 'code review pull request architecture bugs security refactor github',
+    'zh-tw': '程式碼 審查 架構 錯誤 資安 重構 PR',
+    es: 'revisión de código pull request arquitectura errores seguridad',
+  },
+  5: {
+    en: 'inbox email triage leads sales crm reply',
+    'zh-tw': '收件匣 信件 郵件 分流 潛在客戶 業務 回覆',
+    es: 'bandeja correo clasificar clientes potenciales ventas responder',
+  },
+  6: {
+    en: 'market research competitors competitor teardown analysis strategy',
+    'zh-tw': '市場 研究 競品 競爭對手 分析 策略',
+    es: 'investigación de mercado competidores competencia análisis estrategia',
+  },
 }

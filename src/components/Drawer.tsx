@@ -6,6 +6,7 @@ import type { Exhibit, WorkflowEdits } from '../data'
 import { copyText } from '../clipboard'
 import { categoryMap, fillPrompt } from '../data'
 import { PromptView } from './PromptView'
+import { validateInputs, errorMessage, errorToast } from '../validation'
 
 const MAX_URL = 2048
 
@@ -120,14 +121,15 @@ export function Drawer({
   const vars: Record<string, string> = ex
     ? Object.fromEntries(ex.inputs.map(i => [i.key, edits[i.key] ?? resolveDefault(i.defaultValue, lang)]))
     : {}
-  const missing = ex ? ex.inputs.filter(i => !vars[i.key]?.trim()).map(i => i.key) : []
+  const errors = ex ? validateInputs(ex.inputs, vars) : {}
+  const invalidKeys = Object.keys(errors)
   const promptText = ex ? fillPrompt(tx(ex.prompt, lang), vars) : ''
 
   const guardMissing = () => {
-    if (missing.length === 0) return false
+    if (invalidKeys.length === 0) return false
     setShowMissing(true)
-    flash(tx(ui.drawer.toastMissing, lang))
-    const field = panelRef.current?.querySelector<HTMLInputElement>(`#drawer-${missing[0]}`)
+    flash(errorToast(errors, lang))
+    const field = panelRef.current?.querySelector<HTMLInputElement>(`#drawer-${invalidKeys[0]}`)
     field?.focus({ preventScroll: true })
     field?.scrollIntoView({ block: 'center', behavior: 'smooth' })
     return true
@@ -323,18 +325,24 @@ ${promptText}
                   <div className="mt-4 space-y-4">
                     {ex.inputs.map(inp => {
                       const id = `drawer-${inp.key}`
-                      const invalid = showMissing && missing.includes(inp.key)
+                      const err = showMissing ? errors[inp.key] : undefined
+                      const invalid = !!err
                       return (
                         <div key={id}>
-                          <label htmlFor={id} className="mb-1.5 flex items-center justify-between text-[13px] font-medium text-ink">
+                          <label htmlFor={id} className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 text-[13px] font-medium text-ink">
                             {tx(inp.label, lang)}
-                            {invalid && <span className="text-[12px] font-medium text-[#B3261E]">{tx(ui.drawer.required, lang)}</span>}
+                            {err && (
+                              <span id={`${id}-err`} className="text-[12px] font-medium text-[#B3261E]">
+                                {errorMessage(err, lang)}
+                              </span>
+                            )}
                           </label>
                           <input
                             id={id}
                             type="text"
                             value={vars[inp.key]}
                             aria-invalid={invalid || undefined}
+                            aria-describedby={err ? `${id}-err` : undefined}
                             spellCheck={false}
                             onChange={e => onEdit(ex.id, inp.key, e.target.value)}
                             className={`h-12 w-full rounded-xl border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] focus:ring-4 md:text-[15px] ${
@@ -420,7 +428,7 @@ ${promptText}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-6 left-1/2 z-[70] w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-center text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.18)]"
+            className="toast-pos fixed left-1/2 z-[65] w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-center text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.18)]"
           >
             {toast}
           </motion.div>

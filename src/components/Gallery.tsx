@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Clock } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
 import { exhibits, categoryMap } from '../data'
 import type { Exhibit, Category } from '../data'
 import type { Lang } from '../i18n'
+import { TiltSpotlightCard } from './TiltSpotlightCard'
+import { useFineMotion } from '../hooks/useMediaQuery'
 
 type Filter = 'All' | Category
 const filters: Filter[] = ['All', 'Build', 'Productivity', 'Research']
@@ -15,6 +17,7 @@ const spanAll = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span
 export function Gallery({ onSelectExhibit }: { onSelectExhibit: (e: Exhibit) => void }) {
   const { lang } = useLang()
   const [filter, setFilter] = useState<Filter>('All')
+  const reduce = useReducedMotion() ?? false
 
   const isAll = filter === 'All'
   const list = isAll ? exhibits : exhibits.filter(e => e.category === filter)
@@ -49,7 +52,10 @@ export function Gallery({ onSelectExhibit }: { onSelectExhibit: (e: Exhibit) => 
                       active ? 'text-ink' : 'text-ink-2 hover:text-ink'
                     }`}
                   >
-                    {active && (
+                    {active && reduce && (
+                      <span className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]" />
+                    )}
+                    {active && !reduce && (
                       <motion.span
                         layoutId="gallery-filter"
                         className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]"
@@ -66,19 +72,21 @@ export function Gallery({ onSelectExhibit }: { onSelectExhibit: (e: Exhibit) => 
           </div>
         </div>
 
-        <motion.ul layout className="mt-12 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-2 md:gap-6 lg:grid-cols-12">
+        <motion.ul layout={!reduce} className="mt-12 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-2 md:gap-6 lg:grid-cols-12">
           <AnimatePresence mode="popLayout" initial={false}>
             {list.map((exhibit, idx) => (
               <motion.li
                 key={exhibit.id}
-                layout
-                initial={{ opacity: 0, y: 16 }}
+                layout={!reduce}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className={`min-w-0 ${isAll ? spanAll[idx] : 'lg:col-span-6'}`}
               >
-                <ExhibitCard exhibit={exhibit} lang={lang} onClick={() => onSelectExhibit(exhibit)} />
+                <TiltSpotlightCard>
+                  <ExhibitCard exhibit={exhibit} lang={lang} onClick={() => onSelectExhibit(exhibit)} />
+                </TiltSpotlightCard>
               </motion.li>
             ))}
           </AnimatePresence>
@@ -89,18 +97,21 @@ export function Gallery({ onSelectExhibit }: { onSelectExhibit: (e: Exhibit) => 
 }
 
 function ExhibitCard({ exhibit, lang, onClick }: { exhibit: Exhibit; lang: Lang; onClick: () => void }) {
+  // Hover motion (lift via the tilt wrapper, image zoom, arrow nudge) only on fine pointers
+  // with motion allowed; touch + reduced-motion users get a static, color-only hover.
+  const motionOk = useFineMotion()
   return (
-    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-[24px] border border-black/[0.05] bg-studio text-left transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:bg-studio-hover hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.18)] has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-accent">
+    <article className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[24px] border border-black/[0.05] bg-studio text-left transition-[box-shadow,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-studio-hover hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.18)] has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-accent`}>
       {/* Unobstructed 16:10 studio photograph */}
       <div className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:h-[340px] xl:h-[380px]">
         <img
           src={exhibit.cover}
-          alt=""
+          alt={tx(exhibit.title, lang)}
           width={1280}
           height={800}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+          className={`h-full w-full object-cover ${motionOk ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]' : ''}`}
         />
       </div>
 
@@ -128,7 +139,7 @@ function ExhibitCard({ exhibit, lang, onClick }: { exhibit: Exhibit; lang: Lang;
         <p className="mt-2 text-pretty text-[15px] leading-relaxed text-ink-2">{tx(exhibit.summary, lang)}</p>
         <span className="mt-auto inline-flex items-center gap-1 pt-5 text-[15px] font-medium text-accent-ink">
           {tx(ui.gallery.cta, lang)}
-          <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          <ArrowRight size={16} className={motionOk ? 'transition-transform duration-300 group-hover:translate-x-1' : ''} aria-hidden="true" />
         </span>
       </div>
     </article>

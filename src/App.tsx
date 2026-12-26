@@ -5,10 +5,12 @@ import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { Gallery } from './components/Gallery'
 import { Drawer } from './components/Drawer'
+import { CommandIsland } from './components/CommandIsland'
 import { Manifesto, SiteFooter } from './components/Manifesto'
 import { exhibits } from './data'
 import { useLang, tx, ui, langTagMap } from './i18n'
 import type { Exhibit, WorkflowEdits } from './data'
+import { useMediaQuery } from './hooks/useMediaQuery'
 
 export default function App() {
   const { lang } = useLang()
@@ -20,11 +22,14 @@ export default function App() {
   // Single source of truth for parameter edits, keyed by workflow id (shared by Hero + Drawer)
   const [edits, setEdits] = useState<WorkflowEdits>({})
   const [fromStudio, setFromStudio] = useState(false)
+  // True from the moment the Drawer opens until its exit animation has fully completed.
+  const [drawerPresent, setDrawerPresent] = useState(false)
+  const [islandOpen, setIslandOpen] = useState(false)
 
-  // Lenis smooth scroll (disabled for reduced-motion users)
+  // Lenis smooth scroll (disabled for reduced-motion users; reacts to live preference changes)
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
+    if (reduceMotion) return
     const lenis = new Lenis({ lerp: 0.1 })
     lenisRef.current = lenis
     if (locked.current) lenis.stop()
@@ -39,31 +44,39 @@ export default function App() {
       lenis.destroy()
       lenisRef.current = null
     }
-  }, [])
+  }, [reduceMotion])
 
-  // Lock scroll + inert background as soon as the drawer opens. Released only
-  // once the exit animation finishes (onExitComplete), not when state flips.
+  // Shared modal isolation: the Drawer (until its exit animation completes) and the
+  // CommandIsland both lock Lenis + document overflow and make the page (incl. Nav) inert.
+  const scrollLocked = drawerPresent || islandOpen
   useEffect(() => {
-    if (!drawerExhibit || locked.current) return
+    if (!scrollLocked) return
+    const main = mainRef.current
     locked.current = true
-    previousFocus.current = document.activeElement as HTMLElement | null
     lenisRef.current?.stop()
     document.documentElement.style.overflow = 'hidden'
-    mainRef.current?.setAttribute('inert', '')
-  }, [drawerExhibit])
+    main?.setAttribute('inert', '')
+    return () => {
+      locked.current = false
+      document.documentElement.style.overflow = ''
+      main?.removeAttribute('inert')
+      lenisRef.current?.start()
+    }
+  }, [scrollLocked])
 
-  const releaseLock = useCallback(() => {
-    if (!locked.current) return
-    locked.current = false
-    document.documentElement.style.overflow = ''
-    mainRef.current?.removeAttribute('inert')
-    lenisRef.current?.start()
-    previousFocus.current?.focus({ preventScroll: true })
-    previousFocus.current = null
+  /** Remember the page element that opened the Drawer (CommandIsland restores its own focus). */
+  const captureDrawerFocus = useCallback(() => {
+    const el = document.activeElement
+    previousFocus.current = el instanceof HTMLElement && mainRef.current?.contains(el) ? el : null
   }, [])
 
-  // Safety net: release if App unmounts while locked
-  useEffect(() => releaseLock, [releaseLock])
+  const handleDrawerExited = useCallback(() => {
+    setDrawerPresent(false)
+    const el = previousFocus.current
+    previousFocus.current = null
+    // Wait for the inert attribute to be released before restoring focus.
+    if (el) requestAnimationFrame(() => el.focus({ preventScroll: true }))
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = langTagMap[lang]
@@ -71,12 +84,18 @@ export default function App() {
   }, [lang])
 
   const scrollTo = useCallback((target: number | string) => {
+    if (typeof target === 'number') {
+      if (lenisRef.current) lenisRef.current.scrollTo(target, { duration: 1.1 })
+      else window.scrollTo({ top: target })
+      return
+    }
+    const el = document.querySelector<HTMLElement>(target)
+    if (!el) return
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: 0, duration: 1.1 })
-    } else if (typeof target === 'number') {
-      window.scrollTo({ top: target })
+      const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+      lenisRef.current.scrollTo(el, { offset: -margin, duration: 1.1 })
     } else {
-      document.querySelector(target)?.scrollIntoView()
+      el.scrollIntoView()
     }
   }, [])
 
@@ -96,16 +115,22 @@ export default function App() {
 
   const handleOpenRemix = useCallback(
     (id: number) => {
+      const ex = exhibits.find(e => e.id === id)
+      if (!ex) return
+      captureDrawerFocus()
       setFromStudio(Object.keys(edits[id] ?? {}).length > 0)
-      setDrawerExhibit(exhibits.find(e => e.id === id) ?? null)
+      setDrawerPresent(true)
+      setDrawerExhibit(ex)
     },
-    [edits],
+    [edits, captureDrawerFocus],
   )
 
   const handleSelectExhibit = useCallback((exhibit: Exhibit) => {
+    captureDrawerFocus()
     setFromStudio(false)
+    setDrawerPresent(true)
     setDrawerExhibit(exhibit)
-  }, [])
+  }, [captureDrawerFocus])
 
   const handleClose = useCallback(() => setDrawerExhibit(null), [])
 
@@ -125,10 +150,11 @@ export default function App() {
         </main>
         <SiteFooter />
       </div>
+      <CommandIsland hidden={drawerPresent} onSelect={handleSelectExhibit} onOpenChange={setIslandOpen} />
       <Drawer
         exhibit={drawerExhibit}
         onClose={handleClose}
-        onExitComplete={releaseLock}
+        onExitComplete={handleDrawerExited}
         edits={edits}
         onEdit={handleEdit}
         onResetEdits={handleResetEdits}

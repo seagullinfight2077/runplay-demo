@@ -1,9 +1,13 @@
-export function Emblem({ size = 24 }: { size?: number }) {
+/** Official RunPlay day logo (brushed-titanium Möbius). */
+export function Emblem({ className = 'h-7 w-7' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#1D1D1F" />
-      <path d="M12 9.5v13l10.5-6.5z" fill="#FFFFFF" />
-      <circle cx="24.5" cy="7.5" r="3" fill="#0071E3" />
-    </svg>
+    <img
+      src={`${import.meta.env.BASE_URL}logo-day.png`}
+      alt="RunPlay"
+      width={512}
+      height={512}
+      decoding="async"
+      className={`${className} shrink-0 object-contain`}
+    />
   )
 }

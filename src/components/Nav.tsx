@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import type { MouseEvent } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
 import { Emblem } from './Logo'
@@ -17,6 +18,11 @@ const links = [
 
 export function Nav({ onScrollToTop, onNavigate }: { onScrollToTop: () => void; onNavigate: (hash: string) => void }) {
   const { lang, setLang } = useLang()
+  const reduce = useReducedMotion()
+  const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    onNavigate(href)
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
@@ -33,7 +39,7 @@ export function Nav({ onScrollToTop, onNavigate }: { onScrollToTop: () => void; 
             onScrollToTop()
           }}
         >
-          <Emblem size={26} />
+          <Emblem className="h-7 w-7" />
           <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">RunPlay</span>
         </a>
 
@@ -42,10 +48,7 @@ export function Nav({ onScrollToTop, onNavigate }: { onScrollToTop: () => void; 
             <li key={l.href}>
               <a
                 href={l.href}
-                onClick={e => {
-                  e.preventDefault()
-                  onNavigate(l.href)
-                }}
+                onClick={e => go(e, l.href)}
                 className="flex min-h-[44px] items-center rounded-full px-4 text-sm text-ink/80 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {tx(l.label, lang)}
@@ -73,7 +76,10 @@ export function Nav({ onScrollToTop, onNavigate }: { onScrollToTop: () => void; 
                   active ? 'text-ink' : 'text-ink-2 hover:text-ink'
                 }`}
               >
-                {active && (
+                {active && reduce && (
+                  <span className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.06]" />
+                )}
+                {active && !reduce && (
                   <motion.span
                     layoutId="lang-pill"
                     className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.06]"
@@ -85,6 +91,23 @@ export function Nav({ onScrollToTop, onNavigate }: { onScrollToTop: () => void; 
             )
           })}
         </div>
+      </nav>
+
+      {/* Mobile jump links: one slim, centered row (desktop uses the inline links above) */}
+      <nav aria-label={tx(ui.nav.mobileJump, lang)} className="border-t border-black/[0.04] md:hidden">
+        <ul className="mx-auto flex max-w-[1200px] items-center justify-center gap-1 px-2">
+          {links.map(l => (
+            <li key={l.href} className="min-w-0">
+              <a
+                href={l.href}
+                onClick={e => go(e, l.href)}
+                className="flex min-h-11 items-center truncate rounded-full px-3 text-[13px] font-medium text-ink/80 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+              >
+                {tx(l.label, lang)}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   )

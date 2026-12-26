@@ -1,5 +1,5 @@
 import { BadgeCheck, SlidersHorizontal, Globe, RefreshCw } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
 import { Emblem } from './Logo'
@@ -18,6 +18,7 @@ export function SiteFooter() {
 }
 
 function StandardStrip({ lang }: { lang: Lang }) {
+  const reduce = useReducedMotion()
   return (
     <section id="standard" className="px-4 pb-24 md:px-6 md:pb-32">
       <div className="mx-auto max-w-[1200px]">
@@ -32,10 +33,10 @@ function StandardStrip({ lang }: { lang: Lang }) {
             return (
               <motion.li
                 key={item.icon}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                transition={reduce ? { duration: 0 } : { duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-[24px] bg-studio p-6 transition-colors duration-300 hover:bg-studio-hover md:p-7"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.06]">
@@ -57,10 +58,10 @@ function StandardStrip({ lang }: { lang: Lang }) {
 function Footer({ lang }: { lang: Lang }) {
   const { setLang } = useLang()
   return (
-    <footer className="border-t border-black/[0.06] bg-white px-4 md:px-6">
+    <footer className="border-t border-black/[0.06] bg-white px-4 pb-28 md:px-6">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <Emblem size={24} />
+          <Emblem className="h-6 w-6" />
           <div>
             <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">RunPlay</p>
             <p className="text-[13px] text-ink-2">{tx(ui.footer.tagline, lang)}</p>
