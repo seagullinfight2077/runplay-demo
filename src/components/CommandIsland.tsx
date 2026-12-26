@@ -355,7 +355,7 @@ export function CommandIsland({
                   aria-autocomplete="list"
                   aria-activedescendant={results.length ? optId(active) : undefined}
                   value={query}
-                  placeholder={tx(ui.island.placeholder, lang)}
+                  placeholder={tx(ui.island.placeholder, lang).replace('{n}', String(items.length))}
                   spellCheck={false}
                   autoComplete="off"
                   onChange={e => {

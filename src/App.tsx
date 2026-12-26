@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Nav } from './components/Nav'
-import { PulseRadarHero } from './components/PulseRadarHero'
+import { HeroStage } from './components/HeroStage'
+import { FeaturedGallery } from './components/FeaturedGallery'
 import { SignalMarquee } from './components/SignalMarquee'
 import { SpatialWall } from './components/SpatialWall'
 import { Drawer } from './components/Drawer'
@@ -17,8 +18,10 @@ export default function App() {
   const mainRef = useRef<HTMLDivElement>(null)
   const previousFocus = useRef<HTMLElement | null>(null)
   const [drawerItem, setDrawerItem] = useState<LiveItem | null>(null)
+  const [drawerSeed, setDrawerSeed] = useState<Record<string, string> | null>(null)
   const [drawerPresent, setDrawerPresent] = useState(false)
   const [islandOpen, setIslandOpen] = useState(false)
+  const [studioNonce, setStudioNonce] = useState(0)
 
   useEffect(() => {
     document.documentElement.lang = langTagMap[lang]
@@ -49,9 +52,10 @@ export default function App() {
     if (el) requestAnimationFrame(() => el.focus({ preventScroll: true }))
   }, [])
 
-  const handleSelectItem = useCallback((item: LiveItem) => {
+  const handleSelectItem = useCallback((item: LiveItem, overrides?: Record<string, string>) => {
     captureDrawerFocus()
     setDrawerPresent(true)
+    setDrawerSeed(overrides && Object.keys(overrides).length > 0 ? overrides : null)
     setDrawerItem(item)
   }, [captureDrawerFocus])
 
@@ -59,21 +63,31 @@ export default function App() {
 
   const scrollTo = useCallback((target: number | string) => {
     if (typeof target === 'number') {
-      window.scrollTo({ top: target, behavior: 'smooth' })
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' })
       return
     }
     const el = document.querySelector<HTMLElement>(target)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
   }, [])
+
+  const navigate = useCallback(
+    (hash: string) => {
+      if (hash === '#studio') {
+        // Switch the Unified Stage back to Live Studio first, then scroll once the panel has swapped.
+        setStudioNonce(n => n + 1)
+        requestAnimationFrame(() => scrollTo(hash))
+        return
+      }
+      scrollTo(hash)
+    },
+    [scrollTo],
+  )
 
   const openSearch = useCallback(() => {
     window.dispatchEvent(new Event('runplay:search'))
   }, [])
-
-  const top24 = useMemo(() => {
-    if (!data) return []
-    return [...data.items].sort((a, b) => b.heatScore - a.heatScore).slice(0, 24)
-  }, [data])
 
   if (loading) {
     return (
@@ -104,19 +118,16 @@ export default function App() {
         <Nav
           totalItems={data.totalItems}
           onScrollToTop={() => scrollTo(0)}
-          onNavigate={hash => scrollTo(hash)}
+          onNavigate={navigate}
           onSearchOpen={openSearch}
         />
         <main>
-          <PulseRadarHero
-            items={top24}
-            data={data}
-            onSelectItem={handleSelectItem}
-          />
+          <HeroStage data={data} studioNonce={studioNonce} onOpenRemix={handleSelectItem} />
           <SignalMarquee
             items={data.items}
             onSelectItem={handleSelectItem}
           />
+          <FeaturedGallery data={data} onSelectItem={handleSelectItem} />
           <SpatialWall
             items={data.items}
             data={data}
@@ -134,6 +145,7 @@ export default function App() {
       />
       <Drawer
         item={drawerItem}
+        seed={drawerSeed}
         onClose={handleClose}
         onExitComplete={handleDrawerExited}
       />

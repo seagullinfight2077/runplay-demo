@@ -68,7 +68,7 @@ export function SpatialWall({
   const canToggle = noFilter && filtered.length > DEFAULT_SHOW
 
   return (
-    <section id="wall" className="scroll-mt-20 px-4 py-24 md:px-6 md:py-32">
+    <section id="signals" className="px-4 py-24 md:px-6 md:py-32">
       <div className="mx-auto max-w-[1200px]">
         {/* Header */}
         <div className="max-w-2xl">

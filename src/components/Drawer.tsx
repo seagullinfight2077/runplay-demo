@@ -17,6 +17,7 @@ import type { LiveItem, Category } from '../data'
 import type { Lang } from '../i18n'
 import { PromptView } from './PromptView'
 import { copyText } from '../clipboard'
+import { buildSkillMarkdown } from '../skillExport'
 
 const MAX_URL = 2048
 
@@ -29,16 +30,15 @@ const tools = [
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
 
-function yamlStr(s: string) {
-  return JSON.stringify(s.replace(/\s+/g, ' ').trim())
-}
-
 export function Drawer({
   item,
+  seed,
   onClose,
   onExitComplete,
 }: {
   item: LiveItem | null
+  /** Variable overrides carried over from Live Studio (only applied when opened with them). */
+  seed?: Record<string, string> | null
   onClose: () => void
   onExitComplete: () => void
 }) {
@@ -47,6 +47,7 @@ export function Drawer({
   const [toast, setToast] = useState<string | null>(null)
   const [vars, setVars] = useState<Record<string, string>>({})
   const [goal, setGoal] = useState('')
+  const [seedCleared, setSeedCleared] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const copiedTimer = useRef<number | undefined>(undefined)
   const toastTimer = useRef<number | undefined>(undefined)
@@ -62,18 +63,22 @@ export function Drawer({
     setCopied(false)
     setToast(null)
     setGoal('')
+    setSeedCleared(false)
     clearTimeout(copiedTimer.current)
     clearTimeout(toastTimer.current)
     if (isEnriched(item)) {
       const defaults: Record<string, string> = {}
       for (const v of item.remixVariables) {
-        defaults[v.key] = v.defaultValue[lang] ?? v.defaultValue.en ?? ''
+        const carried = seed && Object.hasOwn(seed, v.key) ? seed[v.key] : undefined
+        defaults[v.key] = carried ?? v.defaultValue[lang] ?? v.defaultValue.en ?? ''
       }
       setVars(defaults)
     } else {
       setVars({})
     }
-  }, [item, lang])
+  }, [item, lang, seed])
+
+  const carried = !seedCleared && !!(seed && it && isEnriched(it) && Object.keys(seed).length > 0)
 
   useEffect(
     () => () => {
@@ -163,36 +168,7 @@ export function Drawer({
 
   const handleDownloadSkill = () => {
     if (!it) return
-    const idSuffix = it.id.slice(-6)
-    const slug = localTitle(it, 'en')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .slice(0, 57)
-      .replace(/-+$/, '')
-      + '-' + idSuffix
-    const content = `---
-name: ${yamlStr(slug)}
-description: ${yamlStr(localSummary(it, lang))}
-metadata:
-  source: ${yamlStr(it.source)}
-  id: ${yamlStr(it.id)}
-  category: ${yamlStr(it.category)}
-  author: ${yamlStr(it.author)}
-  url: ${yamlStr(it.url)}
-  language: ${yamlStr(lang)}
----
-
-# ${localTitle(it, lang)}
-
-> **Source metadata (review before running in an agent):**
-> ${it.source} · ${it.author} · ${localSummary(it, lang)}
-
----
-
-## Prompt
-
-${promptText}
-`
+    const content = buildSkillMarkdown(it, lang, promptText)
     const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -215,6 +191,7 @@ ${promptText}
       setVars(defaults)
     }
     setGoal('')
+    setSeedCleared(true)
   }
 
   return (
@@ -335,6 +312,7 @@ ${promptText}
                       setVars={setVars}
                       onReset={handleReset}
                       lang={lang}
+                      carried={carried}
                     />
                   ) : (
                     <PendingSection
@@ -422,12 +400,14 @@ function EnrichedSection({
   setVars,
   onReset,
   lang,
+  carried,
 }: {
   item: LiveItem
   vars: Record<string, string>
   setVars: (v: Record<string, string>) => void
   onReset: () => void
   lang: Lang
+  carried: boolean
 }) {
   return (
     <>
@@ -445,6 +425,11 @@ function EnrichedSection({
         </button>
       </div>
       <p className="mt-1 text-[13px] text-ink-2">{tx(ui.drawer.customize, lang)}</p>
+      {carried && (
+        <p className="mt-2 inline-flex rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 text-[12px] font-medium text-accent-ink">
+          {tx(ui.drawer.fromStudio, lang)}
+        </p>
+      )}
 
       <div className="mt-4 space-y-4">
         {item.remixVariables.map(rv => {

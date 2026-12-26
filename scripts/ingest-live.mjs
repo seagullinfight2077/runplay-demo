@@ -130,7 +130,7 @@ function normalizeUrl(url) {
     const u = new URL(url);
     u.hostname = u.hostname.toLowerCase();
     u.hash = '';
-    for (const k of [...u.searchParams.keys()]) {
+    for (const k of Array.from(u.searchParams.keys())) {
       if (/^utm_/i.test(k) || /^(?:fbclid|gclid|mc_[ce]id|_ga)$/i.test(k)) {
         u.searchParams.delete(k);
       }
@@ -601,7 +601,7 @@ async function fetchZenn() {
 class UnionFind {
   constructor(n) {
     this.parent = Array.from({ length: n }, (_, i) => i);
-    this.rank = new Array(n).fill(0);
+    this.rank = Array.from({ length: n }, () => 0);
   }
   find(x) {
     if (this.parent[x] !== x) this.parent[x] = this.find(this.parent[x]);

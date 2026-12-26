@@ -12,8 +12,9 @@ export const langs: { code: Lang; label: string; name: string }[] = [
 ]
 
 const links = [
-  { href: '#radar', label: ui.nav.radar },
-  { href: '#wall', label: ui.nav.wall },
+  { href: '#studio', label: ui.nav.studio },
+  { href: '#featured', label: ui.nav.featured },
+  { href: '#signals', label: ui.nav.signals },
   { href: '#manifesto', label: ui.nav.manifesto },
 ]
 

@@ -167,6 +167,78 @@ export function generatePendingPrompt(item: LiveItem, lang: Lang, goal: string):
   return lines.join('\n')
 }
 
+/* ── Real-data selections (deterministic, from live-playbooks.json) ── */
+
+export function byHeat(items: LiveItem[]): LiveItem[] {
+  return [...items].sort((a, b) => b.heatScore - a.heatScore || a.id.localeCompare(b.id))
+}
+
+/**
+ * Global Top 6: the #1 highest-heat item from each source, topped up with the
+ * highest-heat remaining items overall (the next global giants) until there are
+ * 6 unique items, then sorted by heat descending.
+ */
+export function pickFeatured(items: LiveItem[], count = 6): LiveItem[] {
+  const ranked = byHeat(items)
+  const picked: LiveItem[] = []
+  const seen = new Set<string>()
+  for (const src of sourceList) {
+    const top = ranked.find(i => i.source === src)
+    if (top && !seen.has(top.id)) {
+      picked.push(top)
+      seen.add(top.id)
+    }
+  }
+  for (const it of ranked) {
+    if (picked.length >= count) break
+    if (!seen.has(it.id)) {
+      picked.push(it)
+      seen.add(it.id)
+    }
+  }
+  return byHeat(picked).slice(0, count)
+}
+
+/** Live Studio: the highest-heat enriched item from GitHub, Zenn and Dev.to (falling back to HN, then any). */
+export function pickStudioItems(items: LiveItem[]): LiveItem[] {
+  const ranked = byHeat(items).filter(i => isEnriched(i) && (i.remixPrompt.en || i.remixPrompt['zh-tw']))
+  const out: LiveItem[] = []
+  const take = (src: Source) => {
+    const it = ranked.find(i => i.source === src && !out.includes(i))
+    if (it) out.push(it)
+    return !!it
+  }
+  take('GitHub')
+  take('Zenn')
+  if (!take('Dev.to')) take('Hacker News')
+  for (const it of ranked) {
+    if (out.length >= 3) break
+    if (!out.includes(it)) out.push(it)
+  }
+  return out
+}
+
+export function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return ''
+  }
+}
+
+export function formatDate(iso: string, locale: string, withTime = false): string {
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      ...(withTime ? { hour: '2-digit', minute: '2-digit', timeZoneName: 'shortOffset' } : {}),
+    }).format(new Date(iso))
+  } catch {
+    return iso.slice(0, withTime ? 16 : 10)
+  }
+}
+
 /* ── Data store (module-level fetch, no Provider needed) ───── */
 
 interface DataState {

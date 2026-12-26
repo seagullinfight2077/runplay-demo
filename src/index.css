@@ -47,7 +47,7 @@ h1, h2, h3, h4, button, input, select, textarea {
 }
 
 section[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 112px;
 }
 
 /* ── Type hierarchy ─────────────────────────────── */
@@ -118,4 +118,146 @@ html:lang(zh-TW) body {
 @keyframes node-pulse {
   0%, 100% { transform: scale(1); opacity: 0.6; }
   50% { transform: scale(1.35); opacity: 0; }
+}
+
+/* ── Anchor offsets: clear the fixed nav (taller on mobile) ── */
+[data-anchor] {
+  scroll-margin-top: 112px;
+}
+@media (min-width: 768px) {
+  section[id], [data-anchor] { scroll-margin-top: 80px; }
+}
+
+/* ── Kinetic: hero iridescent light mesh ────────── */
+.hero-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+.mesh-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.42;
+  will-change: transform;
+}
+.hero-backdrop[data-paused='true'] .mesh-blob {
+  animation-play-state: paused;
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesh-blob { animation: none !important; }
+  .border-beam::before { animation: none !important; }
+}
+.mesh-blob-a {
+  width: 560px; height: 420px; left: 8%; top: -120px;
+  background: radial-gradient(closest-side, rgba(0, 113, 227, 0.16), transparent);
+  animation: mesh-drift-a 22s ease-in-out infinite alternate;
+}
+.mesh-blob-b {
+  width: 520px; height: 440px; right: 4%; top: -60px;
+  background: radial-gradient(closest-side, rgba(99, 102, 241, 0.14), transparent);
+  animation: mesh-drift-b 26s ease-in-out infinite alternate;
+}
+.mesh-blob-c {
+  width: 600px; height: 360px; left: 30%; top: 220px;
+  background: radial-gradient(closest-side, rgba(6, 182, 212, 0.12), transparent);
+  animation: mesh-drift-c 30s ease-in-out infinite alternate;
+}
+@keyframes mesh-drift-a { to { transform: translate3d(90px, 60px, 0) scale(1.12); } }
+@keyframes mesh-drift-b { to { transform: translate3d(-110px, 70px, 0) scale(0.92); } }
+@keyframes mesh-drift-c { to { transform: translate3d(-70px, -50px, 0) scale(1.08); } }
+
+/* ── Kinetic: gradient ink for the rotating headline phrase ── */
+.ink-gradient {
+  background-image: linear-gradient(100deg, #0071E3 0%, #4F46E5 70%, #6366F1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── Kinetic: Aceternity-style border beam ──────── */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.border-beam {
+  position: relative;
+  transition: box-shadow 0.6s ease;
+}
+.border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(0, 113, 227, 0.9) 280deg,
+    rgba(99, 102, 241, 0.95) 315deg,
+    rgba(6, 182, 212, 0.9) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam-spin 12s linear infinite;
+  /* Idle: an ultra-subtle whisper of light */
+  opacity: 0.14;
+  pointer-events: none;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+.border-beam[data-running='true'] {
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.07), 0 30px 80px -40px rgba(79, 70, 229, 0.42);
+}
+.border-beam[data-running='true']::before {
+  /* Running: bright, luminous beam */
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(0, 113, 227, 0.55)) brightness(1.15);
+  animation-duration: 1.4s;
+}
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+
+/* ── Kinetic: tilt card shimmer border ──────────── */
+.shimmer-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(120deg, rgba(0, 113, 227, 0.55), rgba(99, 102, 241, 0.5), rgba(6, 182, 212, 0.55), rgba(0, 113, 227, 0.55));
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  animation: shimmer-pan 4s linear infinite;
+}
+.group:hover .shimmer-border { opacity: 1; }
+@keyframes shimmer-pan { to { background-position: 300% 0; } }
+
+
+/* ── Live Studio: flowing sheen on the pipeline progress bar ── */
+.sheen-flow {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-flow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: sheen-sweep 1.1s ease-in-out infinite;
+}
+@keyframes sheen-sweep {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheen-flow::after { animation: none !important; display: none; }
 }
