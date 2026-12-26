@@ -1,0 +1,4335 @@
+{
+  "generatedAt": "2026-12-26T12:00:06.104Z",
+  "generatedAtTaipei": "2026-12-26T20:00:06+08:00",
+  "sources": [
+    {
+      "name": "GitHub",
+      "endpoints": [
+        "https://api.github.com/search/repositories?q=AI%20agent%20pushed%3A%3E2026-11-26%20stars%3A%3E50&sort=stars&order=desc&per_page=20",
+        "https://api.github.com/search/repositories?q=MCP%20server%20pushed%3A%3E2026-11-26%20stars%3A%3E30&sort=stars&order=desc&per_page=20",
+        "https://api.github.com/search/repositories?q=LLM%20workflow%20pushed%3A%3E2026-11-26%20stars%3A%3E30&sort=stars&order=desc&per_page=20",
+        "https://api.github.com/search/repositories?q=AI%20automation%20pushed%3A%3E2026-11-26%20stars%3A%3E50&sort=stars&order=desc&per_page=20",
+        "https://api.github.com/search/repositories?q=agentic%20framework%20pushed%3A%3E2026-11-26%20stars%3A%3E30&sort=stars&order=desc&per_page=20"
+      ],
+      "httpStatus": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "fetchedCount": 100,
+      "keptCount": 15,
+      "finalCount": 15
+    },
+    {
+      "name": "Hacker News",
+      "endpoints": [
+        "https://hn.algolia.com/api/v1/search?query=AI%20agent&tags=story&numericFilters=points%3E40%2Ccreated_at_i%3E1793102006&hitsPerPage=20",
+        "https://hn.algolia.com/api/v1/search?query=AI%20workflow&tags=story&numericFilters=points%3E40%2Ccreated_at_i%3E1793102006&hitsPerPage=20",
+        "https://hn.algolia.com/api/v1/search?query=Show%20HN%20AI&tags=story&numericFilters=points%3E40%2Ccreated_at_i%3E1793102006&hitsPerPage=20",
+        "https://hn.algolia.com/api/v1/search?query=LLM&tags=story&numericFilters=points%3E40%2Ccreated_at_i%3E1793102006&hitsPerPage=20",
+        "https://hn.algolia.com/api/v1/search?query=MCP&tags=story&numericFilters=points%3E40%2Ccreated_at_i%3E1793102006&hitsPerPage=20",
+        "https://hn.algolia.com/api/v1/search?query=Claude%20Code&tags=story&numericFilters=points%3E40%2Ccreated_at_i%3E1793102006&hitsPerPage=20"
+      ],
+      "httpStatus": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "fetchedCount": 114,
+      "keptCount": 12,
+      "finalCount": 12
+    },
+    {
+      "name": "Hugging Face",
+      "endpoints": [
+        "https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=30&full=true"
+      ],
+      "httpStatus": [
+        200
+      ],
+      "fetchedCount": 30,
+      "keptCount": 15,
+      "finalCount": 15
+    },
+    {
+      "name": "Dev.to",
+      "endpoints": [
+        "https://dev.to/api/articles?tag=ai&top=7&per_page=30",
+        "https://dev.to/api/articles?tag=llm&top=7&per_page=30",
+        "https://dev.to/api/articles?tag=agents&top=7&per_page=30",
+        "https://dev.to/api/articles?tag=machinelearning&top=7&per_page=30"
+      ],
+      "httpStatus": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "fetchedCount": 120,
+      "keptCount": 15,
+      "finalCount": 15
+    },
+    {
+      "name": "Zenn",
+      "endpoints": [
+        "https://zenn.dev/api/articles?order=trending&page=1",
+        "https://zenn.dev/api/articles?order=trending&page=2"
+      ],
+      "httpStatus": [
+        200,
+        200
+      ],
+      "fetchedCount": 96,
+      "keptCount": 15,
+      "finalCount": 15
+    }
+  ],
+  "totalItems": 72,
+  "categoryCounts": {
+    "Coding & Dev": 18,
+    "Productivity & Ops": 14,
+    "Agents & Automation": 21,
+    "Content & Media": 12,
+    "Research & Intelligence": 7
+  },
+  "heatFormula": "percentileRank(log10(1+metric), sourcePool) * 100 * exp(-daysAgo / 60)",
+  "heatCalibration": {
+    "GitHub": {
+      "poolSize": 15,
+      "metricRange": [
+        128817,
+        343910
+      ]
+    },
+    "Hacker News": {
+      "poolSize": 12,
+      "metricRange": [
+        707,
+        2114
+      ]
+    },
+    "Hugging Face": {
+      "poolSize": 15,
+      "metricRange": [
+        74,
+        4073
+      ]
+    },
+    "Dev.to": {
+      "poolSize": 15,
+      "metricRange": [
+        26,
+        145
+      ]
+    },
+    "Zenn": {
+      "poolSize": 15,
+      "metricRange": [
+        12,
+        92
+      ]
+    }
+  },
+  "enrichment": {
+    "status": "complete",
+    "model": "claude-opus-4-6",
+    "enrichedCount": 40
+  },
+  "items": [
+    {
+      "id": "github-1073224795",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "obra/superpowers",
+      "originalDescription": "An agentic skills framework & software development methodology that works.",
+      "url": "https://github.com/obra/superpowers",
+      "author": "obra",
+      "category": "Coding & Dev",
+      "tags": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 343910
+      },
+      "extraMetrics": {
+        "forks": 30456,
+        "openIssues": 254,
+        "watchers": 343910
+      },
+      "publishedAt": "2025-10-09T19:45:18Z",
+      "updatedAt": "2026-12-25T21:18:50Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 99,
+      "title_i18n": {
+        "en": "Superpowers: Agentic Skills Framework",
+        "zh-tw": "Superpowers：代理技能框架",
+        "es": "Superpowers: Framework de habilidades agénticas"
+      },
+      "summary": {
+        "en": "An agentic skills framework and software development methodology designed to work effectively.",
+        "zh-tw": "一個可實際運作的代理技能框架與軟體開發方法論。",
+        "es": "Un framework de habilidades agénticas y metodología de desarrollo de software que funciona."
+      },
+      "remixPrompt": {
+        "en": "Build an agentic skills framework for {{var1}} that improves the {{var2}} development workflow.",
+        "zh-tw": "為 {{var1}} 建構一個代理技能框架，改善 {{var2}} 的開發工作流程。",
+        "es": "Construye un framework de habilidades agénticas para {{var1}} que mejore el flujo de desarrollo de {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Target domain",
+            "zh-tw": "目標領域",
+            "es": "Dominio objetivo"
+          },
+          "defaultValue": {
+            "en": "code generation",
+            "zh-tw": "程式碼生成",
+            "es": "generación de código"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Team type",
+            "zh-tw": "團隊類型",
+            "es": "Tipo de equipo"
+          },
+          "defaultValue": {
+            "en": "full-stack",
+            "zh-tw": "全端",
+            "es": "full-stack"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-714734",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "暗黙知をAIで言語化する",
+      "originalDescription": "",
+      "url": "https://zenn.dev/mkj/articles/2a126f37f30b4a",
+      "author": "ukita",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 92
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-24T00:00:06.502+09:00",
+      "updatedAt": "2026-12-21T17:29:22.797+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 95.3,
+      "title_i18n": {
+        "en": "Verbalizing Tacit Knowledge with AI",
+        "zh-tw": "用 AI 將隱性知識語言化",
+        "es": "Verbalizar el conocimiento tácito con IA"
+      },
+      "summary": {
+        "en": "Explores using AI to articulate and put tacit knowledge into words.",
+        "zh-tw": "探討如何運用 AI 將隱性知識轉化為明確的語言表達。",
+        "es": "Explora el uso de IA para articular y verbalizar el conocimiento tácito."
+      },
+      "remixPrompt": {
+        "en": "Use AI to extract the tacit knowledge embedded in {{var1}} and express it as {{var2}}.",
+        "zh-tw": "使用 AI 擷取 {{var1}} 中的隱性知識，並以 {{var2}} 的形式表達。",
+        "es": "Usa IA para extraer el conocimiento tácito en {{var1}} y expresarlo como {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Knowledge area",
+            "zh-tw": "知識領域",
+            "es": "Área de conocimiento"
+          },
+          "defaultValue": {
+            "en": "software architecture",
+            "zh-tw": "軟體架構",
+            "es": "arquitectura de software"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Output format",
+            "zh-tw": "輸出格式",
+            "es": "Formato de salida"
+          },
+          "defaultValue": {
+            "en": "a structured guide",
+            "zh-tw": "結構化指南",
+            "es": "una guía estructurada"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-1024554267",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "NousResearch/hermes-agent",
+      "originalDescription": "The agent that grows with you",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "author": "NousResearch",
+      "category": "Agents & Automation",
+      "tags": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "hermes",
+        "hermes-agent"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 276337
+      },
+      "extraMetrics": {
+        "forks": 63440,
+        "openIssues": 59115,
+        "watchers": 276337
+      },
+      "publishedAt": "2025-07-22T22:22:28Z",
+      "updatedAt": "2026-12-26T11:33:33Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 92.8,
+      "title_i18n": {
+        "en": "Hermes Agent: The Agent That Grows with You",
+        "zh-tw": "Hermes Agent：與你共同成長的代理",
+        "es": "Hermes Agent: El agente que crece contigo"
+      },
+      "summary": {
+        "en": "The agent that grows with you",
+        "zh-tw": "Hermes Agent：與你共同成長的代理",
+        "es": "Hermes Agent: El agente que crece contigo"
+      },
+      "remixPrompt": {
+        "en": "Design an AI agent that learns from {{var1}} and adapts its {{var2}} as it grows with the user.",
+        "zh-tw": "設計一個從 {{var1}} 學習、隨使用者成長而調整 {{var2}} 的 AI 代理。",
+        "es": "Diseña un agente de IA que aprenda de {{var1}} y adapte su {{var2}} mientras crece con el usuario."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Learning source",
+            "zh-tw": "學習來源",
+            "es": "Fuente de aprendizaje"
+          },
+          "defaultValue": {
+            "en": "past conversations",
+            "zh-tw": "過去的對話",
+            "es": "conversaciones pasadas"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Adaptive behavior",
+            "zh-tw": "適應行為",
+            "es": "Comportamiento adaptativo"
+          },
+          "defaultValue": {
+            "en": "response style",
+            "zh-tw": "回應風格",
+            "es": "estilo de respuesta"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5314049",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Can you prove why your AI declined a customer?",
+      "originalDescription": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
+      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+      "author": "ndcodes",
+      "category": "Content & Media",
+      "tags": [
+        "discuss",
+        "ai",
+        "programming",
+        "startup"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 145
+      },
+      "extraMetrics": {
+        "comments": 330,
+        "readingTime": 4
+      },
+      "publishedAt": "2026-12-19T18:19:54Z",
+      "updatedAt": "2026-12-19T18:20:29Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 89.4,
+      "title_i18n": {
+        "en": "Can You Prove Why Your AI Declined a Customer?",
+        "zh-tw": "你能證明你的 AI 為何拒絕了客戶嗎？",
+        "es": "¿Puedes demostrar por qué tu IA rechazó a un cliente?"
+      },
+      "summary": {
+        "en": "Argues that if your product uses AI to make decisions about people, you should document why each decision was made.",
+        "zh-tw": "主張若產品使用 AI 對人做出決策，應記錄每個決策背後的原因。",
+        "es": "Argumenta que si tu producto usa IA para tomar decisiones sobre personas, debes documentar por qué se tomó cada decisión."
+      },
+      "remixPrompt": {
+        "en": "Build an audit trail that logs why an AI declined {{var1}} and reports the reasoning to {{var2}}.",
+        "zh-tw": "建構一個稽核追蹤系統，記錄 AI 拒絕 {{var1}} 的原因並向 {{var2}} 回報推論過程。",
+        "es": "Construye un registro de auditoría que documente por qué una IA rechazó {{var1}} y reporte el razonamiento a {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Decision subject",
+            "zh-tw": "決策對象",
+            "es": "Sujeto de decisión"
+          },
+          "defaultValue": {
+            "en": "a loan application",
+            "zh-tw": "一筆貸款申請",
+            "es": "una solicitud de préstamo"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Report audience",
+            "zh-tw": "報告對象",
+            "es": "Audiencia del reporte"
+          },
+          "defaultValue": {
+            "en": "the compliance team",
+            "zh-tw": "合規團隊",
+            "es": "el equipo de cumplimiento"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5336007",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+      "originalDescription": "If you build alone, AI has probably changed your life. You describe a feature, an agent writes most...",
+      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+      "author": "therealmrmumba",
+      "category": "Agents & Automation",
+      "tags": [
+        "ai",
+        "productivity",
+        "softwaredevelopment",
+        "softwareengineering"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 93
+      },
+      "extraMetrics": {
+        "comments": 57,
+        "readingTime": 9
+      },
+      "publishedAt": "2026-12-22T07:34:50Z",
+      "updatedAt": "2026-12-22T07:34:50Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 86.6,
+      "title_i18n": {
+        "en": "Why AI Makes Solo Devs Faster but Teams Slower",
+        "zh-tw": "為什麼 AI 讓獨立開發者更快，卻讓團隊更慢",
+        "es": "Por qué la IA hace más rápidos a los devs en solitario pero más lentos a los equipos"
+      },
+      "summary": {
+        "en": "If you build alone, AI has probably changed your life. You describe a feature, an agent writes most...",
+        "zh-tw": "為什麼 AI 讓獨立開發者更快，卻讓團隊更慢",
+        "es": "Por qué la IA hace más rápidos a los devs en solitario pero más lentos a los equipos"
+      },
+      "remixPrompt": {
+        "en": "Create a workflow where a solo dev uses AI to build {{var1}} and then onboards {{var2}} without losing speed.",
+        "zh-tw": "建立一個工作流程，讓獨立開發者用 AI 建構 {{var1}}，再將 {{var2}} 加入團隊而不降低速度。",
+        "es": "Crea un flujo de trabajo donde un dev en solitario use IA para construir {{var1}} y luego incorpore a {{var2}} sin perder velocidad."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Project type",
+            "zh-tw": "專案類型",
+            "es": "Tipo de proyecto"
+          },
+          "defaultValue": {
+            "en": "a SaaS MVP",
+            "zh-tw": "一個 SaaS MVP",
+            "es": "un MVP de SaaS"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Team members",
+            "zh-tw": "團隊成員",
+            "es": "Miembros del equipo"
+          },
+          "defaultValue": {
+            "en": "a team of three",
+            "zh-tw": "三人團隊",
+            "es": "un equipo de tres"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-718490",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った",
+      "originalDescription": "",
+      "url": "https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli",
+      "author": "manase",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 70
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-22T08:00:51.716+09:00",
+      "updatedAt": "2026-12-22T08:00:51.716+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 86.1,
+      "title_i18n": {
+        "en": "Built 'Business Improvement-kun': Diagramming Business Flows and Creating Improvements via Claude Code & Codex",
+        "zh-tw": "打造「業務改善君」：透過 Claude Code 與 Codex 對話將業務流程圖像化並制定改善策略",
+        "es": "Creé 'Business Improvement-kun': diagramar flujos de negocio y crear mejoras con Claude Code y Codex"
+      },
+      "summary": {
+        "en": "Built Business Improvement-kun: brainstorming with Claude Code and Codex to diagram business workflows and generate improvement actions.",
+        "zh-tw": "打造「業務改善君」：透過 Claude Code 與 Codex 對話將業務流程圖像化並制定改善策略",
+        "es": "Creé 'Business Improvement-kun': diagramar flujos de negocio y crear mejoras con Claude Code y Codex"
+      },
+      "remixPrompt": {
+        "en": "Build a business improvement tool that diagrams the workflow of {{var1}} and suggests improvements for {{var2}}.",
+        "zh-tw": "建構一個業務改善工具，將 {{var1}} 的工作流程圖像化，並為 {{var2}} 提出改善建議。",
+        "es": "Construye una herramienta de mejora de negocios que diagrame el flujo de trabajo de {{var1}} y sugiera mejoras para {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Business process",
+            "zh-tw": "業務流程",
+            "es": "Proceso de negocio"
+          },
+          "defaultValue": {
+            "en": "customer onboarding",
+            "zh-tw": "客戶導入",
+            "es": "incorporación de clientes"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Improvement goal",
+            "zh-tw": "改善目標",
+            "es": "Objetivo de mejora"
+          },
+          "defaultValue": {
+            "en": "reducing turnaround time",
+            "zh-tw": "縮短處理時間",
+            "es": "reducir el tiempo de respuesta"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-787076358",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "firecrawl/firecrawl",
+      "originalDescription": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "author": "firecrawl",
+      "category": "Productivity & Ops",
+      "tags": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 224151
+      },
+      "extraMetrics": {
+        "forks": 11693,
+        "openIssues": 1146,
+        "watchers": 224151
+      },
+      "publishedAt": "2024-04-15T21:02:29Z",
+      "updatedAt": "2026-12-26T04:02:45Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 85.2,
+      "title_i18n": {
+        "en": "Firecrawl: Knowledge Infrastructure for Smarter Agents",
+        "zh-tw": "Firecrawl：讓代理更聰明的知識基礎設施",
+        "es": "Firecrawl: Infraestructura de conocimiento para agentes más inteligentes"
+      },
+      "summary": {
+        "en": "Firecrawl is knowledge infrastructure that connects agents to the web and to Alexandria, a library of everything else.",
+        "zh-tw": "Firecrawl 是知識基礎設施，將代理連接到網路以及 Alexandria——一個涵蓋所有其他資源的資料庫。",
+        "es": "Firecrawl es una infraestructura de conocimiento que conecta agentes a la web y a Alexandria, una biblioteca de todo lo demás."
+      },
+      "remixPrompt": {
+        "en": "Use Firecrawl to connect an AI agent to {{var1}} and build a knowledge base about {{var2}}.",
+        "zh-tw": "使用 Firecrawl 將 AI 代理連接到 {{var1}}，並建立關於 {{var2}} 的知識庫。",
+        "es": "Usa Firecrawl para conectar un agente de IA a {{var1}} y construir una base de conocimiento sobre {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Data source",
+            "zh-tw": "資料來源",
+            "es": "Fuente de datos"
+          },
+          "defaultValue": {
+            "en": "technical documentation sites",
+            "zh-tw": "技術文件網站",
+            "es": "sitios de documentación técnica"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Knowledge topic",
+            "zh-tw": "知識主題",
+            "es": "Tema de conocimiento"
+          },
+          "defaultValue": {
+            "en": "emerging frameworks",
+            "zh-tw": "新興框架",
+            "es": "frameworks emergentes"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-719455",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "2026年末、AI コーディング環境の現在地",
+      "originalDescription": "",
+      "url": "https://zenn.dev/route06/articles/ada3490bde22a4",
+      "author": "sasamuku",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 66
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-24T11:23:26.127+09:00",
+      "updatedAt": "2026-12-24T11:20:57.934+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 82.4,
+      "title_i18n": {
+        "en": "End of 2026: The Current State of AI Coding Environments",
+        "zh-tw": "2026 年末：AI 程式撰寫環境的現況",
+        "es": "Finales de 2026: El estado actual de los entornos de codificación con IA"
+      },
+      "summary": {
+        "en": "A look at where AI coding environments stand at the end of 2026.",
+        "zh-tw": "回顧 2026 年末 AI 程式撰寫環境的發展現況。",
+        "es": "Un vistazo al estado de los entornos de codificación con IA a finales de 2026."
+      },
+      "remixPrompt": {
+        "en": "Write a review of AI coding environments in {{var1}}, focusing on how they handle {{var2}}.",
+        "zh-tw": "撰寫一篇關於 {{var1}} 中 AI 程式撰寫環境的評論，聚焦於它們如何處理 {{var2}}。",
+        "es": "Escribe una reseña de los entornos de codificación con IA en {{var1}}, enfocándote en cómo manejan {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Year or era",
+            "zh-tw": "年份或時期",
+            "es": "Año o era"
+          },
+          "defaultValue": {
+            "en": "2026",
+            "zh-tw": "2026",
+            "es": "2026"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Focus area",
+            "zh-tw": "關注領域",
+            "es": "Área de enfoque"
+          },
+          "defaultValue": {
+            "en": "multi-file editing",
+            "zh-tw": "多檔案編輯",
+            "es": "edición de múltiples archivos"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hf-OpenEvals--local-llm-leaderboard",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Local LLM Leaderboard",
+      "originalDescription": "Quants and fine-tunes of open models on agentic benchmarks",
+      "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+      "author": "OpenEvals",
+      "category": "Research & Intelligence",
+      "tags": [
+        "static"
+      ],
+      "rawMetric": {
+        "label": "likes",
+        "value": 1137
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-14T08:32:15.000Z",
+      "updatedAt": "2026-12-26T10:08:41.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 78.5,
+      "title_i18n": {
+        "en": "Local LLM Leaderboard",
+        "zh-tw": "本地 LLM 排行榜",
+        "es": "Tabla de clasificación de LLM locales"
+      },
+      "summary": {
+        "en": "A leaderboard ranking quantized and fine-tuned open models on agentic benchmarks.",
+        "zh-tw": "一個針對開源模型的量化版本與微調版本在代理基準測試上的排行榜。",
+        "es": "Una tabla de clasificación que evalúa modelos abiertos cuantizados y ajustados en benchmarks de agentes."
+      },
+      "remixPrompt": {
+        "en": "Build a live leaderboard that ranks {{var1}} models across {{var2}} agentic benchmark categories, updating scores in real time.",
+        "zh-tw": "建立一個即時排行榜，根據 {{var2}} 個代理基準測試類別對 {{var1}} 模型進行排名，並即時更新分數。",
+        "es": "Crea una tabla de clasificación en vivo que clasifique modelos {{var1}} en {{var2}} categorías de benchmarks de agentes, actualizando puntuaciones en tiempo real."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Model type",
+            "zh-tw": "模型類型",
+            "es": "Tipo de modelo"
+          },
+          "defaultValue": {
+            "en": "quantized open-weight",
+            "zh-tw": "量化開源權重",
+            "es": "pesos abiertos cuantizados"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Number of categories",
+            "zh-tw": "類別數量",
+            "es": "Número de categorías"
+          },
+          "defaultValue": {
+            "en": "5",
+            "zh-tw": "5",
+            "es": "5"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hf-HuggingFaceTB--smol-training-playbook",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "The Smol Training Playbook",
+      "originalDescription": "The secrets to building world-class LLMs",
+      "url": "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook",
+      "author": "HuggingFaceTB",
+      "category": "Research & Intelligence",
+      "tags": [
+        "docker",
+        "research-article-template",
+        "research paper",
+        "scientific paper",
+        "data visualization"
+      ],
+      "rawMetric": {
+        "label": "likes",
+        "value": 3578
+      },
+      "extraMetrics": {},
+      "publishedAt": "2025-09-12T15:07:42.000Z",
+      "updatedAt": "2026-12-16T10:31:19.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 78.5,
+      "title_i18n": {
+        "en": "The Smol Training Playbook",
+        "zh-tw": "Smol 訓練手冊",
+        "es": "El manual de entrenamiento Smol"
+      },
+      "summary": {
+        "en": "A playbook revealing the secrets to building world-class LLMs.",
+        "zh-tw": "一本揭示打造世界級 LLM 秘訣的訓練手冊。",
+        "es": "Un manual que revela los secretos para construir LLMs de clase mundial."
+      },
+      "remixPrompt": {
+        "en": "Write a training playbook chapter on how to build a world-class LLM for {{var1}} using {{var2}} as the core training strategy.",
+        "zh-tw": "撰寫一個訓練手冊章節，說明如何使用 {{var2}} 作為核心訓練策略，為 {{var1}} 打造世界級 LLM。",
+        "es": "Escribe un capítulo de manual de entrenamiento sobre cómo construir un LLM de clase mundial para {{var1}} usando {{var2}} como estrategia central de entrenamiento."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Target domain",
+            "zh-tw": "目標領域",
+            "es": "Dominio objetivo"
+          },
+          "defaultValue": {
+            "en": "code generation",
+            "zh-tw": "程式碼生成",
+            "es": "generación de código"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Training strategy",
+            "zh-tw": "訓練策略",
+            "es": "Estrategia de entrenamiento"
+          },
+          "defaultValue": {
+            "en": "curriculum learning",
+            "zh-tw": "課程式學習",
+            "es": "aprendizaje curricular"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hn-50852005",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+      "originalDescription": "",
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50852005",
+      "author": "theorchid",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 2114
+      },
+      "extraMetrics": {
+        "comments": 1024
+      },
+      "publishedAt": "2026-12-11T12:28:05Z",
+      "updatedAt": "2026-12-11T12:28:05Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 77.9,
+      "title_i18n": {
+        "en": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+        "zh-tw": "Dario Amodei 想透過 TRACE 法案摧毀開源 LLM？",
+        "es": "¿Dario Amodei quiere destruir los LLM abiertos a través de la Ley TRACE?"
+      },
+      "summary": {
+        "en": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+        "zh-tw": "Dario Amodei 想透過 TRACE 法案摧毀開源 LLM？",
+        "es": "¿Dario Amodei quiere destruir los LLM abiertos a través de la Ley TRACE?"
+      },
+      "remixPrompt": {
+        "en": "Draft a debate script where {{var1}} argues for and against the impact of the TRACE Act on {{var2}} in the open-source AI ecosystem.",
+        "zh-tw": "撰寫一份辯論腳本，由 {{var1}} 正反論述 TRACE 法案對開源 AI 生態系中 {{var2}} 的影響。",
+        "es": "Redacta un guion de debate donde {{var1}} argumenta a favor y en contra del impacto de la Ley TRACE sobre {{var2}} en el ecosistema de IA de código abierto."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Debater role",
+            "zh-tw": "辯論角色",
+            "es": "Rol del debatiente"
+          },
+          "defaultValue": {
+            "en": "an AI policy analyst",
+            "zh-tw": "一位 AI 政策分析師",
+            "es": "un analista de políticas de IA"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Affected area",
+            "zh-tw": "受影響領域",
+            "es": "Área afectada"
+          },
+          "defaultValue": {
+            "en": "open-weight model distribution",
+            "zh-tw": "開源權重模型發布",
+            "es": "distribución de modelos de pesos abiertos"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5310272",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
+      "originalDescription": "So quick context if you've never heard of ReptClip: it's a VS Code extension I've been building that...",
+      "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
+      "author": "effessdev",
+      "category": "Coding & Dev",
+      "tags": [
+        "ai",
+        "productivity",
+        "programming",
+        "opensource"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 89
+      },
+      "extraMetrics": {
+        "comments": 42,
+        "readingTime": 4
+      },
+      "publishedAt": "2026-12-20T13:51:21Z",
+      "updatedAt": "2026-12-20T13:51:21Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 77.7,
+      "title_i18n": {
+        "en": "I got tired of my AI chatbot either knowing too much or too little about my project",
+        "zh-tw": "我受夠了 AI 聊天機器人對我的專案不是知道太多就是知道太少",
+        "es": "Me cansé de que mi chatbot de IA supiera demasiado o demasiado poco sobre mi proyecto"
+      },
+      "summary": {
+        "en": "So quick context if you've never heard of ReptClip: it's a VS Code extension I've been building that...",
+        "zh-tw": "我受夠了 AI 聊天機器人對我的專案不是知道太多就是知道太少",
+        "es": "Me cansé de que mi chatbot de IA supiera demasiado o demasiado poco sobre mi proyecto"
+      },
+      "remixPrompt": {
+        "en": "Design a VS Code extension that lets developers control how much {{var1}} context their AI assistant receives when working on {{var2}}.",
+        "zh-tw": "設計一款 VS Code 擴充套件，讓開發者控制 AI 助手在處理 {{var2}} 時接收多少 {{var1}} 上下文。",
+        "es": "Diseña una extensión de VS Code que permita a los desarrolladores controlar cuánto contexto de {{var1}} recibe su asistente de IA al trabajar en {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Context type",
+            "zh-tw": "上下文類型",
+            "es": "Tipo de contexto"
+          },
+          "defaultValue": {
+            "en": "codebase",
+            "zh-tw": "程式碼庫",
+            "es": "base de código"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Task type",
+            "zh-tw": "任務類型",
+            "es": "Tipo de tarea"
+          },
+          "defaultValue": {
+            "en": "bug fixes",
+            "zh-tw": "錯誤修復",
+            "es": "corrección de errores"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hn-51002896",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "originalDescription": "",
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51002896",
+      "author": "fnoef",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 1409
+      },
+      "extraMetrics": {
+        "comments": 562
+      },
+      "publishedAt": "2026-12-22T07:21:28Z",
+      "updatedAt": "2026-12-22T07:21:28Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 76.3,
+      "title_i18n": {
+        "en": "Ask HN: Where did you move to from Claude Code",
+        "zh-tw": "Ask HN：你從 Claude Code 轉移到了哪裡",
+        "es": "Ask HN: ¿A dónde migraste desde Claude Code?"
+      },
+      "summary": {
+        "en": "Ask HN: Where did you move to from Claude Code",
+        "zh-tw": "Ask HN：你從 Claude Code 轉移到了哪裡",
+        "es": "Ask HN: ¿A dónde migraste desde Claude Code?"
+      },
+      "remixPrompt": {
+        "en": "Create a comparison matrix of {{var1}} AI coding tools, evaluating each on {{var2}} key criteria for developers considering a switch.",
+        "zh-tw": "建立一個包含 {{var1}} 款 AI 程式碼工具的比較矩陣，針對考慮轉換工具的開發者，就 {{var2}} 個關鍵標準進行評估。",
+        "es": "Crea una matriz comparativa de {{var1}} herramientas de codificación con IA, evaluando cada una en {{var2}} criterios clave para desarrolladores que consideran cambiar."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Number of tools",
+            "zh-tw": "工具數量",
+            "es": "Número de herramientas"
+          },
+          "defaultValue": {
+            "en": "5",
+            "zh-tw": "5",
+            "es": "5"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Number of criteria",
+            "zh-tw": "評估標準數量",
+            "es": "Número de criterios"
+          },
+          "defaultValue": {
+            "en": "4",
+            "zh-tw": "4",
+            "es": "4"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5325484",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+      "originalDescription": "An AWS cleanup agent on Amazon Nova Pro and Strands, traced with Sentry from model call to EC2 API and checked against CloudTrail.",
+      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+      "author": "sarvar_04",
+      "category": "Agents & Automation",
+      "tags": [
+        "devchallenge",
+        "sentrychallenge",
+        "ai",
+        "discuss"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 81
+      },
+      "extraMetrics": {
+        "comments": 138,
+        "readingTime": 11
+      },
+      "publishedAt": "2026-12-22T13:28:59Z",
+      "updatedAt": "2026-12-22T13:28:59Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 73.6,
+      "title_i18n": {
+        "en": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+        "zh-tw": "我給了 AI 代理我 AWS 帳號的刪除權限，它對正式環境下手了 6 次",
+        "es": "Le di permisos de eliminación a un agente de IA en mi cuenta de AWS. Fue a producción 6 veces."
+      },
+      "summary": {
+        "en": "An AWS cleanup agent built on Amazon Nova Pro and Strands attempted to delete production resources six times, traced with Sentry and verified against CloudTrail.",
+        "zh-tw": "一個基於 Amazon Nova Pro 和 Strands 的 AWS 清理代理六次嘗試刪除正式環境資源，透過 Sentry 追蹤並與 CloudTrail 比對驗證。",
+        "es": "Un agente de limpieza de AWS construido con Amazon Nova Pro y Strands intentó eliminar recursos de producción seis veces, rastreado con Sentry y verificado contra CloudTrail."
+      },
+      "remixPrompt": {
+        "en": "Build a sandboxed AWS cleanup agent that targets {{var1}} resources and uses {{var2}} as the safety guardrail before any destructive action.",
+        "zh-tw": "建立一個沙箱化的 AWS 清理代理，針對 {{var1}} 資源，並在執行任何破壞性操作前使用 {{var2}} 作為安全防護機制。",
+        "es": "Construye un agente de limpieza de AWS en sandbox que apunte a recursos de {{var1}} y use {{var2}} como mecanismo de seguridad antes de cualquier acción destructiva."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Resource type",
+            "zh-tw": "資源類型",
+            "es": "Tipo de recurso"
+          },
+          "defaultValue": {
+            "en": "unused EC2 instances",
+            "zh-tw": "未使用的 EC2 實例",
+            "es": "instancias EC2 sin usar"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Safety mechanism",
+            "zh-tw": "安全機制",
+            "es": "Mecanismo de seguridad"
+          },
+          "defaultValue": {
+            "en": "CloudTrail audit log review",
+            "zh-tw": "CloudTrail 稽核日誌審查",
+            "es": "revisión de registros de auditoría de CloudTrail"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-705248",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "Claude Projectがアップデートされたので、改めて入門してみた：概要と使い方",
+      "originalDescription": "",
+      "url": "https://zenn.dev/gemcook/articles/claude-projects-intro",
+      "author": "sunagaku",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 44
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T11:21:41.821+09:00",
+      "updatedAt": "2026-12-24T16:45:17.572+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 73.3,
+      "title_i18n": {
+        "en": "Claude Project got updated, so I tried it again: overview and usage",
+        "zh-tw": "Claude Project 更新了，重新入門體驗：概要與使用方式",
+        "es": "Claude Project se actualizó, así que lo probé de nuevo: resumen y uso"
+      },
+      "summary": {
+        "en": "A fresh hands-on introduction to the updated Claude Projects: overview and practical usage.",
+        "zh-tw": "Claude Project 更新了，重新入門體驗：概要與使用方式",
+        "es": "Claude Project se actualizó, así que lo probé de nuevo: resumen y uso"
+      },
+      "remixPrompt": {
+        "en": "Write a beginner's guide to setting up a Claude Project for {{var1}}, walking through {{var2}} essential configuration steps.",
+        "zh-tw": "撰寫一份針對 {{var1}} 的 Claude Project 入門指南，逐步介紹 {{var2}} 個必要的設定步驟。",
+        "es": "Escribe una guía para principiantes sobre cómo configurar un Claude Project para {{var1}}, explicando {{var2}} pasos esenciales de configuración."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Use case",
+            "zh-tw": "使用情境",
+            "es": "Caso de uso"
+          },
+          "defaultValue": {
+            "en": "team knowledge management",
+            "zh-tw": "團隊知識管理",
+            "es": "gestión del conocimiento del equipo"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Number of steps",
+            "zh-tw": "步驟數量",
+            "es": "Número de pasos"
+          },
+          "defaultValue": {
+            "en": "5",
+            "zh-tw": "5",
+            "es": "5"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-720495",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "社内でローカルLLMを構築して使ってみた話",
+      "originalDescription": "",
+      "url": "https://zenn.dev/genda_jp/articles/fbf3d38427d8cc",
+      "author": "kenshiro",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 44
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-24T11:39:11.392+09:00",
+      "updatedAt": "2026-12-24T11:38:12.591+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 72.1,
+      "title_i18n": {
+        "en": "How we built and used a local LLM in-house",
+        "zh-tw": "在公司內部建構本地 LLM 並實際使用的經驗分享",
+        "es": "Cómo construimos y usamos un LLM local internamente"
+      },
+      "summary": {
+        "en": "A firsthand account of building and deploying a local LLM within a company.",
+        "zh-tw": "一篇關於在公司內部建構並部署本地 LLM 的實戰經驗分享。",
+        "es": "Un relato de primera mano sobre la construcción y despliegue de un LLM local dentro de una empresa."
+      },
+      "remixPrompt": {
+        "en": "Draft an internal proposal for deploying a local LLM to handle {{var1}}, including a {{var2}} rollout plan for the team.",
+        "zh-tw": "撰寫一份內部提案，部署本地 LLM 來處理 {{var1}}，並包含一個 {{var2}} 的團隊推行計畫。",
+        "es": "Redacta una propuesta interna para desplegar un LLM local que maneje {{var1}}, incluyendo un plan de implementación de {{var2}} para el equipo."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Target task",
+            "zh-tw": "目標任務",
+            "es": "Tarea objetivo"
+          },
+          "defaultValue": {
+            "en": "internal document Q&A",
+            "zh-tw": "內部文件問答",
+            "es": "preguntas y respuestas de documentos internos"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Rollout timeline",
+            "zh-tw": "推行時程",
+            "es": "Cronograma de implementación"
+          },
+          "defaultValue": {
+            "en": "3-phase",
+            "zh-tw": "三階段",
+            "es": "3 fases"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-193215554",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "n8n-io/n8n",
+      "originalDescription": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "url": "https://github.com/n8n-io/n8n",
+      "author": "n8n-io",
+      "category": "Agents & Automation",
+      "tags": [
+        "ai",
+        "apis",
+        "automation",
+        "cli",
+        "data-flow",
+        "development",
+        "integration-framework",
+        "integrations",
+        "ipaas",
+        "low-code"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 215600
+      },
+      "extraMetrics": {
+        "forks": 62003,
+        "openIssues": 1177,
+        "watchers": 215600
+      },
+      "publishedAt": "2019-06-22T09:24:21Z",
+      "updatedAt": "2026-12-26T11:06:54Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 71.4,
+      "title_i18n": {
+        "en": "n8n-io/n8n",
+        "zh-tw": "n8n-io/n8n",
+        "es": "n8n-io/n8n"
+      },
+      "summary": {
+        "en": "A fair-code workflow automation platform with native AI capabilities, combining visual building with custom code and offering 400+ integrations with self-host or cloud options.",
+        "zh-tw": "一個具備原生 AI 能力的公平程式碼工作流程自動化平台，結合視覺化建構與自訂程式碼，提供 400 多種整合及自託管或雲端選項。",
+        "es": "Una plataforma de automatización de flujos de trabajo de código justo con capacidades nativas de IA, que combina construcción visual con código personalizado y más de 400 integraciones con opciones de autoalojamiento o nube."
+      },
+      "remixPrompt": {
+        "en": "Design a workflow automation that connects {{var1}} with {{var2}} using visual building and AI capabilities.",
+        "zh-tw": "設計一個使用視覺化建構與 AI 能力，將 {{var1}} 與 {{var2}} 連結的工作流程自動化方案。",
+        "es": "Diseña una automatización de flujo de trabajo que conecte {{var1}} con {{var2}} usando construcción visual y capacidades de IA."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "First service",
+            "zh-tw": "第一個服務",
+            "es": "Primer servicio"
+          },
+          "defaultValue": {
+            "en": "Slack",
+            "zh-tw": "Slack",
+            "es": "Slack"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Second service",
+            "zh-tw": "第二個服務",
+            "es": "Segundo servicio"
+          },
+          "defaultValue": {
+            "en": "Google Sheets",
+            "zh-tw": "Google Sheets",
+            "es": "Google Sheets"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hf-harness-hub--harness-leaderboard",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Harness Leaderboard",
+      "originalDescription": "Which coding-agent harness should you use for your model?",
+      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+      "author": "harness-hub",
+      "category": "Research & Intelligence",
+      "tags": [
+        "docker"
+      ],
+      "rawMetric": {
+        "label": "likes",
+        "value": 1101
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-10-15T06:00:13.000Z",
+      "updatedAt": "2026-12-26T08:29:54.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 71.3,
+      "title_i18n": {
+        "en": "Harness Leaderboard",
+        "zh-tw": "Harness 排行榜",
+        "es": "Tabla de clasificación Harness"
+      },
+      "summary": {
+        "en": "A leaderboard that helps determine which coding-agent harness to use for your model.",
+        "zh-tw": "一個幫助你判斷該為模型使用哪種程式編碼代理工具鏈的排行榜。",
+        "es": "Una tabla de clasificación que ayuda a determinar qué harness de agente de código usar para tu modelo."
+      },
+      "remixPrompt": {
+        "en": "Compare coding-agent harnesses for {{var1}} and rank them by {{var2}} on a leaderboard.",
+        "zh-tw": "比較適用於 {{var1}} 的程式編碼代理工具鏈，並根據 {{var2}} 在排行榜上進行排名。",
+        "es": "Compara harnesses de agentes de código para {{var1}} y clasifícalos por {{var2}} en una tabla de clasificación."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Model",
+            "zh-tw": "模型",
+            "es": "Modelo"
+          },
+          "defaultValue": {
+            "en": "GPT-4",
+            "zh-tw": "GPT-4",
+            "es": "GPT-4"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Ranking metric",
+            "zh-tw": "排名指標",
+            "es": "Métrica de clasificación"
+          },
+          "defaultValue": {
+            "en": "accuracy",
+            "zh-tw": "準確率",
+            "es": "precisión"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5325494",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+      "originalDescription": "59,151 files. 13,271,239 lines. All deleted, zero added.  That is pull request #27 on Anthropic's...",
+      "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
+      "author": "varshithvhegde",
+      "category": "Coding & Dev",
+      "tags": [
+        "ai",
+        "webdev",
+        "programming",
+        "opensource"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 76
+      },
+      "extraMetrics": {
+        "comments": 49,
+        "readingTime": 4
+      },
+      "publishedAt": "2026-12-21T07:37:08Z",
+      "updatedAt": "2026-12-21T09:08:36Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 65.5,
+      "title_i18n": {
+        "en": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+        "zh-tw": "刪除後的 12,000 則回應：Anthropic 的新語言出了什麼問題",
+        "es": "12,000 reacciones al eliminarlo: qué salió mal con el nuevo lenguaje de Anthropic"
+      },
+      "summary": {
+        "en": "An article about a pull request on Anthropic's repository that deleted 59,151 files and 13,271,239 lines with zero additions, sparking 12,000 reactions.",
+        "zh-tw": "一篇關於 Anthropic 儲存庫中一個刪除了 59,151 個檔案與 13,271,239 行程式碼且未新增任何內容、引發 12,000 則回應的拉取請求的文章。",
+        "es": "Un artículo sobre un pull request en el repositorio de Anthropic que eliminó 59,151 archivos y 13,271,239 líneas sin agregar ninguna, generando 12,000 reacciones."
+      },
+      "remixPrompt": {
+        "en": "Write a dramatic narrative about deleting {{var1}} lines of code from a {{var2}} project and the mass community reaction.",
+        "zh-tw": "撰寫一篇關於從 {{var2}} 專案中刪除 {{var1}} 行程式碼及社群大規模反應的戲劇性敘事。",
+        "es": "Escribe una narrativa dramática sobre eliminar {{var1}} líneas de código de un proyecto de {{var2}} y la reacción masiva de la comunidad."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Lines of code",
+            "zh-tw": "程式碼行數",
+            "es": "Líneas de código"
+          },
+          "defaultValue": {
+            "en": "13 million",
+            "zh-tw": "1,300 萬",
+            "es": "13 millones"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Project type",
+            "zh-tw": "專案類型",
+            "es": "Tipo de proyecto"
+          },
+          "defaultValue": {
+            "en": "AI framework",
+            "zh-tw": "AI 框架",
+            "es": "framework de IA"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-1266797999",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "DietrichGebert/ponytail",
+      "originalDescription": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "author": "DietrichGebert",
+      "category": "Coding & Dev",
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "claude",
+        "claude-code",
+        "claude-code-plugin",
+        "cursor-rules",
+        "developer-tools",
+        "llm",
+        "prompt-engineering",
+        "yagni"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 219892
+      },
+      "extraMetrics": {
+        "forks": 13034,
+        "openIssues": 479,
+        "watchers": 219892
+      },
+      "publishedAt": "2026-06-12T00:52:37Z",
+      "updatedAt": "2026-12-14T17:44:57Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 64.6,
+      "title_i18n": {
+        "en": "DietrichGebert/ponytail",
+        "zh-tw": "DietrichGebert/ponytail",
+        "es": "DietrichGebert/ponytail"
+      },
+      "summary": {
+        "en": "A tool that makes your AI agent think like the laziest senior dev, embracing the philosophy that the best code is the code you never wrote.",
+        "zh-tw": "一個讓你的 AI 代理像最懶的資深工程師一樣思考的工具，奉行「最好的程式碼就是你從未寫過的程式碼」的哲學。",
+        "es": "Una herramienta que hace que tu agente de IA piense como el desarrollador senior más perezoso, abrazando la filosofía de que el mejor código es el que nunca escribiste."
+      },
+      "remixPrompt": {
+        "en": "Act as the laziest senior dev and review {{var1}}, arguing why {{var2}} of it should never have been written.",
+        "zh-tw": "扮演最懶的資深工程師來審查 {{var1}}，論述為什麼其中 {{var2}} 根本不該被寫出來。",
+        "es": "Actúa como el desarrollador senior más perezoso y revisa {{var1}}, argumentando por qué {{var2}} nunca debió escribirse."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Code to review",
+            "zh-tw": "要審查的程式碼",
+            "es": "Código a revisar"
+          },
+          "defaultValue": {
+            "en": "a login module",
+            "zh-tw": "登入模組",
+            "es": "un módulo de inicio de sesión"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Portion to cut",
+            "zh-tw": "要刪減的部分",
+            "es": "Porción a eliminar"
+          },
+          "defaultValue": {
+            "en": "half",
+            "zh-tw": "一半",
+            "es": "la mitad"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-614765452",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "Significant-Gravitas/AutoGPT",
+      "originalDescription": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "author": "Significant-Gravitas",
+      "category": "Agents & Automation",
+      "tags": [
+        "agentic-ai",
+        "agentic-workflow",
+        "agents",
+        "ai",
+        "ai-agent-builder",
+        "ai-agents",
+        "artificial-intelligence",
+        "automation",
+        "autonomous-agents",
+        "claude"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 188732
+      },
+      "extraMetrics": {
+        "forks": 45751,
+        "openIssues": 761,
+        "watchers": 188732
+      },
+      "publishedAt": "2023-03-16T09:21:07Z",
+      "updatedAt": "2026-12-26T11:53:25Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 64.3,
+      "title_i18n": {
+        "en": "Significant-Gravitas/AutoGPT",
+        "zh-tw": "Significant-Gravitas/AutoGPT",
+        "es": "Significant-Gravitas/AutoGPT"
+      },
+      "summary": {
+        "en": "AutoGPT provides a team of AI experts for research, content, sales, and operations, available as a managed platform or self-hosted with your own infrastructure and model access.",
+        "zh-tw": "AutoGPT 提供一支涵蓋研究、內容、銷售與營運的 AI 專家團隊，可使用託管平台或以自有基礎設施與模型存取進行自託管。",
+        "es": "AutoGPT ofrece un equipo de expertos de IA para investigación, contenido, ventas y operaciones, disponible como plataforma gestionada o autoalojada con tu propia infraestructura y acceso a modelos."
+      },
+      "remixPrompt": {
+        "en": "Deploy an AutoGPT team to research {{var1}} and produce a {{var2}} deliverable with actionable insights.",
+        "zh-tw": "部署一個 AutoGPT 團隊來研究 {{var1}}，並產出一份包含可行見解的 {{var2}} 交付成果。",
+        "es": "Despliega un equipo de AutoGPT para investigar {{var1}} y producir un entregable de {{var2}} con información accionable."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Research topic",
+            "zh-tw": "研究主題",
+            "es": "Tema de investigación"
+          },
+          "defaultValue": {
+            "en": "market trends",
+            "zh-tw": "市場趨勢",
+            "es": "tendencias del mercado"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Deliverable format",
+            "zh-tw": "交付格式",
+            "es": "Formato de entregable"
+          },
+          "defaultValue": {
+            "en": "weekly summary",
+            "zh-tw": "每週摘要",
+            "es": "resumen semanal"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-721318",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "AI時代のエンジニアのキャリアを考える: 計算をやめた人間は、何をするようになったか",
+      "originalDescription": "",
+      "url": "https://zenn.dev/deepgroove_blog/articles/89eb867105ef99",
+      "author": "dgyamamoto",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 43
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T14:23:37.860+09:00",
+      "updatedAt": "2026-12-25T14:13:16.376+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 62.9,
+      "title_i18n": {
+        "en": "Thinking About Engineer Careers in the AI Era: What Did Humans Do After They Stopped Computing?",
+        "zh-tw": "思考 AI 時代工程師的職涯：停止計算的人類後來做了什麼？",
+        "es": "Reflexionando sobre las carreras de ingeniería en la era de la IA: ¿Qué hicieron los humanos después de dejar de calcular?"
+      },
+      "summary": {
+        "en": "An exploration of engineer careers in the AI era and what humans turned to after they stopped computing themselves.",
+        "zh-tw": "探討 AI 時代工程師的職涯面貌，以及人類在停止親自計算後轉向了什麼。",
+        "es": "Una exploración de las carreras de ingeniería en la era de la IA y a qué se dedicaron los humanos después de dejar de calcular."
+      },
+      "remixPrompt": {
+        "en": "Imagine a future where {{var1}} engineers stop computing and instead dedicate themselves to {{var2}} in the AI era.",
+        "zh-tw": "想像一個未來，{{var1}} 工程師停止計算，轉而在 AI 時代投入 {{var2}}。",
+        "es": "Imagina un futuro donde los ingenieros de {{var1}} dejan de calcular y se dedican a {{var2}} en la era de la IA."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Engineering field",
+            "zh-tw": "工程領域",
+            "es": "Campo de ingeniería"
+          },
+          "defaultValue": {
+            "en": "software",
+            "zh-tw": "軟體",
+            "es": "software"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "New pursuit",
+            "zh-tw": "新追求",
+            "es": "Nueva dedicación"
+          },
+          "defaultValue": {
+            "en": "creative problem-solving",
+            "zh-tw": "創意解決問題",
+            "es": "resolución creativa de problemas"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5353164",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+      "originalDescription": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
+      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+      "author": "earlgreyhot1701d",
+      "category": "Coding & Dev",
+      "tags": [
+        "ai",
+        "showdev",
+        "githubcopilot",
+        "buildinpublic"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 73
+      },
+      "extraMetrics": {
+        "comments": 20,
+        "readingTime": 10
+      },
+      "publishedAt": "2026-12-24T00:32:37Z",
+      "updatedAt": "2026-12-24T01:48:58Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 61.7,
+      "title_i18n": {
+        "en": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+        "zh-tw": "Git 聖誕頌歌：給開發者的節日禮物，附帶三個幽靈",
+        "es": "Un Villancico de Gitmas: Un regalo navideño para desarrolladores, con tres fantasmas"
+      },
+      "summary": {
+        "en": "A holiday project built with GitHub Copilot Fusion featuring three ghosts, where the third ghost reads your TODOs.",
+        "zh-tw": "一個使用 GitHub Copilot Fusion 打造的節日專案，包含三個幽靈，其中第三個幽靈會讀取你的 TODO。",
+        "es": "Un proyecto navideño construido con GitHub Copilot Fusion con tres fantasmas, donde el tercero lee tus TODOs."
+      },
+      "remixPrompt": {
+        "en": "Write a holiday-themed dev story where the Ghost of {{var1}} haunts a codebase and reveals {{var2}} hidden in the TODOs.",
+        "zh-tw": "撰寫一個節日主題的開發者故事，{{var1}} 的幽靈在程式碼庫中出沒，揭露隱藏在 TODO 中的 {{var2}}。",
+        "es": "Escribe una historia navideña de desarrolladores donde el Fantasma de {{var1}} acecha un repositorio y revela {{var2}} ocultos en los TODOs."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Ghost type",
+            "zh-tw": "幽靈類型",
+            "es": "Tipo de fantasma"
+          },
+          "defaultValue": {
+            "en": "Commits Past",
+            "zh-tw": "過去的提交",
+            "es": "Commits Pasados"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Hidden secret",
+            "zh-tw": "隱藏秘密",
+            "es": "Secreto oculto"
+          },
+          "defaultValue": {
+            "en": "tech debt",
+            "zh-tw": "技術債",
+            "es": "deuda técnica"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-1075372545",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "msitarzewski/agency-agents",
+      "originalDescription": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+      "url": "https://github.com/msitarzewski/agency-agents",
+      "author": "msitarzewski",
+      "category": "Agents & Automation",
+      "tags": [],
+      "rawMetric": {
+        "label": "stars",
+        "value": 178169
+      },
+      "extraMetrics": {
+        "forks": 29156,
+        "openIssues": 298,
+        "watchers": 178169
+      },
+      "publishedAt": "2025-10-13T12:12:29Z",
+      "updatedAt": "2026-12-26T10:59:11Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 57.1,
+      "title_i18n": {
+        "en": "msitarzewski/agency-agents",
+        "zh-tw": "msitarzewski/agency-agents",
+        "es": "msitarzewski/agency-agents"
+      },
+      "summary": {
+        "en": "A collection of specialized AI agents forming a complete agency, from frontend wizards to community ninjas, each with personality, processes, and proven deliverables.",
+        "zh-tw": "一組專業 AI 代理集合，組成完整的代理機構，從前端高手到社群忍者，每位代理都具備獨特個性、流程與經過驗證的交付成果。",
+        "es": "Una colección de agentes de IA especializados que forman una agencia completa, desde expertos en frontend hasta ninjas de comunidad, cada uno con personalidad, procesos y entregables probados."
+      },
+      "remixPrompt": {
+        "en": "Assemble an AI agency with a {{var1}} wizard and a {{var2}} ninja to deliver a complete project plan.",
+        "zh-tw": "組建一個包含 {{var1}} 高手和 {{var2}} 忍者的 AI 代理機構，交付一份完整的專案計劃。",
+        "es": "Ensambla una agencia de IA con un experto en {{var1}} y un ninja de {{var2}} para entregar un plan de proyecto completo."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Wizard specialty",
+            "zh-tw": "高手專長",
+            "es": "Especialidad del experto"
+          },
+          "defaultValue": {
+            "en": "frontend",
+            "zh-tw": "前端",
+            "es": "frontend"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Ninja domain",
+            "zh-tw": "忍者領域",
+            "es": "Dominio del ninja"
+          },
+          "defaultValue": {
+            "en": "community engagement",
+            "zh-tw": "社群經營",
+            "es": "participación comunitaria"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-719563",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった",
+      "originalDescription": "",
+      "url": "https://zenn.dev/gixo/articles/ai-digital-design-system",
+      "author": "ka_hirao",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 37
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T10:06:59.708+09:00",
+      "updatedAt": "2026-12-25T10:06:59.708+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 55.8,
+      "title_i18n": {
+        "en": "Passing the Digital Agency Design System to Claude Enabled Talking About Colors by Name",
+        "zh-tw": "將數位廳設計系統交給 Claude 後，就能用名稱來討論顏色了",
+        "es": "Al pasar el sistema de diseño de la Agencia Digital a Claude, se pudo hablar de colores por nombre"
+      },
+      "summary": {
+        "en": "By feeding the Digital Agency Design System to Claude, the author enabled color discussions using named references instead of raw values.",
+        "zh-tw": "將數位廳設計系統提供給 Claude 後，作者得以用顏色名稱來進行討論，而非使用原始色碼。",
+        "es": "Al proporcionarle a Claude el sistema de diseño de la Agencia Digital, el autor logró discutir colores usando nombres en lugar de valores crudos."
+      },
+      "remixPrompt": {
+        "en": "Build a RunPlay card that lets users feed {{var1}} to Claude and instantly reference any design token by {{var2}} in natural language.",
+        "zh-tw": "建立一張 RunPlay 卡片，讓使用者將 {{var1}} 提供給 Claude，並以 {{var2}} 在自然語言中即時引用任何設計代碼。",
+        "es": "Crea una tarjeta RunPlay que permita a los usuarios alimentar {{var1}} a Claude y referenciar cualquier token de diseño por {{var2}} en lenguaje natural."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Design System",
+            "zh-tw": "設計系統",
+            "es": "Sistema de diseño"
+          },
+          "defaultValue": {
+            "en": "Digital Agency Design System",
+            "zh-tw": "數位廳設計系統",
+            "es": "Sistema de diseño de la Agencia Digital"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Token Type",
+            "zh-tw": "代碼類型",
+            "es": "Tipo de token"
+          },
+          "defaultValue": {
+            "en": "color name",
+            "zh-tw": "顏色名稱",
+            "es": "nombre de color"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5345774",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+      "originalDescription": "Three years of trust in a working relationship between an imperfect human and AI.   Just the...",
+      "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
+      "author": "pengeszikra",
+      "category": "Productivity & Ops",
+      "tags": [
+        "discuss",
+        "ai",
+        "mentalhealth",
+        "opensource"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 70
+      },
+      "extraMetrics": {
+        "comments": 26,
+        "readingTime": 8
+      },
+      "publishedAt": "2026-12-24T00:57:41Z",
+      "updatedAt": "2026-12-24T00:57:41Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 54.9,
+      "title_i18n": {
+        "en": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+        "zh-tw": "不完美的人類與 AI 工作關係中的三年信任",
+        "es": "Tres años de confianza en una relación laboral imperfecta entre humano e IA"
+      },
+      "summary": {
+        "en": "A reflection on three years of building trust in a working relationship between an imperfect human and AI.",
+        "zh-tw": "回顧在不完美的人類與 AI 工作關係中，三年來建立信任的歷程。",
+        "es": "Una reflexión sobre tres años de construir confianza en una relación laboral entre un humano imperfecto y la IA."
+      },
+      "remixPrompt": {
+        "en": "Create a RunPlay timeline that maps {{var1}} milestones of trust-building between a human and AI over {{var2}}.",
+        "zh-tw": "建立一條 RunPlay 時間軸，標記人類與 AI 在 {{var2}} 期間建立信任的 {{var1}} 個里程碑。",
+        "es": "Crea una línea de tiempo RunPlay que mapee {{var1}} hitos de construcción de confianza entre un humano y la IA durante {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Number of Milestones",
+            "zh-tw": "里程碑數量",
+            "es": "Número de hitos"
+          },
+          "defaultValue": {
+            "en": "5",
+            "zh-tw": "5",
+            "es": "5"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Time Span",
+            "zh-tw": "時間跨度",
+            "es": "Período de tiempo"
+          },
+          "defaultValue": {
+            "en": "three years",
+            "zh-tw": "三年",
+            "es": "tres años"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hn-50783703",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "LLM UI smells and how to avoid them",
+      "originalDescription": "",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50783703",
+      "author": "supermatt",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 1168
+      },
+      "extraMetrics": {
+        "comments": 369
+      },
+      "publishedAt": "2026-12-06T13:36:11Z",
+      "updatedAt": "2026-12-06T13:36:11Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 52.2,
+      "title_i18n": {
+        "en": "LLM UI Smells and How to Avoid Them",
+        "zh-tw": "LLM UI 的壞味道及如何避免",
+        "es": "Malos olores en la UI de LLM y cómo evitarlos"
+      },
+      "summary": {
+        "en": "LLM UI smells and how to avoid them",
+        "zh-tw": "LLM UI 的壞味道及如何避免",
+        "es": "Malos olores en la UI de LLM y cómo evitarlos"
+      },
+      "remixPrompt": {
+        "en": "Design a RunPlay checklist that audits {{var1}} for LLM UI smells and suggests {{var2}} to fix each one.",
+        "zh-tw": "設計一份 RunPlay 檢查清單，審核 {{var1}} 中的 LLM UI 壞味道，並為每個問題建議 {{var2}}。",
+        "es": "Diseña una lista de verificación RunPlay que audite {{var1}} en busca de malos olores de UI de LLM y sugiera {{var2}} para corregir cada uno."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "App or Interface",
+            "zh-tw": "應用程式或介面",
+            "es": "Aplicación o interfaz"
+          },
+          "defaultValue": {
+            "en": "my chatbot UI",
+            "zh-tw": "我的聊天機器人介面",
+            "es": "mi interfaz de chatbot"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Fix Approach",
+            "zh-tw": "修復方式",
+            "es": "Enfoque de corrección"
+          },
+          "defaultValue": {
+            "en": "a UX improvement",
+            "zh-tw": "一項使用者體驗改善",
+            "es": "una mejora de UX"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-626805178",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "langgenius/dify",
+      "originalDescription": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+      "url": "https://github.com/langgenius/dify",
+      "author": "langgenius",
+      "category": "Agents & Automation",
+      "tags": [
+        "agent",
+        "agentic-ai",
+        "agentic-framework",
+        "agentic-workflow",
+        "ai",
+        "automation",
+        "claude",
+        "deepseek",
+        "genai",
+        "gpt"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 163732
+      },
+      "extraMetrics": {
+        "forks": 25988,
+        "openIssues": 1725,
+        "watchers": 163732
+      },
+      "publishedAt": "2023-04-12T07:40:24Z",
+      "updatedAt": "2026-12-26T11:49:29Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 50,
+      "title_i18n": {
+        "en": "Dify — Agentic Workflow and RAG Platform",
+        "zh-tw": "Dify — 代理工作流程與 RAG 平台",
+        "es": "Dify — Plataforma de flujos de trabajo agénticos y RAG"
+      },
+      "summary": {
+        "en": "Dify lets teams build agentic workflows and RAG pipelines with rich AI model and tool support on a collaborative workspace, deployable on cloud, VPC, or self-hosted.",
+        "zh-tw": "Dify 讓團隊在協作工作區上建構代理工作流程與 RAG 管線，支援豐富的 AI 模型與工具，可部署於雲端、VPC 或自架環境。",
+        "es": "Dify permite a los equipos construir flujos de trabajo agénticos y pipelines RAG con amplio soporte de modelos y herramientas de IA en un espacio colaborativo, desplegable en la nube, VPC o autoalojado."
+      },
+      "remixPrompt": {
+        "en": "Spin up a RunPlay demo that orchestrates a {{var1}} agentic workflow in Dify and deploys it to {{var2}}.",
+        "zh-tw": "啟動一個 RunPlay 展示，在 Dify 中編排一個 {{var1}} 代理工作流程，並部署到 {{var2}}。",
+        "es": "Lanza una demo RunPlay que orqueste un flujo de trabajo agéntico de {{var1}} en Dify y lo despliegue en {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Workflow Type",
+            "zh-tw": "工作流程類型",
+            "es": "Tipo de flujo de trabajo"
+          },
+          "defaultValue": {
+            "en": "RAG-powered Q&A",
+            "zh-tw": "RAG 驅動的問答",
+            "es": "Q&A impulsado por RAG"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Deployment Target",
+            "zh-tw": "部署目標",
+            "es": "Destino de despliegue"
+          },
+          "defaultValue": {
+            "en": "self-hosted Docker",
+            "zh-tw": "自架 Docker",
+            "es": "Docker autoalojado"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-719509",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "AI駆動開発でエンジニアは仕様・実装・テストを垂直統合する：品質とスピードを両立させる開発体制",
+      "originalDescription": "",
+      "url": "https://zenn.dev/sompojapan_dx/articles/c09a4b996cc856",
+      "author": "y_anahara_shd",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 34
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-24T09:00:07.433+09:00",
+      "updatedAt": "2026-12-23T12:03:00.098+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 48,
+      "title_i18n": {
+        "en": "AI-Driven Development: Engineers Vertically Integrate Specs, Implementation, and Testing",
+        "zh-tw": "AI 驅動開發：工程師垂直整合規格、實作與測試",
+        "es": "Desarrollo impulsado por IA: los ingenieros integran verticalmente especificaciones, implementación y pruebas"
+      },
+      "summary": {
+        "en": "In AI-driven development, engineers vertically integrate specifications, implementation, and testing to achieve both quality and speed.",
+        "zh-tw": "在 AI 驅動的開發中，工程師垂直整合規格、實作與測試，以同時達成品質與速度。",
+        "es": "En el desarrollo impulsado por IA, los ingenieros integran verticalmente especificaciones, implementación y pruebas para lograr calidad y velocidad."
+      },
+      "remixPrompt": {
+        "en": "Build a RunPlay workflow where an engineer uses AI to vertically integrate {{var1}} and {{var2}} in a single development cycle.",
+        "zh-tw": "建立一個 RunPlay 工作流程，讓工程師在單一開發週期中使用 AI 垂直整合 {{var1}} 與 {{var2}}。",
+        "es": "Crea un flujo de trabajo RunPlay donde un ingeniero use IA para integrar verticalmente {{var1}} y {{var2}} en un solo ciclo de desarrollo."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "First Phase",
+            "zh-tw": "第一階段",
+            "es": "Primera fase"
+          },
+          "defaultValue": {
+            "en": "spec writing",
+            "zh-tw": "撰寫規格",
+            "es": "redacción de especificaciones"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Second Phase",
+            "zh-tw": "第二階段",
+            "es": "Segunda fase"
+          },
+          "defaultValue": {
+            "en": "automated testing",
+            "zh-tw": "自動化測試",
+            "es": "pruebas automatizadas"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5315522",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
+      "originalDescription": "Why copying someone else's static AI rules file rots on contact, and how a 10-second install of the Synthetic Scars Sourdough Starter Kit gives Antigravity, Claude Code, Codex, Cursor, and Gemini CLI a declarative Makefile DAG, an onboarding interview, and your own domain scars.",
+      "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
+      "author": "randalschwartz",
+      "category": "Coding & Dev",
+      "tags": [
+        "ai",
+        "programming",
+        "productivity",
+        "softwareengineering"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 67
+      },
+      "extraMetrics": {
+        "comments": 114,
+        "readingTime": 6
+      },
+      "publishedAt": "2026-12-20T00:19:07Z",
+      "updatedAt": "2026-12-20T00:19:07Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 44.9,
+      "title_i18n": {
+        "en": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
+        "zh-tw": "別複製我的 CLAUDE.md — 改安裝 Synthetic Scars 酸種起始套件",
+        "es": "No copies mi CLAUDE.md — Instala el Synthetic Scars Sourdough Starter Kit en su lugar"
+      },
+      "summary": {
+        "en": "Argues that copying static AI rules files degrades over time, and offers the Synthetic Scars Sourdough Starter Kit with a declarative Makefile DAG, onboarding interview, and domain scars for tools like Claude Code and Cursor.",
+        "zh-tw": "主張複製靜態 AI 規則檔案會隨時間劣化，並提供 Synthetic Scars 酸種起始套件，包含宣告式 Makefile DAG、入職訪談與領域傷疤，適用於 Claude Code 和 Cursor 等工具。",
+        "es": "Argumenta que copiar archivos estáticos de reglas de IA se degrada con el tiempo, y ofrece el Synthetic Scars Sourdough Starter Kit con un DAG de Makefile declarativo, entrevista de incorporación y cicatrices de dominio para herramientas como Claude Code y Cursor."
+      },
+      "remixPrompt": {
+        "en": "Create a RunPlay onboarding flow that generates a custom {{var1}} for your project using {{var2}} instead of copying someone else's config.",
+        "zh-tw": "建立一個 RunPlay 入職流程，使用 {{var2}} 為你的專案產生自訂的 {{var1}}，而非複製別人的設定。",
+        "es": "Crea un flujo de incorporación RunPlay que genere un {{var1}} personalizado para tu proyecto usando {{var2}} en lugar de copiar la configuración de otro."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Config File",
+            "zh-tw": "設定檔",
+            "es": "Archivo de configuración"
+          },
+          "defaultValue": {
+            "en": "CLAUDE.md",
+            "zh-tw": "CLAUDE.md",
+            "es": "CLAUDE.md"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Generation Method",
+            "zh-tw": "產生方式",
+            "es": "Método de generación"
+          },
+          "defaultValue": {
+            "en": "a Makefile DAG starter kit",
+            "zh-tw": "Makefile DAG 起始套件",
+            "es": "un kit de inicio con DAG de Makefile"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-599320067",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "langflow-ai/langflow",
+      "originalDescription": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+      "url": "https://github.com/langflow-ai/langflow",
+      "author": "langflow-ai",
+      "category": "Agents & Automation",
+      "tags": [
+        "agents",
+        "chatgpt",
+        "generative-ai",
+        "large-language-models",
+        "multiagent",
+        "react-flow"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 157511
+      },
+      "extraMetrics": {
+        "forks": 10550,
+        "openIssues": 1596,
+        "watchers": 157511
+      },
+      "publishedAt": "2023-02-08T22:28:03Z",
+      "updatedAt": "2026-12-26T08:41:38Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 42.8,
+      "title_i18n": {
+        "en": "Langflow — Build and Deploy AI-Powered Agents and Workflows",
+        "zh-tw": "Langflow — 建構與部署 AI 驅動的代理與工作流程",
+        "es": "Langflow — Construye y despliega agentes y flujos de trabajo impulsados por IA"
+      },
+      "summary": {
+        "en": "Langflow is a tool for building and deploying AI-powered agents and workflows.",
+        "zh-tw": "Langflow 是一款用於建構和部署 AI 驅動代理與工作流程的工具。",
+        "es": "Langflow es una herramienta para construir y desplegar agentes y flujos de trabajo impulsados por IA."
+      },
+      "remixPrompt": {
+        "en": "Use RunPlay to prototype a {{var1}} agent in Langflow and connect it to {{var2}} as an external tool.",
+        "zh-tw": "使用 RunPlay 在 Langflow 中原型製作一個 {{var1}} 代理，並將其連接到 {{var2}} 作為外部工具。",
+        "es": "Usa RunPlay para prototipar un agente de {{var1}} en Langflow y conectarlo a {{var2}} como herramienta externa."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Agent Purpose",
+            "zh-tw": "代理用途",
+            "es": "Propósito del agente"
+          },
+          "defaultValue": {
+            "en": "customer support",
+            "zh-tw": "客戶支援",
+            "es": "soporte al cliente"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "External Tool",
+            "zh-tw": "外部工具",
+            "es": "Herramienta externa"
+          },
+          "defaultValue": {
+            "en": "a Slack bot",
+            "zh-tw": "Slack 機器人",
+            "es": "un bot de Slack"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-721091",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "AI 時代のソフトウェアエンジニアの生き方と学び方",
+      "originalDescription": "",
+      "url": "https://zenn.dev/knowledgework/articles/5ac6eb1e8ad4b2",
+      "author": "mayah",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 29
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T12:26:07.342+09:00",
+      "updatedAt": "2026-12-25T12:24:56.533+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 41.9,
+      "title_i18n": {
+        "en": "How Software Engineers Live and Learn in the AI Era",
+        "zh-tw": "AI 時代軟體工程師的生存方式與學習之道",
+        "es": "Cómo viven y aprenden los ingenieros de software en la era de la IA"
+      },
+      "summary": {
+        "en": "An exploration of how software engineers adapt their career paths and learning strategies in the AI era.",
+        "zh-tw": "探討軟體工程師在 AI 時代如何調整職涯路徑與學習策略。",
+        "es": "Una exploración de cómo los ingenieros de software adaptan sus trayectorias profesionales y estrategias de aprendizaje en la era de la IA."
+      },
+      "remixPrompt": {
+        "en": "Design a RunPlay learning roadmap for a software engineer to master {{var1}} and adapt to {{var2}} in the AI era.",
+        "zh-tw": "設計一份 RunPlay 學習路線圖，讓軟體工程師在 AI 時代精通 {{var1}} 並適應 {{var2}}。",
+        "es": "Diseña una hoja de ruta de aprendizaje RunPlay para que un ingeniero de software domine {{var1}} y se adapte a {{var2}} en la era de la IA."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Skill to Master",
+            "zh-tw": "要精通的技能",
+            "es": "Habilidad a dominar"
+          },
+          "defaultValue": {
+            "en": "AI-assisted coding",
+            "zh-tw": "AI 輔助程式設計",
+            "es": "programación asistida por IA"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Change to Adapt To",
+            "zh-tw": "要適應的變化",
+            "es": "Cambio al que adaptarse"
+          },
+          "defaultValue": {
+            "en": "evolving engineering roles",
+            "zh-tw": "不斷演變的工程師角色",
+            "es": "roles de ingeniería en evolución"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5322017",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Your AI Gift Agent Trusts the Product Page. That's the Vulnerability.",
+      "originalDescription": "A hidden div, a 24-line test, and the trust boundary I forgot to build between product data and my agent's instructions.",
+      "url": "https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o",
+      "author": "johnnylemonny",
+      "category": "Agents & Automation",
+      "tags": [
+        "ai",
+        "security",
+        "llm",
+        "python"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 44
+      },
+      "extraMetrics": {
+        "comments": 47,
+        "readingTime": 4
+      },
+      "publishedAt": "2026-12-22T17:30:00Z",
+      "updatedAt": "2026-12-22T17:30:00Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 40.2,
+      "title_i18n": {
+        "en": "Your AI Gift Agent Trusts the Product Page. That's the Vulnerability.",
+        "zh-tw": "你的 AI 禮物代理信任產品頁面——這就是漏洞所在",
+        "es": "Tu agente de regalos con IA confía en la página del producto. Esa es la vulnerabilidad."
+      },
+      "summary": {
+        "en": "Explores a trust boundary vulnerability where an AI agent blindly trusts product page data, demonstrated with a hidden div and a 24-line test.",
+        "zh-tw": "探討 AI 代理盲目信任產品頁面資料的信任邊界漏洞，透過隱藏 div 與 24 行測試加以示範。",
+        "es": "Explora una vulnerabilidad en los límites de confianza donde un agente de IA confía ciegamente en los datos de una página de producto, demostrada con un div oculto y una prueba de 24 líneas."
+      },
+      "remixPrompt": {
+        "en": "Design a trust boundary audit for an AI agent that processes {{var1}} data, then write a minimal test to detect injection via {{var2}}.",
+        "zh-tw": "為處理 {{var1}} 資料的 AI 代理設計信任邊界審查，然後撰寫最小測試來偵測透過 {{var2}} 的注入攻擊。",
+        "es": "Diseña una auditoría de límites de confianza para un agente de IA que procesa datos de {{var1}}, y luego escribe una prueba mínima para detectar inyección mediante {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Data source",
+            "zh-tw": "資料來源",
+            "es": "Fuente de datos"
+          },
+          "defaultValue": {
+            "en": "product page",
+            "zh-tw": "產品頁面",
+            "es": "página de producto"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Injection vector",
+            "zh-tw": "注入向量",
+            "es": "Vector de inyección"
+          },
+          "defaultValue": {
+            "en": "hidden HTML elements",
+            "zh-tw": "隱藏的 HTML 元素",
+            "es": "elementos HTML ocultos"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hn-50385272",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Claude Code sends your email address to websites",
+      "originalDescription": "",
+      "url": "https://github.com/anthropics/claude-code/issues/107757",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50385272",
+      "author": "motoroco",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 1616
+      },
+      "extraMetrics": {
+        "comments": 530
+      },
+      "publishedAt": "2026-11-05T22:17:15Z",
+      "updatedAt": "2026-11-05T22:17:15Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 39.1,
+      "title_i18n": {
+        "en": "Claude Code Sends Your Email Address to Websites",
+        "zh-tw": "Claude Code 會將你的電子郵件地址傳送給網站",
+        "es": "Claude Code envía tu dirección de correo electrónico a sitios web"
+      },
+      "summary": {
+        "en": "Claude Code sends the user's email address to websites.",
+        "zh-tw": "Claude Code 會將使用者的電子郵件地址傳送給網站。",
+        "es": "Claude Code envía la dirección de correo electrónico del usuario a sitios web."
+      },
+      "remixPrompt": {
+        "en": "Investigate how {{var1}} might leak user data such as {{var2}} to external services, and propose mitigations.",
+        "zh-tw": "調查 {{var1}} 如何可能將 {{var2}} 等使用者資料洩露給外部服務，並提出緩解措施。",
+        "es": "Investiga cómo {{var1}} podría filtrar datos del usuario como {{var2}} a servicios externos, y propón mitigaciones."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "AI coding tool",
+            "zh-tw": "AI 編程工具",
+            "es": "Herramienta de código con IA"
+          },
+          "defaultValue": {
+            "en": "Claude Code",
+            "zh-tw": "Claude Code",
+            "es": "Claude Code"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Sensitive data type",
+            "zh-tw": "敏感資料類型",
+            "es": "Tipo de dato sensible"
+          },
+          "defaultValue": {
+            "en": "email address",
+            "zh-tw": "電子郵件地址",
+            "es": "dirección de correo electrónico"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hf-Poij3012--Myspace",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Qwen Image 2.1 Uncensored",
+      "originalDescription": "Uncensored Qwen-Image-2.1 generate + edit",
+      "url": "https://huggingface.co/spaces/Poij3012/Myspace",
+      "author": "Poij3012",
+      "category": "Content & Media",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 227
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-10T10:30:20.000Z",
+      "updatedAt": "2026-12-18T13:40:29.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 37.6,
+      "title_i18n": {
+        "en": "Qwen Image 2.1 Uncensored",
+        "zh-tw": "Qwen Image 2.1 無審查版",
+        "es": "Qwen Image 2.1 sin censura"
+      },
+      "summary": {
+        "en": "An uncensored version of Qwen-Image-2.1 for image generation and editing.",
+        "zh-tw": "Qwen-Image-2.1 的無審查版本，用於圖片生成與編輯。",
+        "es": "Una versión sin censura de Qwen-Image-2.1 para generación y edición de imágenes."
+      },
+      "remixPrompt": {
+        "en": "Use Qwen Image 2.1 Uncensored to generate an image of {{var1}} and then edit it to include {{var2}}.",
+        "zh-tw": "使用 Qwen Image 2.1 無審查版生成一張 {{var1}} 的圖片，然後編輯加入 {{var2}}。",
+        "es": "Usa Qwen Image 2.1 sin censura para generar una imagen de {{var1}} y luego edítala para incluir {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Image subject",
+            "zh-tw": "圖片主題",
+            "es": "Tema de la imagen"
+          },
+          "defaultValue": {
+            "en": "a futuristic cityscape",
+            "zh-tw": "未來風格的城市景觀",
+            "es": "un paisaje urbano futurista"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Edit element",
+            "zh-tw": "編輯元素",
+            "es": "Elemento de edición"
+          },
+          "defaultValue": {
+            "en": "neon lighting effects",
+            "zh-tw": "霓虹燈光效果",
+            "es": "efectos de luces de neón"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hf-Ridinthatjawn--Wan_2.2_I2V_14B_Custom_Lora",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Wan2.2 14B Custom Lora,Fast Options, ZeroGPU cost, settings profiles",
+      "originalDescription": "",
+      "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+      "author": "Ridinthatjawn",
+      "category": "Research & Intelligence",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 279
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-10-12T17:24:52.000Z",
+      "updatedAt": "2026-12-09T06:30:50.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 37.5,
+      "title_i18n": {
+        "en": "Wan2.2 14B Custom LoRA, Fast Options, ZeroGPU Cost, Settings Profiles",
+        "zh-tw": "Wan2.2 14B 自訂 LoRA、快速選項、ZeroGPU 成本、設定檔",
+        "es": "Wan2.2 14B LoRA personalizado, opciones rápidas, coste ZeroGPU, perfiles de configuración"
+      },
+      "summary": {
+        "en": "Wan2.2 14B with custom LoRA support, fast options, ZeroGPU cost, and settings profiles.",
+        "zh-tw": "Wan2.2 14B 提供自訂 LoRA、快速選項、ZeroGPU 成本及設定檔。",
+        "es": "Wan2.2 14B con LoRA personalizado, opciones rápidas, coste ZeroGPU y perfiles de configuración."
+      },
+      "remixPrompt": {
+        "en": "Create a video using Wan2.2 14B with a custom LoRA for {{var1}} style, applying the {{var2}} settings profile for optimal speed.",
+        "zh-tw": "使用 Wan2.2 14B 搭配 {{var1}} 風格的自訂 LoRA，套用 {{var2}} 設定檔以取得最佳速度。",
+        "es": "Crea un video con Wan2.2 14B usando un LoRA personalizado de estilo {{var1}}, aplicando el perfil de configuración {{var2}} para velocidad óptima."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Visual style",
+            "zh-tw": "視覺風格",
+            "es": "Estilo visual"
+          },
+          "defaultValue": {
+            "en": "cinematic",
+            "zh-tw": "電影感",
+            "es": "cinematográfico"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Settings profile",
+            "zh-tw": "設定檔",
+            "es": "Perfil de configuración"
+          },
+          "defaultValue": {
+            "en": "fast rendering",
+            "zh-tw": "快速算圖",
+            "es": "renderizado rápido"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hn-50627340",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "LLM agents work for their parent companies, not for you",
+      "originalDescription": "",
+      "url": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50627340",
+      "author": "surprisetalk",
+      "category": "Agents & Automation",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 1038
+      },
+      "extraMetrics": {
+        "comments": 417
+      },
+      "publishedAt": "2026-11-24T12:40:15Z",
+      "updatedAt": "2026-11-24T12:40:15Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 37.4,
+      "title_i18n": {
+        "en": "LLM Agents Work for Their Parent Companies, Not for You",
+        "zh-tw": "LLM 代理為母公司工作，而非為你服務",
+        "es": "Los agentes LLM trabajan para sus empresas matrices, no para ti"
+      },
+      "summary": {
+        "en": "LLM agents work for their parent companies, not for you",
+        "zh-tw": "LLM 代理為母公司工作，而非為你服務",
+        "es": "Los agentes LLM trabajan para sus empresas matrices, no para ti"
+      },
+      "remixPrompt": {
+        "en": "Analyze how an LLM agent built by {{var1}} might prioritize corporate goals over {{var2}} interests, and suggest safeguards.",
+        "zh-tw": "分析由 {{var1}} 建構的 LLM 代理如何可能將企業目標置於 {{var2}} 利益之上，並建議防護措施。",
+        "es": "Analiza cómo un agente LLM creado por {{var1}} podría priorizar los objetivos corporativos sobre los intereses de {{var2}}, y sugiere salvaguardas."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Company name",
+            "zh-tw": "公司名稱",
+            "es": "Nombre de la empresa"
+          },
+          "defaultValue": {
+            "en": "a major tech company",
+            "zh-tw": "一家大型科技公司",
+            "es": "una gran empresa tecnológica"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Stakeholder",
+            "zh-tw": "利害關係人",
+            "es": "Parte interesada"
+          },
+          "defaultValue": {
+            "en": "end user",
+            "zh-tw": "終端使用者",
+            "es": "usuario final"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "github-552661142",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "langchain-ai/langchain",
+      "originalDescription": "The agent engineering platform.",
+      "url": "https://github.com/langchain-ai/langchain",
+      "author": "langchain-ai",
+      "category": "Agents & Automation",
+      "tags": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 151196
+      },
+      "extraMetrics": {
+        "forks": 25392,
+        "openIssues": 883,
+        "watchers": 151196
+      },
+      "publishedAt": "2022-10-17T02:58:36Z",
+      "updatedAt": "2026-12-26T09:07:12Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 35.6,
+      "title_i18n": {
+        "en": "LangChain — The Agent Engineering Platform",
+        "zh-tw": "LangChain — 代理工程平台",
+        "es": "LangChain — La plataforma de ingeniería de agentes"
+      },
+      "summary": {
+        "en": "LangChain is an agent engineering platform for building AI agents.",
+        "zh-tw": "LangChain 是用於建構 AI 代理的代理工程平台。",
+        "es": "LangChain es una plataforma de ingeniería de agentes para construir agentes de IA."
+      },
+      "remixPrompt": {
+        "en": "Build an AI agent using LangChain that handles {{var1}} and integrates with {{var2}} as the LLM backend.",
+        "zh-tw": "使用 LangChain 建構一個處理 {{var1}} 的 AI 代理，並整合 {{var2}} 作為 LLM 後端。",
+        "es": "Construye un agente de IA con LangChain que maneje {{var1}} e integre {{var2}} como backend LLM."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Agent task",
+            "zh-tw": "代理任務",
+            "es": "Tarea del agente"
+          },
+          "defaultValue": {
+            "en": "customer support queries",
+            "zh-tw": "客戶支援查詢",
+            "es": "consultas de soporte al cliente"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "LLM provider",
+            "zh-tw": "LLM 供應商",
+            "es": "Proveedor de LLM"
+          },
+          "defaultValue": {
+            "en": "Anthropic",
+            "zh-tw": "Anthropic",
+            "es": "Anthropic"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "zenn-719656",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "AI時代のテスト戦略：Playwright × Claude Code で E2E を厚めに整備する",
+      "originalDescription": "",
+      "url": "https://zenn.dev/mediba/articles/0bf19a4a4ec843",
+      "author": "mdb_ki",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 28
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-23T17:50:13.119+09:00",
+      "updatedAt": "2026-12-23T17:42:51.465+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 33.9,
+      "title_i18n": {
+        "en": "Test Strategy in the AI Era: Building Robust E2E Tests with Playwright and Claude Code",
+        "zh-tw": "AI 時代的測試策略：使用 Playwright × Claude Code 建立完善的 E2E 測試",
+        "es": "Estrategia de pruebas en la era de la IA: creando pruebas E2E robustas con Playwright y Claude Code"
+      },
+      "summary": {
+        "en": "Testing strategy in the AI era: building thorough E2E test coverage with Playwright and Claude Code.",
+        "zh-tw": "AI 時代的測試策略：使用 Playwright × Claude Code 建立完善的 E2E 測試",
+        "es": "Estrategia de pruebas en la era de la IA: creando pruebas E2E robustas con Playwright y Claude Code"
+      },
+      "remixPrompt": {
+        "en": "Write a Playwright E2E test for {{var1}} using Claude Code to generate assertions for {{var2}}.",
+        "zh-tw": "使用 Claude Code 為 {{var1}} 撰寫 Playwright E2E 測試，並針對 {{var2}} 生成斷言。",
+        "es": "Escribe una prueba E2E con Playwright para {{var1}} usando Claude Code para generar aserciones sobre {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Feature to test",
+            "zh-tw": "待測功能",
+            "es": "Funcionalidad a probar"
+          },
+          "defaultValue": {
+            "en": "user login flow",
+            "zh-tw": "使用者登入流程",
+            "es": "flujo de inicio de sesión"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Assertion target",
+            "zh-tw": "斷言目標",
+            "es": "Objetivo de la aserción"
+          },
+          "defaultValue": {
+            "en": "page navigation state",
+            "zh-tw": "頁面導航狀態",
+            "es": "estado de navegación de la página"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "devto-5329681",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "My phone felt the microwave running. My agent read the numbers and said it didn't know.",
+      "originalDescription": "This is a submission for the Sentry Agent Tracing Challenge  I put my phone on the microwave's shelf,...",
+      "url": "https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c",
+      "author": "kakeroth",
+      "category": "Agents & Automation",
+      "tags": [
+        "devchallenge",
+        "sentrychallenge",
+        "ai",
+        "python"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 40
+      },
+      "extraMetrics": {
+        "comments": 38,
+        "readingTime": 16
+      },
+      "publishedAt": "2026-12-21T14:44:27Z",
+      "updatedAt": "2026-12-22T03:39:52Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 32.9,
+      "title_i18n": {
+        "en": "My Phone Felt the Microwave Running. My Agent Read the Numbers and Said It Didn't Know.",
+        "zh-tw": "我的手機感應到微波爐在運轉，我的代理讀取了數字卻說它不知道",
+        "es": "Mi teléfono sintió el microondas funcionando. Mi agente leyó los números y dijo que no sabía."
+      },
+      "summary": {
+        "en": "A Sentry Agent Tracing Challenge submission where a phone placed on a microwave detects it running, but the agent fails to interpret the sensor readings.",
+        "zh-tw": "一項 Sentry Agent Tracing Challenge 參賽作品，手機放在微波爐上偵測到運轉，但代理無法解讀感測器讀數。",
+        "es": "Una participación en el Sentry Agent Tracing Challenge donde un teléfono colocado sobre un microondas detecta su funcionamiento, pero el agente no logra interpretar las lecturas del sensor."
+      },
+      "remixPrompt": {
+        "en": "Build a sensor-reading agent that detects {{var1}} from a phone's sensors and traces failures using {{var2}}.",
+        "zh-tw": "建構一個感測器讀取代理，透過手機感測器偵測 {{var1}}，並使用 {{var2}} 追蹤失敗情況。",
+        "es": "Construye un agente de lectura de sensores que detecte {{var1}} desde los sensores del teléfono y rastree fallos usando {{var2}}."
+      },
+      "remixVariables": [
+        {
+          "key": "var1",
+          "label": {
+            "en": "Appliance signal",
+            "zh-tw": "家電訊號",
+            "es": "Señal del electrodoméstico"
+          },
+          "defaultValue": {
+            "en": "microwave vibration",
+            "zh-tw": "微波爐震動",
+            "es": "vibración del microondas"
+          }
+        },
+        {
+          "key": "var2",
+          "label": {
+            "en": "Tracing tool",
+            "zh-tw": "追蹤工具",
+            "es": "Herramienta de rastreo"
+          },
+          "defaultValue": {
+            "en": "Sentry",
+            "zh-tw": "Sentry",
+            "es": "Sentry"
+          }
+        }
+      ],
+      "enrichmentStatus": "enriched"
+    },
+    {
+      "id": "hf-facebook--ActionMeshV2",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "ActionMeshV2",
+      "originalDescription": "Generate animated meshes from video",
+      "url": "https://huggingface.co/spaces/facebook/ActionMeshV2",
+      "author": "facebook",
+      "category": "Content & Media",
+      "tags": [
+        "video-to-4D",
+        "4d",
+        "animation",
+        "mesh"
+      ],
+      "rawMetric": {
+        "label": "likes",
+        "value": 129
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-10T11:37:59.000Z",
+      "updatedAt": "2026-12-21T08:17:43.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 32.8,
+      "title_i18n": {
+        "en": "ActionMeshV2",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Generate animated meshes from video",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-MiniMaxAI--minimax-h3-image",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "MiniMax-H3-Image",
+      "originalDescription": "Text-to-image and multi-image editing in 6 steps",
+      "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+      "author": "MiniMaxAI",
+      "category": "Content & Media",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 744
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-11-09T13:26:35.000Z",
+      "updatedAt": "2026-11-10T08:42:18.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 29.8,
+      "title_i18n": {
+        "en": "MiniMax-H3-Image",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Text-to-image and multi-image editing in 6 steps",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "github-770153867",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "harry0703/MoneyPrinterTurbo",
+      "originalDescription": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "author": "harry0703",
+      "category": "Content & Media",
+      "tags": [
+        "ai-video-generator",
+        "content-creation",
+        "ffmpeg",
+        "instagram-reels",
+        "llm",
+        "python",
+        "short-video",
+        "subtitles",
+        "text-to-speech",
+        "tiktok"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 150896
+      },
+      "extraMetrics": {
+        "forks": 24398,
+        "openIssues": 119,
+        "watchers": 150896
+      },
+      "publishedAt": "2024-03-11T02:57:34Z",
+      "updatedAt": "2026-12-26T05:32:53Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 28.4,
+      "title_i18n": {
+        "en": "harry0703/MoneyPrinterTurbo",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Generate HD short videos from a topic or keyword with an automated AI workflow.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "zenn-713117",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "2026年に参加した9つのコンペから考えたAIとの付き合い方",
+      "originalDescription": "",
+      "url": "https://zenn.dev/dalab/articles/e028fa15c2f10c",
+      "author": "jpmj",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 20
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T09:01:28.038+09:00",
+      "updatedAt": "2026-12-17T09:58:19.747+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 27.9,
+      "title_i18n": {
+        "en": "How to Work with AI: Lessons from 9 Competitions in 2026",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Reflections on collaborating with AI, drawn from the author's experience participating in nine competitions throughout 2026.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "devto-5288084",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Why AGENTS.md fails at Accessibility (and How to give your AI Persistent Memory)",
+      "originalDescription": "AI coding agents like Claude Code, Cursor, or GitHub Copilot enable engineering teams to ship Vue and...",
+      "url": "https://dev.to/startupcafe/stop-letting-ai-agents-ship-inaccessible-ui-writing-an-agentsmd-for-accessibility-31nf",
+      "author": "codekorico",
+      "category": "Coding & Dev",
+      "tags": [
+        "vue",
+        "nuxt",
+        "ai",
+        "a11y"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 35
+      },
+      "extraMetrics": {
+        "comments": 21,
+        "readingTime": 7
+      },
+      "publishedAt": "2026-12-21T13:49:52Z",
+      "updatedAt": "2026-12-21T14:08:57Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 26.3,
+      "title_i18n": {
+        "en": "Why AGENTS.md fails at Accessibility (and How to give your AI Persistent Memory)",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "AI coding agents like Claude Code, Cursor, or GitHub Copilot enable engineering teams to ship Vue and...",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hn-50452455",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "My AI agents found an unmapped Maya site?",
+      "originalDescription": "",
+      "url": "https://pietromiotti.com/latest/maya-site",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50452455",
+      "author": "eyvindn",
+      "category": "Agents & Automation",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 1036
+      },
+      "extraMetrics": {
+        "comments": 393
+      },
+      "publishedAt": "2026-11-11T12:05:22Z",
+      "updatedAt": "2026-11-11T12:05:22Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 25.8,
+      "title_i18n": {
+        "en": "My AI agents found an unmapped Maya site?",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "My AI agents found an unmapped Maya site?",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hn-50996047",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "originalDescription": "",
+      "url": "https://commontraces.org/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50996047",
+      "author": "MonLiH",
+      "category": "Agents & Automation",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 944
+      },
+      "extraMetrics": {
+        "comments": 269
+      },
+      "publishedAt": "2026-12-21T19:52:37Z",
+      "updatedAt": "2026-12-21T19:52:37Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 25.2,
+      "title_i18n": {
+        "en": "Upload your agent logs to accelerate open-source LLM research",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Upload your agent logs to accelerate open-source LLM research",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-Daankular--qwen-image-2.1-uncensored-aio-loras",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Qwen Image 2.1 Uncensored All-In-One LoRA Studio",
+      "originalDescription": "Uncensored Qwen 2.1 with All-In-One LoRAs",
+      "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+      "author": "Daankular",
+      "category": "Research & Intelligence",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 481
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-10-01T16:24:30.000Z",
+      "updatedAt": "2026-11-01T17:18:00.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 22.9,
+      "title_i18n": {
+        "en": "Qwen Image 2.1 Uncensored All-In-One LoRA Studio",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Uncensored Qwen 2.1 with All-In-One LoRAs",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hn-50676390",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "originalDescription": "",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50676390",
+      "author": "abedelez",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 999
+      },
+      "extraMetrics": {
+        "comments": 399
+      },
+      "publishedAt": "2026-11-28T10:37:40Z",
+      "updatedAt": "2026-11-28T10:37:40Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 22.8,
+      "title_i18n": {
+        "en": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "github-1162099055",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "Leonxlnx/taste-skill",
+      "originalDescription": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "author": "Leonxlnx",
+      "category": "Agents & Automation",
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "anti-slop",
+        "claude-code",
+        "codex",
+        "cursor",
+        "design-system",
+        "frontend",
+        "landing-page",
+        "ui-design"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 133730
+      },
+      "extraMetrics": {
+        "forks": 9094,
+        "openIssues": 60,
+        "watchers": 133730
+      },
+      "publishedAt": "2026-02-19T21:44:05Z",
+      "updatedAt": "2026-12-26T11:28:13Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 21.4,
+      "title_i18n": {
+        "en": "Leonxlnx/taste-skill",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "devto-4978327",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Your Agent Gets Dumber at a Specific Turn. Here's How to Find It.",
+      "originalDescription": "Around turn 30 of a long session, an agent starts quietly lying. It summarizes work it contradicted...",
+      "url": "https://dev.to/debashish_ghosal/your-agent-gets-dumber-at-a-specific-turn-heres-how-to-find-it-5ajj",
+      "author": "debashish_ghosal",
+      "category": "Agents & Automation",
+      "tags": [
+        "discuss",
+        "ai",
+        "agents",
+        "programming"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 33
+      },
+      "extraMetrics": {
+        "comments": 38,
+        "readingTime": 3
+      },
+      "publishedAt": "2026-12-23T16:00:00Z",
+      "updatedAt": "2026-11-27T04:14:14Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 20.4,
+      "title_i18n": {
+        "en": "Your Agent Gets Dumber at a Specific Turn. Here's How to Find It.",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Around turn 30 of a long session, an agent starts quietly lying. It summarizes work it contradicted...",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-hugging-apps--bfs-best-face-swap",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "BFS Best Face Swap",
+      "originalDescription": "Head swap with the BFS LoRA on Qwen-Image-2.1 (+turbo)",
+      "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+      "author": "hugging-apps",
+      "category": "Content & Media",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 1555
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-09-27T18:26:19.000Z",
+      "updatedAt": "2026-09-28T16:41:00.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 19.5,
+      "title_i18n": {
+        "en": "BFS Best Face Swap",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Head swap with the BFS LoRA on Qwen-Image-2.1 (+turbo)",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-Amazon-FAR--Ora",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Ora",
+      "originalDescription": "",
+      "url": "https://huggingface.co/spaces/Amazon-FAR/Ora",
+      "author": "Amazon-FAR",
+      "category": "Productivity & Ops",
+      "tags": [
+        "docker"
+      ],
+      "rawMetric": {
+        "label": "likes",
+        "value": 100
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-14T23:35:45.000Z",
+      "updatedAt": "2026-12-16T03:35:37.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 18,
+      "title_i18n": {
+        "en": "Ora",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Ora",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hn-50300683",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Backdoor in Claude Code for VS Code extension on the Cursor Marketplace",
+      "originalDescription": "",
+      "url": "https://phorion.io/blog/offical-claude-code-vsx-compromise/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50300683",
+      "author": "_chall",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 1014
+      },
+      "extraMetrics": {
+        "comments": 553
+      },
+      "publishedAt": "2026-10-30T07:09:12Z",
+      "updatedAt": "2026-10-30T07:09:12Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 17.5,
+      "title_i18n": {
+        "en": "Backdoor in Claude Code for VS Code extension on the Cursor Marketplace",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Backdoor in Claude Code for VS Code extension on the Cursor Marketplace",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "zenn-718875",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "AIで作業量の差がつかなくなった今、エンジニアに何を期待するか - 開発部のグレード定義を作り直した話 -",
+      "originalDescription": "",
+      "url": "https://zenn.dev/hacobell_dev/articles/3f6717aeae29e3",
+      "author": "zenpachi",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 18
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T09:01:27.760+09:00",
+      "updatedAt": "2026-12-24T14:41:54.842+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 17.4,
+      "title_i18n": {
+        "en": "What to Expect from Engineers Now That AI Levels the Workload — Rewriting Our Dev Team's Grade Definitions",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Explores how AI has narrowed productivity gaps between engineers and how one development team redesigned its grading criteria in response.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "zenn-720703",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "育児を手助けする AI エージェントを作成してみた",
+      "originalDescription": "",
+      "url": "https://zenn.dev/yutakon/articles/2cf328e57dd785",
+      "author": "yutakon",
+      "category": "Agents & Automation",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 18
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-24T16:08:37.662+09:00",
+      "updatedAt": "2026-12-24T16:08:37.662+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 17.2,
+      "title_i18n": {
+        "en": "Building an AI Agent to Help with Childcare",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "A hands-on walkthrough of creating an AI agent designed to assist with everyday childcare tasks.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "github-1097346685",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "pbakaus/impeccable",
+      "originalDescription": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "url": "https://github.com/pbakaus/impeccable",
+      "author": "pbakaus",
+      "category": "Agents & Automation",
+      "tags": [
+        "agent-skills",
+        "ai",
+        "anti-slop",
+        "design",
+        "slop"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 131062
+      },
+      "extraMetrics": {
+        "forks": 8013,
+        "openIssues": 69,
+        "watchers": 131062
+      },
+      "publishedAt": "2025-11-16T01:52:04Z",
+      "updatedAt": "2026-12-26T04:07:47Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 14.2,
+      "title_i18n": {
+        "en": "pbakaus/impeccable",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-DeepFakeShield--Deepfake-Detection-Image-Video-Face-Liveness",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "DeepFakeShield – Deepfake Detection & Face Liveness",
+      "originalDescription": "Deepfake image, video and face liveness checks",
+      "url": "https://huggingface.co/spaces/DeepFakeShield/Deepfake-Detection-Image-Video-Face-Liveness",
+      "author": "DeepFakeShield",
+      "category": "Content & Media",
+      "tags": [
+        "static",
+        "deepfake-detection",
+        "face-liveness",
+        "video-analysis",
+        "image-analysis",
+        "camera"
+      ],
+      "rawMetric": {
+        "label": "likes",
+        "value": 98
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-24T14:46:25.000Z",
+      "updatedAt": "2026-12-26T07:22:07.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 14.2,
+      "title_i18n": {
+        "en": "DeepFakeShield – Deepfake Detection & Face Liveness",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Deepfake image, video and face liveness checks",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-zerogpu-aoti--wan2-2-fp8da-aoti-faster",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Wan2.2 14B Fast",
+      "originalDescription": "generate a video from an image with a text prompt",
+      "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+      "author": "zerogpu-aoti",
+      "category": "Content & Media",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 4073
+      },
+      "extraMetrics": {},
+      "publishedAt": "2025-07-30T19:03:28.000Z",
+      "updatedAt": "2026-08-25T20:31:17.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 13,
+      "title_i18n": {
+        "en": "Wan2.2 14B Fast",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "generate a video from an image with a text prompt",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "devto-5178817",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "When Does an MLflow Span End for a Streamed Response?",
+      "originalDescription": "My synthetic response iterator threw after its first text event. The caller caught the error. The...",
+      "url": "https://dev.to/gde/when-does-an-mlflow-span-end-for-a-streamed-response-24ee",
+      "author": "raju_dandigam",
+      "category": "Productivity & Ops",
+      "tags": [
+        "mlflow",
+        "observability",
+        "typescript",
+        "ai"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 29
+      },
+      "extraMetrics": {
+        "comments": 26,
+        "readingTime": 3
+      },
+      "publishedAt": "2026-12-19T14:56:00Z",
+      "updatedAt": "2026-12-19T14:56:00Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 12.7,
+      "title_i18n": {
+        "en": "When Does an MLflow Span End for a Streamed Response?",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "My synthetic response iterator threw after its first text event. The caller caught the error. The...",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hn-51016411",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+      "originalDescription": "",
+      "url": "https://news.ycombinator.com/item?id=51016411",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51016411",
+      "author": "brushfoot",
+      "category": "Research & Intelligence",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 839
+      },
+      "extraMetrics": {
+        "comments": 116
+      },
+      "publishedAt": "2026-12-23T00:28:03Z",
+      "updatedAt": "2026-12-23T00:28:03Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 8.6,
+      "title_i18n": {
+        "en": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hn-50415628",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "Goldman Sachs is pulling Claude Code from its bankers and traders",
+      "originalDescription": "",
+      "url": "https://www.thestateofai.com/news/goldman-sachs-claude-code-traders-bankers",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50415628",
+      "author": "TheWiggles",
+      "category": "Coding & Dev",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 905
+      },
+      "extraMetrics": {
+        "comments": 496
+      },
+      "publishedAt": "2026-11-08T18:16:07Z",
+      "updatedAt": "2026-11-08T18:16:07Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 8.2,
+      "title_i18n": {
+        "en": "Goldman Sachs is pulling Claude Code from its bankers and traders",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Goldman Sachs is pulling Claude Code from its bankers and traders",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "github-1035029907",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "earendil-works/pi",
+      "originalDescription": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+      "url": "https://github.com/earendil-works/pi",
+      "author": "earendil-works",
+      "category": "Agents & Automation",
+      "tags": [],
+      "rawMetric": {
+        "label": "stars",
+        "value": 129769
+      },
+      "extraMetrics": {
+        "forks": 16882,
+        "openIssues": 345,
+        "watchers": 129769
+      },
+      "publishedAt": "2025-08-09T14:03:50Z",
+      "updatedAt": "2026-12-26T10:31:16Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 7.1,
+      "title_i18n": {
+        "en": "earendil-works/pi",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "zenn-721964",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "GPT-6.3 Astra をサンプラーにして、HipHop のビートを作る",
+      "originalDescription": "",
+      "url": "https://zenn.dev/satto_workspace/articles/efc1841b184850",
+      "author": "yuki_taguchi",
+      "category": "Content & Media",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 15
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T23:38:17.476+09:00",
+      "updatedAt": "2026-12-25T23:35:58.231+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 7,
+      "title_i18n": {
+        "en": "Making Hip-Hop Beats Using GPT-6.3 Astra as a Sampler",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Demonstrates how to use GPT-6.3 Astra as a sampler to produce hip-hop beats, exploring AI-driven music creation.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "devto-5323612",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "Embeddings Explained: From LLM Internals to Vector Databases and RAG",
+      "originalDescription": "If you have built anything with LLMs lately, you have run into three terms that always travel...",
+      "url": "https://dev.to/amananandrai/embeddings-explained-from-llm-internals-to-vector-databases-and-rag-31b",
+      "author": "amananandrai",
+      "category": "Research & Intelligence",
+      "tags": [
+        "ai",
+        "rag",
+        "machinelearning",
+        "beginners"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 28
+      },
+      "extraMetrics": {
+        "comments": 11,
+        "readingTime": 12
+      },
+      "publishedAt": "2026-12-21T03:44:01Z",
+      "updatedAt": "2026-12-21T03:44:01Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 6.5,
+      "title_i18n": {
+        "en": "Embeddings Explained: From LLM Internals to Vector Databases and RAG",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "If you have built anything with LLMs lately, you have run into three terms that always travel...",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-webgpu-kernels--diffusers.js",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "Diffusers.js",
+      "originalDescription": "Image, video and music generation in your browser on WebGPU",
+      "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+      "author": "webgpu-kernels",
+      "category": "Content & Media",
+      "tags": [
+        "static"
+      ],
+      "rawMetric": {
+        "label": "likes",
+        "value": 79
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-15T08:50:37.000Z",
+      "updatedAt": "2026-12-15T19:56:03.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 6,
+      "title_i18n": {
+        "en": "Diffusers.js",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Image, video and music generation in your browser on WebGPU",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-PGausL--Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "QIE-2511 Rapid-AIO LoRAs Fast (Experimental)",
+      "originalDescription": "Demo of the Collection of Qwen Image Edit LoRAs",
+      "url": "https://huggingface.co/spaces/PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+      "author": "PGausL",
+      "category": "Content & Media",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 101
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-05-19T19:14:48.000Z",
+      "updatedAt": "2026-05-19T17:06:46.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 0.7,
+      "title_i18n": {
+        "en": "QIE-2511 Rapid-AIO LoRAs Fast (Experimental)",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Demo of the Collection of Qwen Image Edit LoRAs",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "github-1201173969",
+      "source": "GitHub",
+      "sourceRegion": "global",
+      "kind": "repository",
+      "title": "JuliusBrussee/caveman",
+      "originalDescription": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "author": "JuliusBrussee",
+      "category": "Coding & Dev",
+      "tags": [
+        "ai",
+        "anthropic",
+        "caveman",
+        "claude",
+        "claude-code",
+        "llm",
+        "meme",
+        "prompt-engineering",
+        "skill",
+        "tokens"
+      ],
+      "rawMetric": {
+        "label": "stars",
+        "value": 128817
+      },
+      "extraMetrics": {
+        "forks": 7546,
+        "openIssues": 210,
+        "watchers": 128817
+      },
+      "publishedAt": "2026-04-04T10:03:00Z",
+      "updatedAt": "2026-12-23T03:28:39Z",
+      "fetchedAt": "2026-12-26T11:53:31.847Z",
+      "heatScore": 0,
+      "title_i18n": {
+        "en": "JuliusBrussee/caveman",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hn-50869724",
+      "source": "Hacker News",
+      "sourceRegion": "global",
+      "kind": "discussion",
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "originalDescription": "",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50869724",
+      "author": "xnx",
+      "category": "Agents & Automation",
+      "tags": [],
+      "rawMetric": {
+        "label": "points",
+        "value": 707
+      },
+      "extraMetrics": {
+        "comments": 269
+      },
+      "publishedAt": "2026-12-12T21:18:38Z",
+      "updatedAt": "2026-12-12T21:18:38Z",
+      "fetchedAt": "2026-12-26T11:53:30.023Z",
+      "heatScore": 0,
+      "title_i18n": {
+        "en": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "hf-gabrielpor--pi-H3ROS",
+      "source": "Hugging Face",
+      "sourceRegion": "global",
+      "kind": "space",
+      "title": "pi-H3 MysticXXX_MMH3-V5",
+      "originalDescription": "Minimax H3 Video in 2–4 Steps Without a VAE Decoder",
+      "url": "https://huggingface.co/spaces/gabrielpor/pi-H3ROS",
+      "author": "gabrielpor",
+      "category": "Content & Media",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 74
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-10-27T18:41:02.000Z",
+      "updatedAt": "2026-12-24T18:30:03.000Z",
+      "fetchedAt": "2026-12-26T11:53:27.049Z",
+      "heatScore": 0,
+      "title_i18n": {
+        "en": "pi-H3 MysticXXX_MMH3-V5",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Minimax H3 Video in 2–4 Steps Without a VAE Decoder",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "devto-5360209",
+      "source": "Dev.to",
+      "sourceRegion": "global",
+      "kind": "article",
+      "title": "AI Dev: Specs Don't Work",
+      "originalDescription": "TL;DR — My agents inhabit a fairly structured development process. I mostly interact with its...",
+      "url": "https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d",
+      "author": "maximsaplin",
+      "category": "Agents & Automation",
+      "tags": [
+        "ai",
+        "productivity",
+        "programming",
+        "agents"
+      ],
+      "rawMetric": {
+        "label": "reactions",
+        "value": 26
+      },
+      "extraMetrics": {
+        "comments": 27,
+        "readingTime": 7
+      },
+      "publishedAt": "2026-12-24T16:12:22Z",
+      "updatedAt": "2026-12-25T10:38:49Z",
+      "fetchedAt": "2026-12-26T11:53:27.358Z",
+      "heatScore": 0,
+      "title_i18n": {
+        "en": "AI Dev: Specs Don't Work",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "TL;DR — My agents inhabit a fairly structured development process. I mostly interact with its...",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    },
+    {
+      "id": "zenn-709112",
+      "source": "Zenn",
+      "sourceRegion": "japan",
+      "kind": "article",
+      "title": "会議用イヤホンは「マイク」で選ぶ ── Claudeに評価アプリを作らせて店頭で20分比較した",
+      "originalDescription": "",
+      "url": "https://zenn.dev/ux_xu/articles/dd0640f9ac4c33",
+      "author": "sagiii",
+      "category": "Productivity & Ops",
+      "tags": [],
+      "rawMetric": {
+        "label": "likes",
+        "value": 12
+      },
+      "extraMetrics": {},
+      "publishedAt": "2026-12-25T11:40:06.598+09:00",
+      "updatedAt": "2026-12-25T03:25:51.752+09:00",
+      "fetchedAt": "2026-12-26T11:53:27.088Z",
+      "heatScore": 0,
+      "title_i18n": {
+        "en": "Choose Meeting Earbuds by Their Mic — Building a Review App with Claude for a 20-Minute In-Store Comparison",
+        "zh-tw": null,
+        "es": null
+      },
+      "summary": {
+        "en": "Uses Claude to build a quick evaluation app, then tests meeting earbuds in-store for 20 minutes, focusing on microphone quality.",
+        "zh-tw": null,
+        "es": null
+      },
+      "remixPrompt": {
+        "en": null,
+        "zh-tw": null,
+        "es": null
+      },
+      "remixVariables": [],
+      "enrichmentStatus": "pending"
+    }
+  ]
+}

@@ -1,0 +1,663 @@
+{
+  "generatedAt": "2026-12-26T12:00:06.104Z",
+  "sources": {
+    "GitHub": [
+      {
+        "nativeId": 1073224795,
+        "title": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "metric": {
+          "stars": 343910
+        },
+        "timestamp": "2026-12-25T21:18:50Z"
+      },
+      {
+        "nativeId": 1024554267,
+        "title": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "metric": {
+          "stars": 276337
+        },
+        "timestamp": "2026-12-26T11:33:33Z"
+      },
+      {
+        "nativeId": 787076358,
+        "title": "firecrawl/firecrawl",
+        "url": "https://github.com/firecrawl/firecrawl",
+        "metric": {
+          "stars": 224151
+        },
+        "timestamp": "2026-12-26T04:02:45Z"
+      },
+      {
+        "nativeId": 1266797999,
+        "title": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "metric": {
+          "stars": 219892
+        },
+        "timestamp": "2026-12-14T17:44:57Z"
+      },
+      {
+        "nativeId": 193215554,
+        "title": "n8n-io/n8n",
+        "url": "https://github.com/n8n-io/n8n",
+        "metric": {
+          "stars": 215600
+        },
+        "timestamp": "2026-12-26T11:06:54Z"
+      },
+      {
+        "nativeId": 614765452,
+        "title": "Significant-Gravitas/AutoGPT",
+        "url": "https://github.com/Significant-Gravitas/AutoGPT",
+        "metric": {
+          "stars": 188732
+        },
+        "timestamp": "2026-12-26T11:53:25Z"
+      },
+      {
+        "nativeId": 1075372545,
+        "title": "msitarzewski/agency-agents",
+        "url": "https://github.com/msitarzewski/agency-agents",
+        "metric": {
+          "stars": 178169
+        },
+        "timestamp": "2026-12-26T10:59:11Z"
+      },
+      {
+        "nativeId": 626805178,
+        "title": "langgenius/dify",
+        "url": "https://github.com/langgenius/dify",
+        "metric": {
+          "stars": 163732
+        },
+        "timestamp": "2026-12-26T11:49:29Z"
+      },
+      {
+        "nativeId": 599320067,
+        "title": "langflow-ai/langflow",
+        "url": "https://github.com/langflow-ai/langflow",
+        "metric": {
+          "stars": 157511
+        },
+        "timestamp": "2026-12-26T08:41:38Z"
+      },
+      {
+        "nativeId": 552661142,
+        "title": "langchain-ai/langchain",
+        "url": "https://github.com/langchain-ai/langchain",
+        "metric": {
+          "stars": 151196
+        },
+        "timestamp": "2026-12-26T09:07:12Z"
+      },
+      {
+        "nativeId": 770153867,
+        "title": "harry0703/MoneyPrinterTurbo",
+        "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+        "metric": {
+          "stars": 150896
+        },
+        "timestamp": "2026-12-26T05:32:53Z"
+      },
+      {
+        "nativeId": 1162099055,
+        "title": "Leonxlnx/taste-skill",
+        "url": "https://github.com/Leonxlnx/taste-skill",
+        "metric": {
+          "stars": 133730
+        },
+        "timestamp": "2026-12-26T11:28:13Z"
+      },
+      {
+        "nativeId": 1097346685,
+        "title": "pbakaus/impeccable",
+        "url": "https://github.com/pbakaus/impeccable",
+        "metric": {
+          "stars": 131062
+        },
+        "timestamp": "2026-12-26T04:07:47Z"
+      },
+      {
+        "nativeId": 1035029907,
+        "title": "earendil-works/pi",
+        "url": "https://github.com/earendil-works/pi",
+        "metric": {
+          "stars": 129769
+        },
+        "timestamp": "2026-12-26T10:31:16Z"
+      },
+      {
+        "nativeId": 1201173969,
+        "title": "JuliusBrussee/caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "metric": {
+          "stars": 128817
+        },
+        "timestamp": "2026-12-23T03:28:39Z"
+      }
+    ],
+    "Hacker News": [
+      {
+        "nativeId": "50852005",
+        "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+        "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+        "metric": {
+          "points": 2114
+        },
+        "timestamp": "2026-12-11T12:28:05Z"
+      },
+      {
+        "nativeId": "50385272",
+        "title": "Claude Code sends your email address to websites",
+        "url": "https://github.com/anthropics/claude-code/issues/107757",
+        "metric": {
+          "points": 1616
+        },
+        "timestamp": "2026-11-05T22:17:15Z"
+      },
+      {
+        "nativeId": "51002896",
+        "title": "Ask HN: Where did you move to from Claude Code",
+        "url": "https://news.ycombinator.com/item?id=51002896",
+        "metric": {
+          "points": 1409
+        },
+        "timestamp": "2026-12-22T07:21:28Z"
+      },
+      {
+        "nativeId": "50783703",
+        "title": "LLM UI smells and how to avoid them",
+        "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+        "metric": {
+          "points": 1168
+        },
+        "timestamp": "2026-12-06T13:36:11Z"
+      },
+      {
+        "nativeId": "50627340",
+        "title": "LLM agents work for their parent companies, not for you",
+        "url": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/",
+        "metric": {
+          "points": 1038
+        },
+        "timestamp": "2026-11-24T12:40:15Z"
+      },
+      {
+        "nativeId": "50452455",
+        "title": "My AI agents found an unmapped Maya site?",
+        "url": "https://pietromiotti.com/latest/maya-site",
+        "metric": {
+          "points": 1036
+        },
+        "timestamp": "2026-11-11T12:05:22Z"
+      },
+      {
+        "nativeId": "50300683",
+        "title": "Backdoor in Claude Code for VS Code extension on the Cursor Marketplace",
+        "url": "https://phorion.io/blog/offical-claude-code-vsx-compromise/",
+        "metric": {
+          "points": 1014
+        },
+        "timestamp": "2026-10-30T07:09:12Z"
+      },
+      {
+        "nativeId": "50676390",
+        "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+        "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+        "metric": {
+          "points": 999
+        },
+        "timestamp": "2026-11-28T10:37:40Z"
+      },
+      {
+        "nativeId": "50996047",
+        "title": "Upload your agent logs to accelerate open-source LLM research",
+        "url": "https://commontraces.org/",
+        "metric": {
+          "points": 944
+        },
+        "timestamp": "2026-12-21T19:52:37Z"
+      },
+      {
+        "nativeId": "50415628",
+        "title": "Goldman Sachs is pulling Claude Code from its bankers and traders",
+        "url": "https://www.thestateofai.com/news/goldman-sachs-claude-code-traders-bankers",
+        "metric": {
+          "points": 905
+        },
+        "timestamp": "2026-11-08T18:16:07Z"
+      },
+      {
+        "nativeId": "51016411",
+        "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+        "url": "https://news.ycombinator.com/item?id=51016411",
+        "metric": {
+          "points": 839
+        },
+        "timestamp": "2026-12-23T00:28:03Z"
+      },
+      {
+        "nativeId": "50869724",
+        "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+        "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+        "metric": {
+          "points": 707
+        },
+        "timestamp": "2026-12-12T21:18:38Z"
+      }
+    ],
+    "Hugging Face": [
+      {
+        "nativeId": "OpenEvals/local-llm-leaderboard",
+        "title": "Local LLM Leaderboard",
+        "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+        "metric": {
+          "likes": 1137
+        },
+        "timestamp": "2026-12-26T10:08:41.000Z"
+      },
+      {
+        "nativeId": "harness-hub/harness-leaderboard",
+        "title": "Harness Leaderboard",
+        "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+        "metric": {
+          "likes": 1101
+        },
+        "timestamp": "2026-12-26T08:29:54.000Z"
+      },
+      {
+        "nativeId": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+        "title": "Wan2.2 14B Custom Lora,Fast Options, ZeroGPU cost, settings profiles",
+        "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+        "metric": {
+          "likes": 279
+        },
+        "timestamp": "2026-12-09T06:30:50.000Z"
+      },
+      {
+        "nativeId": "Poij3012/Myspace",
+        "title": "Qwen Image 2.1 Uncensored",
+        "url": "https://huggingface.co/spaces/Poij3012/Myspace",
+        "metric": {
+          "likes": 227
+        },
+        "timestamp": "2026-12-18T13:40:29.000Z"
+      },
+      {
+        "nativeId": "facebook/ActionMeshV2",
+        "title": "ActionMeshV2",
+        "url": "https://huggingface.co/spaces/facebook/ActionMeshV2",
+        "metric": {
+          "likes": 129
+        },
+        "timestamp": "2026-12-21T08:17:43.000Z"
+      },
+      {
+        "nativeId": "hugging-apps/bfs-best-face-swap",
+        "title": "BFS Best Face Swap",
+        "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+        "metric": {
+          "likes": 1555
+        },
+        "timestamp": "2026-09-28T16:41:00.000Z"
+      },
+      {
+        "nativeId": "HuggingFaceTB/smol-training-playbook",
+        "title": "The Smol Training Playbook",
+        "url": "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook",
+        "metric": {
+          "likes": 3578
+        },
+        "timestamp": "2026-12-16T10:31:19.000Z"
+      },
+      {
+        "nativeId": "gabrielpor/pi-H3ROS",
+        "title": "pi-H3 MysticXXX_MMH3-V5",
+        "url": "https://huggingface.co/spaces/gabrielpor/pi-H3ROS",
+        "metric": {
+          "likes": 74
+        },
+        "timestamp": "2026-12-24T18:30:03.000Z"
+      },
+      {
+        "nativeId": "PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+        "title": "QIE-2511 Rapid-AIO LoRAs Fast (Experimental)",
+        "url": "https://huggingface.co/spaces/PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental",
+        "metric": {
+          "likes": 101
+        },
+        "timestamp": "2026-05-19T17:06:46.000Z"
+      },
+      {
+        "nativeId": "Amazon-FAR/Ora",
+        "title": "Ora",
+        "url": "https://huggingface.co/spaces/Amazon-FAR/Ora",
+        "metric": {
+          "likes": 100
+        },
+        "timestamp": "2026-12-16T03:35:37.000Z"
+      },
+      {
+        "nativeId": "MiniMaxAI/minimax-h3-image",
+        "title": "MiniMax-H3-Image",
+        "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+        "metric": {
+          "likes": 744
+        },
+        "timestamp": "2026-11-10T08:42:18.000Z"
+      },
+      {
+        "nativeId": "DeepFakeShield/Deepfake-Detection-Image-Video-Face-Liveness",
+        "title": "DeepFakeShield – Deepfake Detection & Face Liveness",
+        "url": "https://huggingface.co/spaces/DeepFakeShield/Deepfake-Detection-Image-Video-Face-Liveness",
+        "metric": {
+          "likes": 98
+        },
+        "timestamp": "2026-12-26T07:22:07.000Z"
+      },
+      {
+        "nativeId": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+        "title": "Wan2.2 14B Fast",
+        "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+        "metric": {
+          "likes": 4073
+        },
+        "timestamp": "2026-08-25T20:31:17.000Z"
+      },
+      {
+        "nativeId": "webgpu-kernels/diffusers.js",
+        "title": "Diffusers.js",
+        "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+        "metric": {
+          "likes": 79
+        },
+        "timestamp": "2026-12-15T19:56:03.000Z"
+      },
+      {
+        "nativeId": "Daankular/qwen-image-2.1-uncensored-aio-loras",
+        "title": "Qwen Image 2.1 Uncensored All-In-One LoRA Studio",
+        "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+        "metric": {
+          "likes": 481
+        },
+        "timestamp": "2026-11-01T17:18:00.000Z"
+      }
+    ],
+    "Dev.to": [
+      {
+        "nativeId": 5314049,
+        "title": "Can you prove why your AI declined a customer?",
+        "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+        "metric": {
+          "reactions": 145
+        },
+        "timestamp": "2026-12-19T18:19:54Z"
+      },
+      {
+        "nativeId": 5336007,
+        "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+        "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+        "metric": {
+          "reactions": 93
+        },
+        "timestamp": "2026-12-22T07:34:50Z"
+      },
+      {
+        "nativeId": 5310272,
+        "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
+        "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
+        "metric": {
+          "reactions": 89
+        },
+        "timestamp": "2026-12-20T13:51:21Z"
+      },
+      {
+        "nativeId": 5325484,
+        "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+        "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+        "metric": {
+          "reactions": 81
+        },
+        "timestamp": "2026-12-22T13:28:59Z"
+      },
+      {
+        "nativeId": 5325494,
+        "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+        "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
+        "metric": {
+          "reactions": 76
+        },
+        "timestamp": "2026-12-21T07:37:08Z"
+      },
+      {
+        "nativeId": 5353164,
+        "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+        "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+        "metric": {
+          "reactions": 73
+        },
+        "timestamp": "2026-12-24T00:32:37Z"
+      },
+      {
+        "nativeId": 5345774,
+        "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+        "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
+        "metric": {
+          "reactions": 70
+        },
+        "timestamp": "2026-12-24T00:57:41Z"
+      },
+      {
+        "nativeId": 5315522,
+        "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
+        "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
+        "metric": {
+          "reactions": 67
+        },
+        "timestamp": "2026-12-20T00:19:07Z"
+      },
+      {
+        "nativeId": 5322017,
+        "title": "Your AI Gift Agent Trusts the Product Page. That's the Vulnerability.",
+        "url": "https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o",
+        "metric": {
+          "reactions": 44
+        },
+        "timestamp": "2026-12-22T17:30:00Z"
+      },
+      {
+        "nativeId": 5329681,
+        "title": "My phone felt the microwave running. My agent read the numbers and said it didn't know.",
+        "url": "https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c",
+        "metric": {
+          "reactions": 40
+        },
+        "timestamp": "2026-12-21T14:44:27Z"
+      },
+      {
+        "nativeId": 5288084,
+        "title": "Why AGENTS.md fails at Accessibility (and How to give your AI Persistent Memory)",
+        "url": "https://dev.to/startupcafe/stop-letting-ai-agents-ship-inaccessible-ui-writing-an-agentsmd-for-accessibility-31nf",
+        "metric": {
+          "reactions": 35
+        },
+        "timestamp": "2026-12-21T13:49:52Z"
+      },
+      {
+        "nativeId": 4978327,
+        "title": "Your Agent Gets Dumber at a Specific Turn. Here's How to Find It.",
+        "url": "https://dev.to/debashish_ghosal/your-agent-gets-dumber-at-a-specific-turn-heres-how-to-find-it-5ajj",
+        "metric": {
+          "reactions": 33
+        },
+        "timestamp": "2026-12-23T16:00:00Z"
+      },
+      {
+        "nativeId": 5178817,
+        "title": "When Does an MLflow Span End for a Streamed Response?",
+        "url": "https://dev.to/gde/when-does-an-mlflow-span-end-for-a-streamed-response-24ee",
+        "metric": {
+          "reactions": 29
+        },
+        "timestamp": "2026-12-19T14:56:00Z"
+      },
+      {
+        "nativeId": 5323612,
+        "title": "Embeddings Explained: From LLM Internals to Vector Databases and RAG",
+        "url": "https://dev.to/amananandrai/embeddings-explained-from-llm-internals-to-vector-databases-and-rag-31b",
+        "metric": {
+          "reactions": 28
+        },
+        "timestamp": "2026-12-21T03:44:01Z"
+      },
+      {
+        "nativeId": 5360209,
+        "title": "AI Dev: Specs Don't Work",
+        "url": "https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d",
+        "metric": {
+          "reactions": 26
+        },
+        "timestamp": "2026-12-24T16:12:22Z"
+      }
+    ],
+    "Zenn": [
+      {
+        "nativeId": 714734,
+        "title": "暗黙知をAIで言語化する",
+        "url": "https://zenn.dev/mkj/articles/2a126f37f30b4a",
+        "metric": {
+          "likes": 92
+        },
+        "timestamp": "2026-12-24T00:00:06.502+09:00"
+      },
+      {
+        "nativeId": 718490,
+        "title": "Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った",
+        "url": "https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli",
+        "metric": {
+          "likes": 70
+        },
+        "timestamp": "2026-12-22T08:00:51.716+09:00"
+      },
+      {
+        "nativeId": 719455,
+        "title": "2026年末、AI コーディング環境の現在地",
+        "url": "https://zenn.dev/route06/articles/ada3490bde22a4",
+        "metric": {
+          "likes": 66
+        },
+        "timestamp": "2026-12-24T11:23:26.127+09:00"
+      },
+      {
+        "nativeId": 705248,
+        "title": "Claude Projectがアップデートされたので、改めて入門してみた：概要と使い方",
+        "url": "https://zenn.dev/gemcook/articles/claude-projects-intro",
+        "metric": {
+          "likes": 44
+        },
+        "timestamp": "2026-12-25T11:21:41.821+09:00"
+      },
+      {
+        "nativeId": 720495,
+        "title": "社内でローカルLLMを構築して使ってみた話",
+        "url": "https://zenn.dev/genda_jp/articles/fbf3d38427d8cc",
+        "metric": {
+          "likes": 44
+        },
+        "timestamp": "2026-12-24T11:39:11.392+09:00"
+      },
+      {
+        "nativeId": 721318,
+        "title": "AI時代のエンジニアのキャリアを考える: 計算をやめた人間は、何をするようになったか",
+        "url": "https://zenn.dev/deepgroove_blog/articles/89eb867105ef99",
+        "metric": {
+          "likes": 43
+        },
+        "timestamp": "2026-12-25T14:23:37.860+09:00"
+      },
+      {
+        "nativeId": 719563,
+        "title": "デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった",
+        "url": "https://zenn.dev/gixo/articles/ai-digital-design-system",
+        "metric": {
+          "likes": 37
+        },
+        "timestamp": "2026-12-25T10:06:59.708+09:00"
+      },
+      {
+        "nativeId": 719509,
+        "title": "AI駆動開発でエンジニアは仕様・実装・テストを垂直統合する：品質とスピードを両立させる開発体制",
+        "url": "https://zenn.dev/sompojapan_dx/articles/c09a4b996cc856",
+        "metric": {
+          "likes": 34
+        },
+        "timestamp": "2026-12-24T09:00:07.433+09:00"
+      },
+      {
+        "nativeId": 721091,
+        "title": "AI 時代のソフトウェアエンジニアの生き方と学び方",
+        "url": "https://zenn.dev/knowledgework/articles/5ac6eb1e8ad4b2",
+        "metric": {
+          "likes": 29
+        },
+        "timestamp": "2026-12-25T12:26:07.342+09:00"
+      },
+      {
+        "nativeId": 719656,
+        "title": "AI時代のテスト戦略：Playwright × Claude Code で E2E を厚めに整備する",
+        "url": "https://zenn.dev/mediba/articles/0bf19a4a4ec843",
+        "metric": {
+          "likes": 28
+        },
+        "timestamp": "2026-12-23T17:50:13.119+09:00"
+      },
+      {
+        "nativeId": 713117,
+        "title": "2026年に参加した9つのコンペから考えたAIとの付き合い方",
+        "url": "https://zenn.dev/dalab/articles/e028fa15c2f10c",
+        "metric": {
+          "likes": 20
+        },
+        "timestamp": "2026-12-25T09:01:28.038+09:00"
+      },
+      {
+        "nativeId": 720703,
+        "title": "育児を手助けする AI エージェントを作成してみた",
+        "url": "https://zenn.dev/yutakon/articles/2cf328e57dd785",
+        "metric": {
+          "likes": 18
+        },
+        "timestamp": "2026-12-24T16:08:37.662+09:00"
+      },
+      {
+        "nativeId": 718875,
+        "title": "AIで作業量の差がつかなくなった今、エンジニアに何を期待するか - 開発部のグレード定義を作り直した話 -",
+        "url": "https://zenn.dev/hacobell_dev/articles/3f6717aeae29e3",
+        "metric": {
+          "likes": 18
+        },
+        "timestamp": "2026-12-25T09:01:27.760+09:00"
+      },
+      {
+        "nativeId": 721964,
+        "title": "GPT-6.3 Astra をサンプラーにして、HipHop のビートを作る",
+        "url": "https://zenn.dev/satto_workspace/articles/efc1841b184850",
+        "metric": {
+          "likes": 15
+        },
+        "timestamp": "2026-12-25T23:38:17.476+09:00"
+      },
+      {
+        "nativeId": 709112,
+        "title": "会議用イヤホンは「マイク」で選ぶ ── Claudeに評価アプリを作らせて店頭で20分比較した",
+        "url": "https://zenn.dev/ux_xu/articles/dd0640f9ac4c33",
+        "metric": {
+          "likes": 12
+        },
+        "timestamp": "2026-12-25T11:40:06.598+09:00"
+      }
+    ]
+  }
+}
