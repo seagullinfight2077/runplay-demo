@@ -9,12 +9,12 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'light',
+  theme: 'dark',
   setTheme: () => {},
   toggleTheme: () => {},
 })
 
-/** Mirrored by the pre-paint script in index.html — keep the two in sync. */
+/** Mirrored by the pre-paint script in index.html (?theme= → saved → dark) — keep the two in sync. */
 export const THEME_KEY = 'runplay-theme'
 const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark'
 
@@ -37,7 +37,21 @@ function initialTheme(): Theme {
     const saved = window.localStorage.getItem(THEME_KEY)
     if (isTheme(saved)) return saved
   } catch { /* storage unavailable */ }
-  return 'light'
+  return 'dark' // Night is the default edition
+}
+
+/** Removes the pre-JS Night poster background index.html puts on <html> (no-op if absent). */
+export function clearBlackHolePrepaint() {
+  const root = document.documentElement
+  if (!root.hasAttribute('data-bh-prepaint')) return
+  root.removeAttribute('data-bh-prepaint')
+  const s = root.style
+  s.backgroundImage = ''
+  s.backgroundSize = ''
+  s.backgroundPosition = ''
+  s.backgroundRepeat = ''
+  s.backgroundAttachment = ''
+  s.minHeight = ''
 }
 
 /** Applies data-theme, favicon, and theme-color to the document. */
@@ -46,6 +60,11 @@ function applyTheme(t: Theme) {
   root.dataset.theme = t
   root.style.colorScheme = t
   root.style.backgroundColor = '' // drop the pre-paint inline fallback; CSS tokens take over
+  if (t === 'light') {
+    // Day never shows or fetches black hole art: drop the Night pre-paint poster + preloads.
+    clearBlackHolePrepaint()
+    document.querySelectorAll('link[data-bh-preload]').forEach(l => l.remove())
+  }
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
   if (meta) meta.content = THEME_COLOR[t]
   const href = FAVICON[t]

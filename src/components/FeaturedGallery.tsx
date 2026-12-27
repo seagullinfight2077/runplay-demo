@@ -32,7 +32,7 @@ export function FeaturedGallery({
 
   return (
     <section id="featured" aria-labelledby="featured-title" className="px-4 py-24 md:px-6 md:py-28">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="bh-glass bh-panel mx-auto max-w-[1200px]">
         <div className="max-w-2xl">
           <p className="meta-label">{tx(ui.featured.eyebrow, lang)}</p>
           <h2 id="featured-title" className="display-2 mt-3 text-balance text-ink">

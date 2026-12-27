@@ -49,7 +49,7 @@ export function Nav({
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/[0.06] bg-[var(--bg-elevated)] backdrop-blur-xl backdrop-saturate-150">
+    <header className="bh-nav fixed inset-x-0 top-0 z-50 border-b border-line/[0.06] bg-[var(--bg-elevated)] backdrop-blur-xl backdrop-saturate-150">
       <nav
         aria-label={tx(ui.aria.primaryNav, lang)}
         className="relative mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 md:h-16 md:px-6"

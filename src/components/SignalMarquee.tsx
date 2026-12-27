@@ -54,25 +54,29 @@ export function SignalMarquee({
     <div
       role="region"
       aria-label={tx(ui.marquee.label, lang)}
-      className={`edge-fade no-scrollbar mx-auto max-w-[1200px] border-y border-line/[0.05] ${animated ? 'overflow-hidden' : 'overflow-x-auto'}`}
+      className="bh-glass bh-marquee edge-fade mx-auto max-w-[1200px] border-y border-line/[0.05]"
     >
-      <div
-        className={`flex w-max ${animated ? 'marquee-track' : ''}`}
-        onMouseEnter={e => {
-          if (animated) e.currentTarget.style.animationPlayState = 'paused'
-        }}
-        onMouseLeave={e => {
-          if (animated && !e.currentTarget.contains(document.activeElement)) e.currentTarget.style.animationPlayState = 'running'
-        }}
-        onFocusCapture={onFocus}
-        onBlurCapture={onBlur}
-      >
-        {items.map((item, i) => renderItem(item, i))}
-        {animated && (
-          <div aria-hidden="true" className="contents">
-            {items.map((item, i) => renderItem(item, i + items.length, true))}
-          </div>
-        )}
+      {/* Night: the glass above stays unmasked (constant contrast behind the text); only this
+          inner scroller fades at the edges, and only while it is animating. Day: unchanged. */}
+      <div className={`bh-marquee-scroll no-scrollbar ${animated ? 'bh-marquee-fade overflow-hidden' : 'overflow-x-auto'}`}>
+        <div
+          className={`flex w-max ${animated ? 'marquee-track' : ''}`}
+          onMouseEnter={e => {
+            if (animated) e.currentTarget.style.animationPlayState = 'paused'
+          }}
+          onMouseLeave={e => {
+            if (animated && !e.currentTarget.contains(document.activeElement)) e.currentTarget.style.animationPlayState = 'running'
+          }}
+          onFocusCapture={onFocus}
+          onBlurCapture={onBlur}
+        >
+          {items.map((item, i) => renderItem(item, i))}
+          {animated && (
+            <div aria-hidden="true" className="contents">
+              {items.map((item, i) => renderItem(item, i + items.length, true))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

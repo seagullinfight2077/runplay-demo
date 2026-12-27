@@ -8,6 +8,7 @@ import { SpatialWall } from './components/SpatialWall'
 import { Drawer } from './components/Drawer'
 import { CommandIsland } from './components/CommandIsland'
 import { Manifesto, SiteFooter } from './components/Manifesto'
+import { BlackHoleHorizonCanvas } from './components/BlackHoleHorizonCanvas'
 import { useLiveData } from './data'
 import type { LiveItem } from './data'
 import { useLang, tx, ui, langTagMap } from './i18n'
@@ -89,65 +90,82 @@ export default function App() {
     window.dispatchEvent(new Event('runplay:search'))
   }, [])
 
+  // Night: the fixed black hole stage (poster underlay → canvas) is mounted for
+  // every state, so the loading / error screens sit transparently over it and
+  // the hero never starts from a black screen. Renders nothing in Day.
+  const backdrop = <BlackHoleHorizonCanvas />
+
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-canvas">
-        <p className="text-[17px] text-ink-2">{tx(ui.loading.title, lang)}</p>
-      </div>
+      <>
+        {backdrop}
+        <div className="relative z-[1] flex min-h-screen items-center justify-center bg-canvas dark:bg-transparent">
+          <p className="bh-glass text-[17px] text-ink-2 dark:rounded-full dark:px-6 dark:py-3">{tx(ui.loading.title, lang)}</p>
+        </div>
+      </>
     )
   }
 
   if (error || !data) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas">
-        <p className="text-[17px] text-ink-2">{tx(ui.loading.error, lang)}</p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="btn-hardware rounded-full px-6 py-2 text-[15px] font-medium"
-        >
-          {tx(ui.loading.retry, lang)}
-        </button>
-      </div>
+      <>
+        {backdrop}
+        <div className="relative z-[1] flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas dark:bg-transparent">
+          <div className="bh-glass flex flex-col items-center gap-4 dark:rounded-3xl dark:px-8 dark:py-6">
+            <p className="text-[17px] text-ink-2">{tx(ui.loading.error, lang)}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="btn-hardware rounded-full px-6 py-2 text-[15px] font-medium"
+            >
+              {tx(ui.loading.retry, lang)}
+            </button>
+          </div>
+        </div>
+      </>
     )
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div ref={mainRef} className="min-h-screen overflow-x-clip bg-canvas text-ink">
-        <Nav
-          onScrollToTop={() => scrollTo(0)}
-          onNavigate={navigate}
-          onSearchOpen={openSearch}
+    <>
+      {/* Night only: fixed scroll-scrubbed black hole behind all content (renders nothing in Day). */}
+      {backdrop}
+      <MotionConfig reducedMotion="user">
+        <div ref={mainRef} className="relative z-[1] min-h-screen overflow-x-clip bg-canvas text-ink dark:bg-transparent">
+          <Nav
+            onScrollToTop={() => scrollTo(0)}
+            onNavigate={navigate}
+            onSearchOpen={openSearch}
+          />
+          <main>
+            <HeroStage data={data} studioNonce={studioNonce} onOpenRemix={handleSelectItem} />
+            <SignalMarquee
+              items={data.items}
+              onSelectItem={handleSelectItem}
+            />
+            <FeaturedGallery data={data} onSelectItem={handleSelectItem} />
+            <SpatialWall
+              items={data.items}
+              data={data}
+              onSelectItem={handleSelectItem}
+            />
+            <Manifesto />
+          </main>
+          <SiteFooter />
+        </div>
+        <CommandIsland
+          items={data.items}
+          hidden={drawerPresent}
+          onSelect={handleSelectItem}
+          onOpenChange={setIslandOpen}
         />
-        <main>
-          <HeroStage data={data} studioNonce={studioNonce} onOpenRemix={handleSelectItem} />
-          <SignalMarquee
-            items={data.items}
-            onSelectItem={handleSelectItem}
-          />
-          <FeaturedGallery data={data} onSelectItem={handleSelectItem} />
-          <SpatialWall
-            items={data.items}
-            data={data}
-            onSelectItem={handleSelectItem}
-          />
-          <Manifesto />
-        </main>
-        <SiteFooter />
-      </div>
-      <CommandIsland
-        items={data.items}
-        hidden={drawerPresent}
-        onSelect={handleSelectItem}
-        onOpenChange={setIslandOpen}
-      />
-      <Drawer
-        item={drawerItem}
-        seed={drawerSeed}
-        onClose={handleClose}
-        onExitComplete={handleDrawerExited}
-      />
-    </MotionConfig>
+        <Drawer
+          item={drawerItem}
+          seed={drawerSeed}
+          onClose={handleClose}
+          onExitComplete={handleDrawerExited}
+        />
+      </MotionConfig>
+    </>
   )
 }

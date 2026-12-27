@@ -49,13 +49,16 @@
   --bg-subtle: #0D0F14;
   --bg-subtle-hover: #151821;
   --bg-card: #0F1117;
-  --bg-elevated: rgba(15, 17, 23, 0.82);
+  /* Nav glass: opaque enough for AA over the brightest accretion-disk frames. */
+  --bg-elevated: rgba(12, 13, 18, 0.86);
   --bg-glass: #0F1117;
   --ink-primary: #F5F5F7;
   --ink-hover: #FFFFFF;
-  --ink-secondary: #A1A5B2;
+  /* Secondary + meta are lifted so they hold ≥ 4.5:1 on the translucent obsidian
+     glass even when the near-white disk core (#FAF1E0) sits behind it. */
+  --ink-secondary: #B9BDC8;
   --ink-muted: #6C707D;
-  --ink-meta: #8B8F9C;
+  --ink-meta: #A9ADB8;
   --ink-quiet: #6C707D;
   --border-hairline: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
@@ -539,7 +542,263 @@ html { scrollbar-color: var(--scroll-thumb) var(--bg-canvas); }
   .radar-beam { animation: none !important; }
 }
 
-/* ══ Theme cross-fade for poster art ═══════════════════════ */
-.poster-layer {
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+/* ══ Night: "Into the Horizon" black hole edition ══════════════
+   The fixed <BlackHoleHorizonCanvas /> (z 0) paints behind all content; the
+   html root keeps the canvas colour, body + app root go transparent, and
+   content surfaces become translucent obsidian glass. Day is untouched: every
+   rule below is scoped to [data-theme='dark'] or hidden by default. */
+[data-theme='dark'] body {
+  background-color: transparent;
+}
+
+.bh-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #07080A;
+  /* Poster underlay (preloaded by index.html in Night): visible before JS/canvas
+     draws, during data loading, and on Night re-entry — never a black flash. */
+  background-image: var(--bh-poster-mobile);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+@media (min-width: 768px) {
+  .bh-stage { background-image: var(--bh-poster-desktop); }
+}
+.bh-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Revealed by the engine after its first real draw (poster underlay shows until then). */
+  visibility: hidden;
+}
+.bh-canvas[data-painted] { visibility: visible; }
+
+/* Translucent obsidian glass (sections, marquee, footer, hero caption plate). */
+[data-theme='dark'] .bh-glass {
+  --bh-pad: clamp(18px, 4vw, 48px);
+  background-color: rgba(10, 11, 15, 0.8);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 40px 90px -40px rgba(0, 0, 0, 0.85);
+}
+/* Section panels grow outward by their padding so content keeps its 1200px measure. */
+[data-theme='dark'] .bh-panel {
+  max-width: calc(1200px + 2 * var(--bh-pad));
+  padding: var(--bh-pad);
+  border-radius: 32px;
+}
+@media (max-width: 639px) {
+  [data-theme='dark'] .bh-panel { border-radius: 24px; }
+}
+[data-theme='dark'] .bh-marquee {
+  border-color: transparent;
+  border-radius: 18px;
+}
+/* Night marquee: never mask the glass itself (that would fade its obsidian
+   backing over the bright disk); fade only the animated inner track. */
+[data-theme='dark'] .bh-marquee.edge-fade {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+[data-theme='dark'] .bh-marquee-scroll { border-radius: inherit; }
+[data-theme='dark'] .bh-marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+[data-theme='dark'] .bh-footer {
+  max-width: calc(1200px + 2 * var(--bh-pad));
+  padding-inline: var(--bh-pad);
+  border-radius: 28px;
+}
+/* Recessed wells read darker (not lighter) on glass, so their labels keep AA. */
+[data-theme='dark'] .bh-glass .surface-well {
+  background-color: rgba(0, 0, 0, 0.28);
+}
+
+/* Studio stage: glass as an inner layer so the stage itself never gets a
+   backdrop-filter (that would re-anchor the studio's position: fixed toast). */
+.bh-stage-glass { display: none; }
+[data-theme='dark'] #studio.surface-stage { background-color: transparent; }
+[data-theme='dark'] .bh-stage-glass {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-color: rgba(10, 11, 15, 0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+/* Small / touch devices: no live backdrop blur (re-blurred on every scrubbed
+   frame — costly on mid-range GPUs); a more opaque obsidian keeps text ≥ 4.5:1. */
+@media (max-width: 767.98px), (pointer: coarse) {
+  [data-theme='dark'] .bh-glass {
+    background-color: rgba(10, 11, 15, 0.88);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-theme='dark'] .bh-stage-glass {
+    background-color: rgba(10, 11, 15, 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* Fixed nav sits over the scrubbed canvas the whole time: no blur; near-opaque
+     obsidian keeps nav labels ≥ 4.5:1 even over the brightest disk. */
+  [data-theme='dark'] .bh-nav {
+    background-color: rgba(12, 13, 18, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ── Night hero: a full first screen of RUN / PLAY above the distant black hole ── */
+.bh-hero {
+  min-height: calc(100svh - 7.75rem);
+  padding-bottom: 20px;
+}
+@media (min-width: 768px) {
+  .bh-hero { min-height: calc(100svh - 6rem); padding-bottom: 28px; }
+}
+[data-theme='dark'] .bh-plate {
+  max-width: 1200px;
+  padding: 16px 18px;
+  border-radius: 22px;
+}
+@media (min-width: 1024px) {
+  [data-theme='dark'] .bh-plate { padding: 14px 14px 14px 26px; border-radius: 999px; }
+}
+
+/* Sculptural lockup: three aligned layers per word (extrusion · metal face · bevel). */
+.bh-lockup {
+  display: grid;
+  width: min(100%, 3.35em);
+  font-family: var(--font-sans);
+  font-size: clamp(4.75rem, 29vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.058em;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bh-lockup { will-change: transform, opacity; }
+}
+@media (min-width: 768px) {
+  .bh-lockup { font-size: min(19vw, 31svh, 17.5rem); }
+}
+.bh-word {
+  position: relative;
+  display: block;
+  width: max-content;
+}
+.bh-word-run { justify-self: start; }
+.bh-word-play { justify-self: end; margin-top: -0.05em; }
+.bh-face,
+.bh-word::before,
+.bh-word::after {
+  display: block;
+  /* Room for the negative-tracked last glyph + extrusion inside the clip box. */
+  padding: 0.04em 0.07em 0.1em 0.03em;
+}
+.bh-word::before,
+.bh-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Machined extrusion + contact shadow + soft ambient lift off the bright disk. */
+.bh-word::before {
+  color: #7A808A;
+  text-shadow:
+    0 0.005em 0 #E4E7EC,
+    0 0.01em 0 #C9CED6,
+    0 0.015em 0 #AEB4BE,
+    0 0.02em 0 #949AA4,
+    0 0.025em 0 #7B818B,
+    0 0.03em 0 #636871,
+    0 0.035em 0 #4C5058,
+    0 0.042em 0.014em rgba(0, 0, 0, 0.62),
+    0 0.08em 0.11em rgba(0, 0, 0, 0.5),
+    0 0.18em 0.42em rgba(0, 0, 0, 0.5);
+}
+/* White → brushed silver with a chrome horizon band. */
+.bh-face {
+  position: relative;
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #F8F9FB 24%,
+    #DDE0E6 46%,
+    #AEB4BE 57%,
+    #E6E9EE 72%,
+    #FFFFFF 90%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* Top-lit specular bevel: a crisp bright rim that fades down the glyph. */
+.bh-word::after {
+  color: transparent;
+  -webkit-text-stroke: 0.006em rgba(255, 255, 255, 0.92);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.45) 28%, transparent 52%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.45) 28%, transparent 52%);
+}
+
+/* ── Scroll-depth telemetry HUD (right edge; only where the margin beside the
+   1296px glass panels is wide enough that it never overlaps content) ── */
+.bh-hud { display: none; }
+@media (min-width: 1400px) {
+  .bh-hud {
+    position: fixed;
+    top: 50%;
+    right: 16px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #F5F5F7;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.16em;
+  }
+  .bh-hud-rail {
+    position: relative;
+    width: 1px;
+    height: 128px;
+    opacity: 0.6;
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.38) 14%, rgba(255, 255, 255, 0.38) 86%, transparent);
+  }
+  .bh-hud-dot {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 0 8px rgba(255, 186, 120, 0.85);
+    transform: translateY(calc(var(--bh-p, 0) * 123px));
+  }
+  .bh-hud-label {
+    writing-mode: vertical-rl;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    /* Opaque obsidian pill: solid text stays ≥ 4.5:1 even over the white-hot disk. */
+    padding: 9px 4px;
+    border-radius: 999px;
+    background-color: rgba(7, 8, 10, 0.86);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
 }

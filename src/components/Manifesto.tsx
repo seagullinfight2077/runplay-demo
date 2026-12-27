@@ -22,7 +22,7 @@ function StandardStrip({ lang }: { lang: Lang }) {
   const reduce = useReducedMotion()
   return (
     <section id="manifesto" className="px-4 pb-24 md:px-6 md:pb-32">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="bh-glass bh-panel mx-auto max-w-[1200px]">
         <div className="max-w-2xl">
           <p className="meta-label">{tx(ui.manifesto.eyebrow, lang)}</p>
           <h2 className="display-2 mt-3 text-balance text-ink">{tx(ui.manifesto.title, lang)}</h2>
@@ -63,8 +63,8 @@ function StandardStrip({ lang }: { lang: Lang }) {
 function Footer({ lang }: { lang: Lang }) {
   const { setLang } = useLang()
   return (
-    <footer className="border-t border-line/[0.06] bg-canvas px-4 pb-10 md:px-6">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+    <footer className="border-t border-line/[0.06] bg-canvas px-4 pb-10 md:px-6 dark:border-transparent dark:bg-transparent">
+      <div className="bh-glass bh-footer mx-auto flex max-w-[1200px] flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <Emblem className="h-6 w-6" />
           <div>

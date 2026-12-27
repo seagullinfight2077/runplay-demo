@@ -7,6 +7,8 @@ import type { LiveData, LiveItem } from '../data'
 import { MagneticBackdrop } from './MagneticBackdrop'
 import { MagneticButton } from './MagneticButton'
 import { HeroPoster } from './HeroPoster'
+import { HorizonLockup } from './HorizonLockup'
+import { useTheme } from '../theme'
 import { usePointerGlow } from './RaycastGlow'
 import { LiveSimulator, type SimPhase } from './LiveSimulator'
 import { PulseRadar } from './PulseRadar'
@@ -34,6 +36,8 @@ export function HeroStage({
   onOpenRemix: (item: LiveItem, overrides?: Record<string, string>) => void
 }) {
   const { lang } = useLang()
+  const { theme } = useTheme()
+  const night = theme === 'dark'
   const reduce = useReducedMotion() ?? false
   const [mode, setMode] = useState<Mode>('studio')
   const [runNonce, setRunNonce] = useState(0)
@@ -110,72 +114,86 @@ export function HeroStage({
     { mode: 'radar', label: ui.stage.tabRadar },
   ]
 
+  // Museum-poster caption: telemetry + value proposition · hardware CTAs (shared by both editions).
+  const caption = (
+    <div className={`mx-auto flex flex-col items-center gap-4 text-center lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:text-left ${night ? 'bh-glass bh-plate w-full' : 'mt-4 sm:mt-5 lg:px-1'}`}>
+      <motion.div {...enter(reduce, 0.1)} className="min-w-0">
+        {/* Phones: proportional sans + tabular figures — monospace advance widths made
+            every space and CJK fallback glyph read as letter-spaced at 390px. */}
+        <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-sans text-[12.5px] tracking-normal tabular-nums text-meta sm:gap-x-2 sm:font-mono sm:text-[12px] sm:tracking-[0.01em] lg:justify-start">
+          <span className="inline-flex items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2">
+            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+              {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />}
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
+            <span>{telemetry}</span>
+          </span>
+          <span className="inline-flex items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2">
+            <span aria-hidden="true">·</span>
+            <time dateTime={data.generatedAt} title={snapshotFull}>
+              {snapshot}
+            </time>
+          </span>
+        </p>
+        <p className="mt-1.5 max-w-[40rem] text-pretty break-keep text-[16px] font-medium leading-snug tracking-[-0.01em] text-ink md:text-[17px]">
+          {tx(ui.hero.subheadline, lang)}
+        </p>
+      </motion.div>
+
+      <motion.div
+        {...enter(reduce, 0.18)}
+        className="flex w-full shrink-0 flex-col items-center justify-center gap-2 sm:w-auto sm:flex-row sm:gap-3"
+      >
+        <MagneticButton
+          type="button"
+          onClick={runLive}
+          disabled={!canRun}
+          aria-disabled={!canRun || undefined}
+          title={canRun ? undefined : tx(ui.studio.empty, lang)}
+          className="btn-hardware btn-shimmer inline-flex min-h-[46px] w-full max-w-[280px] cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        >
+          <Play size={14} aria-hidden="true" className="fill-current" />
+          {tx(ui.hero.ctaPrimary, lang)}
+        </MagneticButton>
+        <MagneticButton
+          type="button"
+          onClick={playDemo}
+          className="group/ghost inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {tx(ui.hero.ctaSecondary, lang)}
+          <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/ghost:translate-x-0.5" />
+        </MagneticButton>
+      </motion.div>
+    </div>
+  )
+
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-x-clip pt-[7.75rem] pb-16 md:pt-24 md:pb-24">
-      <MagneticBackdrop />
+      {/* Day: studio dome + dot field. Night: the fixed black hole canvas is the backdrop. */}
+      {!night && <MagneticBackdrop />}
 
-      {/* Clean, crawlable title — the poster carries the visual RUN / PLAY headline. */}
+      {/* Clean, crawlable title — the poster / lockup carries the visual RUN / PLAY headline. */}
       <h1 id="hero-title" className="sr-only">
         RunPlay — {tx(ui.hero.headline, lang)}
       </h1>
 
-      {/* ── Editorial depth-masked RUN / PLAY poster ─────────────── */}
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        <motion.div {...enter(reduce, 0)}>
-          <HeroPoster alt={{ day: tx(ui.hero.posterAltDay, lang), night: tx(ui.hero.posterAltNight, lang) }} />
-        </motion.div>
-
-        {/* Museum-poster caption: telemetry + value proposition · hardware CTAs */}
-        <div className="mx-auto mt-4 flex flex-col items-center gap-4 text-center sm:mt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-1 lg:text-left">
-          <motion.div {...enter(reduce, 0.1)} className="min-w-0">
-            {/* Phones: proportional sans + tabular figures — monospace advance widths made
-                every space and CJK fallback glyph read as letter-spaced at 390px. */}
-            <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-sans text-[12.5px] tracking-normal tabular-nums text-meta sm:gap-x-2 sm:font-mono sm:text-[12px] sm:tracking-[0.01em] lg:justify-start">
-              <span className="inline-flex items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2">
-                <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                  {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />}
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-                </span>
-                <span>{telemetry}</span>
-              </span>
-              <span className="inline-flex items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2">
-                <span aria-hidden="true">·</span>
-                <time dateTime={data.generatedAt} title={snapshotFull}>
-                  {snapshot}
-                </time>
-              </span>
-            </p>
-            <p className="mt-1.5 max-w-[40rem] text-pretty break-keep text-[16px] font-medium leading-snug tracking-[-0.01em] text-ink md:text-[17px]">
-              {tx(ui.hero.subheadline, lang)}
-            </p>
+      {night ? (
+        /* ── Night: floating sculptural RUN / PLAY over the live black hole ── */
+        <div className="bh-hero mx-auto flex max-w-[1240px] flex-col px-4 sm:px-6">
+          <motion.div {...enter(reduce, 0)} className="flex flex-1 items-center justify-center py-6">
+            <HorizonLockup />
           </motion.div>
-
-          <motion.div
-            {...enter(reduce, 0.18)}
-            className="flex w-full shrink-0 flex-col items-center justify-center gap-2 sm:w-auto sm:flex-row sm:gap-3"
-          >
-            <MagneticButton
-              type="button"
-              onClick={runLive}
-              disabled={!canRun}
-              aria-disabled={!canRun || undefined}
-              title={canRun ? undefined : tx(ui.studio.empty, lang)}
-              className="btn-hardware btn-shimmer inline-flex min-h-[46px] w-full max-w-[280px] cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-            >
-              <Play size={14} aria-hidden="true" className="fill-current" />
-              {tx(ui.hero.ctaPrimary, lang)}
-            </MagneticButton>
-            <MagneticButton
-              type="button"
-              onClick={playDemo}
-              className="group/ghost inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {tx(ui.hero.ctaSecondary, lang)}
-              <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/ghost:translate-x-0.5" />
-            </MagneticButton>
-          </motion.div>
+          {caption}
         </div>
-      </div>
+      ) : (
+        /* ── Day: editorial depth-masked RUN / PLAY poster ─────────────── */
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <motion.div {...enter(reduce, 0)}>
+            <HeroPoster alt={tx(ui.hero.posterAltDay, lang)} />
+          </motion.div>
+          {caption}
+        </div>
+      )}
 
       <div className="px-4 md:px-6">
       {/* ── Unified Dual-Mode Flagship Stage ─────────────────────── */}
@@ -192,6 +210,9 @@ export function HeroStage({
         data-running={phase === 'running'}
         className="surface-stage stage-live rc-glow rc-glow-frame relative overflow-hidden rounded-[22px]"
       >
+        {/* Night: translucent obsidian glass as a layer (not on the stage itself, so the
+            studio's position: fixed toast keeps the viewport as its containing block). */}
+        <span aria-hidden="true" className="bh-stage-glass" />
         {/* Window chrome: monochrome dots · title · segmented switcher */}
         <div className="flex flex-col gap-2.5 border-b border-line/[0.06] bg-card/70 px-3 py-2.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
