@@ -49,16 +49,13 @@
   --bg-subtle: #0D0F14;
   --bg-subtle-hover: #151821;
   --bg-card: #0F1117;
-  /* Nav glass: opaque enough for AA over the brightest accretion-disk frames. */
-  --bg-elevated: rgba(12, 13, 18, 0.86);
+  --bg-elevated: rgba(15, 17, 23, 0.82);
   --bg-glass: #0F1117;
   --ink-primary: #F5F5F7;
   --ink-hover: #FFFFFF;
-  /* Secondary + meta are lifted so they hold ≥ 4.5:1 on the translucent obsidian
-     glass even when the near-white disk core (#FAF1E0) sits behind it. */
-  --ink-secondary: #B9BDC8;
+  --ink-secondary: #A1A5B2;
   --ink-muted: #6C707D;
-  --ink-meta: #B4B8C3;
+  --ink-meta: #8B8F9C;
   --ink-quiet: #6C707D;
   --border-hairline: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
@@ -73,8 +70,8 @@
   --glow-sheen-color: rgba(255, 255, 255, 0.05);
   --glow-halo-color: rgba(59, 130, 246, 0.14);
   --glow-ambient-color: rgba(59, 130, 246, 0.14);
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 0 0 1px rgba(255, 255, 255, 0.10), 0 16px 40px -16px rgba(0, 0, 0, 0.55);
-  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.14), 0 28px 64px -18px rgba(0, 0, 0, 0.7), 0 0 36px -8px rgba(59, 130, 246, 0.18);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 16px 40px -12px rgba(0, 0, 0, 0.75);
+  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.11), 0 28px 64px -16px rgba(0, 0, 0, 0.92), 0 0 36px -8px rgba(59, 130, 246, 0.18);
   --card-lift: -2px;
   --beam-color: rgba(255, 255, 255, 1);
   --beam-opacity: 0.14;
@@ -255,6 +252,10 @@ html { scrollbar-color: var(--scroll-thumb) var(--bg-canvas); }
 .surface-well {
   background-color: var(--bg-subtle);
   box-shadow: inset 0 1px 2px rgba(15, 15, 17, 0.04), inset 0 0 0 1px rgba(15, 15, 17, 0.04);
+}
+[data-theme='dark'] .surface-well {
+  background-color: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 /* Selected thumb inside a well. */
 .surface-thumb {
@@ -465,10 +466,7 @@ html { scrollbar-color: var(--scroll-thumb) var(--bg-canvas); }
     radial-gradient(520px circle at var(--gx) var(--gy), var(--glow-halo-color), transparent 72%);
   mix-blend-mode: soft-light;
 }
-/* Night: normal blending — a blended pseudo would turn the isolated .rc-glow into
-   its own backdrop root and the glass card inside could no longer blur/dim the
-   cosmic canvas behind it. The sheen/halo colours are low-alpha either way. */
-[data-theme='dark'] .rc-glow::after { mix-blend-mode: normal; }
+[data-theme='dark'] .rc-glow::after { mix-blend-mode: screen; }
 .rc-glow:hover::before,
 .rc-glow:hover::after,
 .rc-host:hover > .rc-glow::before,
@@ -541,406 +539,18 @@ html { scrollbar-color: var(--scroll-thumb) var(--bg-canvas); }
   .radar-beam { animation: none !important; }
 }
 
-/* ══ Night: "Into the Horizon" black hole edition ══════════════
-   The fixed <BlackHoleHorizonCanvas /> (z 0) paints behind all content; the
-   html root keeps the canvas colour, body + app root go transparent, and
-   content surfaces become translucent obsidian glass. Day is untouched: every
-   rule below is scoped to [data-theme='dark'] or hidden by default. */
-[data-theme='dark'] body {
-  background-color: transparent;
+/* ══ Theme cross-fade for poster art ═══════════════════════ */
+.poster-layer {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.bh-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: #07080A;
-  /* Poster underlay (preloaded by index.html in Night): visible before JS/canvas
-     draws, during data loading, and on Night re-entry — never a black flash. */
-  background-image: var(--bh-poster-mobile);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-@media (min-width: 768px) {
-  .bh-stage { background-image: var(--bh-poster-desktop); }
-}
-.bh-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  /* Revealed by the engine after its first real draw (poster underlay shows until then). */
-  visibility: hidden;
-}
-.bh-canvas[data-painted] { visibility: visible; }
-
-/* ── Night glass: genuinely translucent obsidian ─────────────────────────────
-   Shared recipe for every floating Night surface (cards, section-heading plates,
-   marquee, footer, studio stage, hero CTA plate).
-   Base (no backdrop-filter, or small / touch / coarse pointers where live blur
-   would be re-computed on every scrubbed frame): a contrast-safe 0.80 obsidian
-   tint — meta text (#B4B8C3) stays >= 5.5:1 even over the white-hot disk core.
-   Only where backdrop-filter actually works on a fine-pointer desktop does the
-   glass get more translucent: the backdrop is blurred AND dimmed before the tint
-   is composited, so the cosmic warmth reads through at the same AA margin. */
-[data-theme='dark'] {
-  --bh-glass-bg: rgba(8, 9, 13, 0.8);
-  --bh-glass-filter: none;
-  --bh-stage-bg: rgba(8, 9, 13, 0.8);
-  --bh-stage-filter: none;
-  --bh-plate-bg: rgba(7, 8, 12, 0.8);
-  --bh-plate-filter: none;
-  --bh-stage-pane: rgba(255, 255, 255, 0.03);
-  --bh-glass-rim:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 0 0 1px rgba(255, 255, 255, 0.10);
-}
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  @media (min-width: 768px) and (pointer: fine) {
-    [data-theme='dark'] {
-      --bh-glass-bg: rgba(8, 9, 13, 0.56);
-      --bh-glass-filter: blur(12px) brightness(0.5) saturate(1.2);
-      /* Studio stage shell: lighter, wider blur so the accretion disk stays
-         present around and through it (text sits on the inner panes). */
-      --bh-stage-bg: rgba(8, 9, 13, 0.42);
-      --bh-stage-filter: blur(20px) brightness(0.46) saturate(1.3);
-      /* Text-bearing inner panes add a light obsidian veil of their own. */
-      --bh-stage-pane: rgba(6, 7, 10, 0.26);
-      --bh-plate-bg: rgba(7, 8, 12, 0.45);
-      --bh-plate-filter: blur(12px) brightness(0.45);
-    }
-  }
-}
-
-/* Generic glass (loading / error notes, marquee strip, footer). */
-[data-theme='dark'] .bh-glass {
-  background-color: var(--bh-glass-bg);
-  -webkit-backdrop-filter: var(--bh-glass-filter);
-  backdrop-filter: var(--bh-glass-filter);
-  box-shadow: var(--bh-glass-rim), 0 30px 70px -40px rgba(0, 0, 0, 0.6);
-}
-
-/* Cards (Top 6, Spatial Wall, Standard, radar list, index table, "show all"):
-   float directly over the living canvas — no section wall behind them. */
-[data-theme='dark'] .surface-card {
-  background-color: var(--bh-glass-bg);
-  -webkit-backdrop-filter: var(--bh-glass-filter);
-  backdrop-filter: var(--bh-glass-filter);
-}
-
-/* Section wrappers: no wall in Night — just the 1200px measure. */
-[data-theme='dark'] .bh-section { position: relative; }
-/* Section heading: a compact translucent plate (not a full-width wall). */
-[data-theme='dark'] .bh-head {
-  width: fit-content;
-  max-width: min(42rem, 100%);
-  padding: 22px 26px 24px;
-  border-radius: 22px;
-  background-color: var(--bh-glass-bg);
-  -webkit-backdrop-filter: var(--bh-glass-filter);
-  backdrop-filter: var(--bh-glass-filter);
-  box-shadow: var(--bh-glass-rim), 0 24px 60px -36px rgba(0, 0, 0, 0.6);
-}
-@media (max-width: 639px) {
-  [data-theme='dark'] .bh-head { padding: 18px 20px 20px; border-radius: 18px; }
-}
-/* Floating segmented wells (wall filter dock, stage switcher, card icon wells):
-   dark obsidian glass so their labels keep AA over the bright disk. */
-[data-theme='dark'] .surface-well {
-  background-color: var(--bh-glass-bg);
-  -webkit-backdrop-filter: var(--bh-glass-filter);
-  backdrop-filter: var(--bh-glass-filter);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
-}
-
-[data-theme='dark'] .bh-marquee {
-  border-color: transparent;
-  border-radius: 18px;
-}
-/* Night marquee: never mask the glass itself (that would fade its obsidian
-   backing over the bright disk); fade only the animated inner track. */
-[data-theme='dark'] .bh-marquee.edge-fade {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-[data-theme='dark'] .bh-marquee-scroll { border-radius: inherit; }
-[data-theme='dark'] .bh-marquee-fade {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
-}
-/* Minimal translucent footer under the Singularity Finale. */
-[data-theme='dark'] .bh-footer {
-  max-width: 1200px;
-  padding: 22px 26px;
-  border-radius: 22px;
-}
-
-/* Studio stage: glass as an inner layer so the stage itself never gets a
-   backdrop-filter (that would re-anchor the studio's position: fixed toast). */
-.bh-stage-glass { display: none; }
-[data-theme='dark'] #studio.surface-stage { background-color: transparent; }
-[data-theme='dark'] .bh-stage-glass {
-  display: block;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background-color: var(--bh-stage-bg);
-  -webkit-backdrop-filter: var(--bh-stage-filter);
-  backdrop-filter: var(--bh-stage-filter);
-}
-/* Inside the Night stage, inner panes (playbook picker, steps, editor, prompt,
-   radar list) become faint lifts on the stage glass instead of opaque blocks. */
-[data-theme='dark'] #studio {
-  --bg-card: var(--bh-stage-pane);
-  --bg-subtle: rgba(255, 255, 255, 0.045);
-  --bg-subtle-hover: rgba(255, 255, 255, 0.075);
-}
-/* Stage chrome bar: a whisper of tint, not an opaque strip. */
-[data-theme='dark'] .bh-stage-chrome { background-color: rgba(255, 255, 255, 0.025); }
-
-@media (max-width: 767.98px), (pointer: coarse) {
-  /* Fixed nav sits over the scrubbed canvas the whole time: no blur; near-opaque
-     obsidian keeps nav labels ≥ 4.5:1 even over the brightest disk. */
-  [data-theme='dark'] .bh-nav {
-    background-color: rgba(12, 13, 18, 0.94);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-/* ── Horizon Apertures: clear cinematic windows onto the descent ── */
-.bh-aperture {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: 0 16px 18px;
-  min-height: 28vh;
-  pointer-events: none;
-}
-.bh-aperture-wide { min-height: 34vh; }
-/* Phones: tall enough that, at the very bottom, the open finale spans the band the
-   (eased-down) lensing ring occupies above the footer. */
-.bh-aperture-finale { min-height: 56svh; }
-@media (min-width: 768px) {
-  .bh-aperture { min-height: 32vh; padding-inline: 24px; }
-  .bh-aperture-wide { min-height: 42vh; }
-  .bh-aperture-finale { min-height: 62vh; }
-}
-.bh-aperture[data-align='right'] { justify-content: flex-end; }
-.bh-aperture-cap {
-  display: inline-flex;
-  white-space: nowrap;
-  max-width: 100%;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  color: rgba(247, 247, 245, 0.78);
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
-}
-.bh-aperture-cap::before {
-  content: '';
-  width: 36px;
-  height: 1px;
-  background: rgba(247, 247, 245, 0.45);
-}
-.bh-aperture[data-align='right'] .bh-aperture-cap { flex-direction: row-reverse; text-align: right; }
-.bh-aperture-cap > span { min-width: 0; }
-.bh-rs { white-space: nowrap; }
-.bh-cap-short { display: none; }
-/* Narrow phones: short caption, tighter tracking, shorter rule, wrap allowed. */
-@media (max-width: 419.98px) {
-  .bh-aperture-cap { white-space: normal; letter-spacing: 0.16em; line-height: 1.5; gap: 8px; }
-  .bh-aperture-cap::before { width: 20px; flex: none; }
-  .bh-cap-long { display: none; }
-  .bh-cap-short { display: inline; }
-}
-/* Units keep their case (c, not C) inside uppercase micro-type. */
-.bh-unit { text-transform: none; letter-spacing: 0.04em; }
-
-/* ── Night hero: a full first screen framing the distant black hole ── */
-.bh-hero {
-  min-height: calc(100svh - 7.75rem);
-  padding-bottom: 16px;
-}
-@media (min-width: 768px) {
-  .bh-hero { min-height: calc(100svh - 6rem); padding-bottom: 22px; }
-}
-/* Glide track: the hero pins for the first 12% of the page (spacer height is
-   solved in JS; unset → 0 → no pin, e.g. under reduced motion). */
-.bh-hero-track .bh-hero { position: sticky; top: 7.75rem; }
-@media (min-width: 768px) {
-  .bh-hero-track .bh-hero { top: 6rem; }
-}
-.bh-hero-glide { height: var(--bh-glide, 0px); }
-/* Floating, low-profile CTA bar (never a slab). */
-[data-theme='dark'] .bh-plate {
-  max-width: 1200px;
-  padding: 12px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: var(--bh-plate-bg);
-  -webkit-backdrop-filter: var(--bh-plate-filter);
-  backdrop-filter: var(--bh-plate-filter);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 48px -30px rgba(0, 0, 0, 0.7);
-  gap: 10px;
-}
-[data-theme='dark'] .bh-plate p { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55); }
-@media (min-width: 1024px) {
-  [data-theme='dark'] .bh-plate { padding: 8px 8px 8px 24px; border-radius: 999px; gap: 32px; }
-}
-
-/* Split-frame editorial lockup: RUN upper-left · PLAY lower-right, coordinates
-   in the opposite corners. The centre of the frame is left completely open. */
-.bh-frame {
-  position: absolute;
-  inset: 14px 0 18px;
-  pointer-events: none;
-  user-select: none;
-}
-.bh-frame > * { position: absolute; }
-.bh-word {
-  display: block;
-  font-family: var(--font-sans);
-  font-weight: 650;
-  font-size: clamp(3.5rem, 21vw, 5.5rem);
-  line-height: 0.76;
-  letter-spacing: -0.05em;
-  color: #F7F7F5;
-  /* Legibility only: a soft, low-contrast lift off the starfield. */
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18), 0 8px 32px rgba(0, 0, 0, 0.32);
-  padding-right: 0.05em;
-}
-@media (min-width: 768px) {
-  .bh-word { font-size: min(11vw, 15.5svh, 11.5rem); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bh-word { will-change: transform, opacity; }
-}
-.bh-word-run { top: 0; left: 0; }
-.bh-word-play { right: 0; bottom: 0; }
-.bh-coord {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  line-height: 1;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: rgba(247, 247, 245, 0.74);
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-}
-.bh-coord::before {
-  content: '';
-  width: 40px;
-  height: 1px;
-  margin-bottom: 4px;
-  background: rgba(247, 247, 245, 0.42);
-}
-.bh-coord-tr { top: 0.35em; right: 0; align-items: flex-end; text-align: right; }
-.bh-coord-bl { bottom: 0.3em; left: 0; align-items: flex-start; }
-.bh-coord-d { display: none; }
-@media (min-width: 768px) {
-  .bh-coord { font-size: 10.5px; gap: 8px; }
-  .bh-coord-tr { top: 1.4em; }
-  .bh-coord-bl { bottom: 1em; }
-  .bh-coord-d { display: inline; }
-  .bh-coord-m { display: none; }
-}
-
-/* Short phones (≤ 760px tall — e.g. 320×568, 360×640, 375×667, 390×664): the
-   fixed nav + CTA plate leave too little height, so PLAY rose onto the core.
-   Height-aware Night composition: a compact CTA plate (tighter padding/type,
-   smaller buttons that keep one row where they fit) and a lockup scaled by
-   viewport height, so PLAY sits below the core's bright inner ring. 390×844 and
-   taller phones are untouched (none of these rules match). */
-@media (max-width: 767.98px) and (max-height: 760px) {
-  .bh-hero { padding-bottom: 10px; }
-  .bh-frame { inset: 10px 0 8px; }
-  .bh-word { font-size: clamp(3.5rem, min(21vw, 10.5svh), 5.5rem); }
-  [data-theme='dark'] .bh-plate { padding: 9px 12px 10px; gap: 8px; border-radius: 18px; }
-  [data-theme='dark'] .bh-plate-tel { font-size: 12px; line-height: 1.35; }
-  [data-theme='dark'] .bh-plate-sub { margin-top: 3px; font-size: 14.5px; line-height: 1.3; }
-  [data-theme='dark'] .bh-plate-ctas { gap: 4px 6px; }
-  [data-theme='dark'] .bh-cta { min-height: 40px; font-size: 14px; padding-inline: 18px; }
-  [data-theme='dark'] .bh-cta-ghost { padding-inline: 10px; }
-}
-/* 320-class widths: tighter button metrics so the 繁中 / ES pair still shares one row. */
-@media (max-width: 359.98px) and (max-height: 760px) {
-  [data-theme='dark'] .bh-plate { padding-inline: 10px; }
-  [data-theme='dark'] .bh-plate-ctas { column-gap: 4px; }
-  [data-theme='dark'] .bh-cta { padding-inline: 12px; gap: 6px; }
-  [data-theme='dark'] .bh-cta-ghost { padding-inline: 4px; gap: 4px; }
-}
-
-/* ── Scroll-depth telemetry HUD (right edge; only where the margin beside the
-   1296px glass panels is wide enough that it never overlaps content) ── */
-.bh-hud { display: none; }
-@media (min-width: 1400px) {
-  .bh-hud {
-    position: fixed;
-    top: 50%;
-    right: 16px;
-    z-index: 30;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    transform: translateY(-50%);
-    pointer-events: none;
-    color: #F5F5F7;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1;
-    letter-spacing: 0.16em;
-  }
-  .bh-hud-rail {
-    position: relative;
-    width: 1px;
-    height: 128px;
-    opacity: 0.6;
-    background: linear-gradient(transparent, rgba(255, 255, 255, 0.38) 14%, rgba(255, 255, 255, 0.38) 86%, transparent);
-  }
-  .bh-hud-dot {
-    position: absolute;
-    top: 0;
-    left: -2px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #FFFFFF;
-    box-shadow: 0 0 8px rgba(255, 186, 120, 0.85);
-    transform: translateY(calc(var(--bh-p, 0) * 123px));
-  }
-  .bh-hud-label {
-    writing-mode: vertical-rl;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    /* Opaque obsidian pill: solid text stays ≥ 4.5:1 even over the white-hot disk. */
-    padding: 9px 4px;
-    border-radius: 999px;
-    background-color: rgba(7, 8, 10, 0.86);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  }
-}
-
-/* ── Night Top 6 media: dark-keyed sculpture (Day covers are untouched) ── */
-[data-theme='dark'] .bh-cover img {
+/* ── Night Top 6 media: dark-keyed obsidian sculpture (Day covers are untouched) ──
+   The white studio sweep is inverted to matte obsidian so Night never shows a
+   bright-white card cover; a radial vignette melts the edges into the card. */
+[data-theme='dark'] .featured-cover img {
   filter: invert(0.96) hue-rotate(180deg) sepia(0.28) saturate(1.45) contrast(1.22) brightness(0.9);
 }
-[data-theme='dark'] .bh-cover::after {
+[data-theme='dark'] .featured-cover::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -953,50 +563,18 @@ html { scrollbar-color: var(--scroll-thumb) var(--bg-canvas); }
 }
 /* Per-cover tuning: the glass / white-sculpture covers need more midtone lift and
    edge separation once inverted; backgrounds still crush to obsidian. */
-[data-theme='dark'] .bh-cover[data-cover='1'] img {
+[data-theme='dark'] .featured-cover[data-cover='1'] img {
   filter: invert(0.96) hue-rotate(180deg) sepia(0.28) saturate(1.45) brightness(1.12) contrast(1.22);
 }
-[data-theme='dark'] .bh-cover[data-cover='2'] img {
+[data-theme='dark'] .featured-cover[data-cover='2'] img {
   filter: invert(0.96) hue-rotate(180deg) sepia(0.3) saturate(1.4) brightness(1.6) contrast(1.55);
 }
-[data-theme='dark'] .bh-cover[data-cover='3'] img {
+[data-theme='dark'] .featured-cover[data-cover='3'] img {
   filter: invert(0.96) hue-rotate(180deg) sepia(0.28) saturate(1.4) brightness(1.05) contrast(1.25);
 }
-[data-theme='dark'] .bh-cover[data-cover='4'] img {
+[data-theme='dark'] .featured-cover[data-cover='4'] img {
   filter: invert(0.96) hue-rotate(180deg) sepia(0.28) saturate(1.4) contrast(1.22) brightness(0.86);
 }
-[data-theme='dark'] .bh-cover[data-cover='6'] img {
+[data-theme='dark'] .featured-cover[data-cover='6'] img {
   filter: invert(0.96) hue-rotate(180deg) sepia(0.28) saturate(1.45) contrast(1.22) brightness(0.86);
-}
-
-/* ── Mobile Singularity finale ──────────────────────────────────────────────
-   The portrait frames' lensing ring rises off the TOP of the frame over the last
-   stretch of the descent (the lower half is empty black). Over the final 14% of
-   scroll the fixed stage eases down so the ring lands inside the open finale
-   aperture above the footer. The stage's top edge is feathered (hidden under the
-   near-opaque phone nav at rest) so the shift never shows a hard frame edge.
-   Pure CSS scroll-driven animation where supported; the engine and frame assets
-   are untouched. Browsers without scroll timelines get the identical 86 → 100%
-   ease from src/bhFinaleFallback.ts (html.bh-finale-js + --bh-finale, 0 → 1);
-   that class is only ever set when scroll timelines are unsupported. */
-@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
-  html[data-theme='dark'].bh-finale-js .bh-stage {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 96px);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 96px);
-    transform: translate3d(0, calc(var(--bh-finale, 0) * 26svh), 0);
-  }
-}
-@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    [data-theme='dark'] .bh-stage {
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 96px);
-      mask-image: linear-gradient(to bottom, transparent 0, #000 96px);
-      animation: bh-finale-frame linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-@keyframes bh-finale-frame {
-  0%, 86% { transform: none; }
-  100% { transform: translate3d(0, 26svh, 0); }
 }

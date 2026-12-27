@@ -9,6 +9,9 @@ import {
   formatMetric,
 } from '../data'
 import type { LiveItem } from '../data'
+import type { T } from '../i18n'
+import type { RevealDetail, Wave1Feed } from '../wave1'
+import { pick } from '../wave1'
 
 const LANGS: Lang[] = ['en', 'zh-tw', 'es']
 
@@ -61,22 +64,66 @@ function editDistanceAtMostOne(a: string, b: string) {
   return edits + (a.length - i) + (b.length - j) <= 1
 }
 
+/** One searchable result: a playbook (opens the Drawer) or a Wave-1 item (reveal / reader). */
+type Entry =
+  | { kind: 'playbook'; key: string; item: LiveItem }
+  | { kind: 'update' | 'skill' | 'article'; key: string; id: string; title: Record<Lang, string>; meta: string; sub: Record<Lang, string> }
+
 interface Indexed {
-  item: LiveItem
+  entry: Entry
   title: string
   hay: string
   words: string[]
 }
 
-function buildIndex(items: LiveItem[]): Indexed[] {
-  return items.map(item => {
-    const titles = LANGS.map(l => item.title_i18n[l] ?? '').join(' ') + ' ' + item.title
-    const summaries = LANGS.map(l => item.summary[l] ?? '').join(' ')
+const KIND_LABEL: Record<Entry['kind'], T> = {
+  playbook: ui.island.kindPlaybook,
+  update: ui.island.kindUpdate,
+  skill: ui.island.kindSkill,
+  article: ui.island.kindArticle,
+}
+
+const same = (v: string): Record<Lang, string> => ({ en: v, 'zh-tw': v, es: v })
+
+function buildEntries(items: LiveItem[], feed: Wave1Feed | null): Entry[] {
+  const out: Entry[] = items.map(item => ({ kind: 'playbook', key: `p:${item.id}`, item }))
+  if (!feed) return out
+  for (const a of feed.articles) {
+    out.push({
+      kind: 'article',
+      key: `a:${a.id}`,
+      id: a.id,
+      title: { en: pick(a.title, 'en'), 'zh-tw': pick(a.title, 'zh-tw'), es: pick(a.title, 'es') },
+      meta: a.recipe.aiModel,
+      sub: { en: pick(a.summary, 'en'), 'zh-tw': pick(a.summary, 'zh-tw'), es: pick(a.summary, 'es') },
+    })
+  }
+  for (const u of feed.modelUpdates) {
+    out.push({ kind: 'update', key: `u:${u.id}`, id: u.id, title: same(u.title), meta: u.provider, sub: same(u.summary || u.source?.name || '') })
+  }
+  for (const k of feed.trendingSkills) {
+    out.push({ kind: 'skill', key: `s:${k.id}`, id: k.id, title: same(k.title), meta: k.source?.name ?? k.platform, sub: same(k.summary || '') })
+  }
+  return out
+}
+
+function buildIndex(entries: Entry[]): Indexed[] {
+  return entries.map(entry => {
+    if (entry.kind === 'playbook') {
+      const item = entry.item
+      const titles = LANGS.map(l => item.title_i18n[l] ?? '').join(' ') + ' ' + item.title
+      const summaries = LANGS.map(l => item.summary[l] ?? '').join(' ')
+      const title = norm(titles)
+      const hay = norm(
+        [titles, summaries, item.source, item.category, item.author, item.tags.join(' ')].join(' '),
+      )
+      return { entry, title, hay, words: Array.from(new Set(hay.split(' '))) }
+    }
+    const titles = Array.from(new Set(LANGS.map(l => entry.title[l]))).join(' ')
+    const subs = Array.from(new Set(LANGS.map(l => entry.sub[l]))).join(' ')
     const title = norm(titles)
-    const hay = norm(
-      [titles, summaries, item.source, item.category, item.author, item.tags.join(' ')].join(' '),
-    )
-    return { item, title, hay, words: Array.from(new Set(hay.split(' '))) }
+    const hay = norm([titles, subs, entry.meta, entry.kind].join(' '))
+    return { entry, title, hay, words: Array.from(new Set(hay.split(' '))) }
   })
 }
 
@@ -103,9 +150,9 @@ function scoreToken(it: Indexed, tok: string): number {
   return 0
 }
 
-function searchItems(index: Indexed[], query: string): LiveItem[] {
+function searchEntries(index: Indexed[], query: string): Entry[] {
   const toks = norm(query).split(' ').filter(Boolean)
-  if (toks.length === 0) return index.map(i => i.item)
+  if (toks.length === 0) return index.map(i => i.entry)
   return index
     .map(it => {
       let total = 0
@@ -114,22 +161,26 @@ function searchItems(index: Indexed[], query: string): LiveItem[] {
         if (s === 0) return null
         total += s
       }
-      return { item: it.item, total }
+      return { entry: it.entry, total }
     })
-    .filter((r): r is { item: LiveItem; total: number } => r !== null)
+    .filter((r): r is { entry: Entry; total: number } => r !== null)
     .sort((a, b) => b.total - a.total)
-    .map(r => r.item)
+    .map(r => r.entry)
 }
 
 export function CommandIsland({
   items,
+  feed,
   hidden,
   onSelect,
+  onSelectWave1,
   onOpenChange,
 }: {
   items: LiveItem[]
+  feed: Wave1Feed | null
   hidden: boolean
   onSelect: (item: LiveItem) => void
+  onSelectWave1: (detail: RevealDetail) => void
   onOpenChange: (open: boolean) => void
 }) {
   const { lang } = useLang()
@@ -142,9 +193,10 @@ export function CommandIsland({
   const panelRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
 
-  const index = useMemo(() => buildIndex(items), [items])
+  const entries = useMemo(() => buildEntries(items, feed), [items, feed])
+  const index = useMemo(() => buildIndex(entries), [entries])
 
-  const results = useMemo(() => searchItems(index, query), [index, query])
+  const results = useMemo(() => searchEntries(index, query), [index, query])
 
   const active = Math.min(activeIdx, Math.max(results.length - 1, 0))
 
@@ -173,11 +225,20 @@ export function CommandIsland({
 
   const restoreAfterDrawer = useRef(false)
   const afterDrawerFocus = useRef<HTMLElement | null>(null)
-  const choose = (item: LiveItem) => {
-    restoreAfterDrawer.current = true
-    afterDrawerFocus.current = returnFocus.current
+  const choose = (entry: Entry) => {
+    if (entry.kind === 'playbook' || entry.kind === 'article') {
+      // Opens a dialog (Drawer / Reader): restore focus once it closes.
+      restoreAfterDrawer.current = true
+      afterDrawerFocus.current = returnFocus.current
+      close(false)
+      if (entry.kind === 'playbook') onSelect(entry.item)
+      else onSelectWave1({ kind: 'article', id: entry.id })
+      return
+    }
+    // Updates / skills: the target row receives focus after scrolling into view.
+    returnFocus.current = null
     close(false)
-    onSelect(item)
+    onSelectWave1({ kind: entry.kind, id: entry.id })
   }
 
   useEffect(() => {
@@ -343,7 +404,7 @@ export function CommandIsland({
                 aria-autocomplete="list"
                 aria-activedescendant={results.length ? optId(active) : undefined}
                 value={query}
-                placeholder={tx(ui.island.placeholder, lang).replace('{n}', String(items.length))}
+                placeholder={tx(ui.island.placeholder, lang).replace('{n}', String(entries.length))}
                 spellCheck={false}
                 autoComplete="off"
                 onChange={e => {
@@ -367,13 +428,13 @@ export function CommandIsland({
                   <X size={16} aria-hidden="true" />
                 </button>
               )}
-              <kbd className="hidden shrink-0 rounded-md border border-line/[0.08] px-1.5 py-0.5 font-mono text-[11px] text-meta sm:inline-block" aria-hidden="true">
+              <kbd className="hidden shrink-0 rounded-md border border-line/[0.08] px-2 py-1 font-mono leading-none text-[11px] text-meta sm:inline-block" aria-hidden="true">
                 esc
               </kbd>
             </div>
 
             {/* Results */}
-            <div className="flex items-center justify-between px-4 pt-3 pb-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-meta">
+            <div className="flex items-center justify-between px-4 pt-3 pb-2 text-[11px] font-medium uppercase tracking-[0.06em] text-meta">
               <span id={`${listId}-label`}>{tx(ui.island.results, lang)}</span>
               <span aria-live="polite" className="font-mono tabular-nums normal-case tracking-normal">
                 {tx(ui.island.count, lang).replace('{n}', String(results.length))}
@@ -391,27 +452,38 @@ export function CommandIsland({
                   {tx(ui.island.noResults, lang)}
                 </li>
               )}
-              {results.map((item, i) => {
+              {results.map((entry, i) => {
                 const sel = i === active
+                const title = entry.kind === 'playbook' ? localTitle(entry.item, lang) : entry.title[lang]
+                const meta = entry.kind === 'playbook' ? entry.item.source : entry.meta
+                const metric = entry.kind === 'playbook' ? formatMetric(entry.item) : null
+                const sub = entry.kind === 'playbook' ? localSummary(entry.item, lang) : entry.sub[lang]
                 return (
                   <li
-                    key={item.id}
+                    key={entry.key}
                     id={optId(i)}
                     data-idx={i}
                     role="option"
                     aria-selected={sel}
                     onPointerMove={() => i !== active && setActiveIdx(i)}
-                    onClick={() => choose(item)}
-                    className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                    onClick={() => choose(entry)}
+                    className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 transition-colors ${
                       sel ? 'bg-studio shadow-[inset_0_0_0_1px_var(--border-hairline)]' : ''
                     }`}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-semibold text-ink">{localTitle(item, lang)}</span>
-                      <span className="mt-0.5 flex items-center gap-2 text-[12px] text-ink-2">
-                        <span className="shrink-0 text-[10.5px] font-medium uppercase tracking-[0.06em] text-meta">{item.source}</span>
-                        <span className="shrink-0 font-mono tabular-nums">{formatMetric(item)}</span>
-                        <span className="min-w-0 truncate">{localSummary(item, lang)}</span>
+                      <span className="flex min-w-0 items-center gap-2">
+                        {entry.kind !== 'playbook' && (
+                          <span className="shrink-0 rounded-full border border-line/[0.10] px-2 py-1 text-[10px] leading-none font-semibold uppercase tracking-[0.06em] text-ink-2">
+                            {tx(KIND_LABEL[entry.kind], lang)}
+                          </span>
+                        )}
+                        <span className="block min-w-0 truncate text-[14px] font-semibold text-ink">{title}</span>
+                      </span>
+                      <span className="mt-1 flex items-center gap-2 text-[12px] text-ink-2">
+                        <span className="shrink-0 text-[10.5px] font-medium uppercase tracking-[0.06em] text-meta">{meta}</span>
+                        {metric && <span className="shrink-0 font-mono tabular-nums">{metric}</span>}
+                        <span className="min-w-0 truncate">{sub}</span>
                       </span>
                     </span>
                     <CornerDownLeft

@@ -32,8 +32,8 @@ export function FeaturedGallery({
 
   return (
     <section id="featured" aria-labelledby="featured-title" className="px-4 py-24 md:px-6 md:py-28">
-      <div className="bh-section mx-auto max-w-[1200px]">
-        <div className="bh-head max-w-2xl">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="max-w-2xl">
           <p className="meta-label">{tx(ui.featured.eyebrow, lang)}</p>
           <h2 id="featured-title" className="display-2 mt-3 text-balance text-ink">
             {tx(ui.featured.title, lang)}
@@ -84,7 +84,7 @@ function FeaturedCard({
         {/* Night: dark-keyed sculpture — the white studio sweep becomes matte obsidian and the
             piece reads as brushed titanium / amber-lit glass; a radial vignette melts the edges
             into the card (no light frame). Day: the original studio photography, untouched. */}
-        <div data-cover={(index % 6) + 1} className="bh-cover h-[240px] overflow-hidden rounded-2xl bg-[#F5F5F7] sm:h-[300px] dark:relative dark:bg-[#0A0B0F]">
+        <div data-cover={(index % 6) + 1} className="featured-cover h-[240px] overflow-hidden rounded-2xl bg-[#F5F5F7] sm:h-[300px] dark:relative dark:bg-[#0A0B0F]">
           <div className="h-full w-full overflow-hidden">
             <img
               src={cover(index)}

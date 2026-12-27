@@ -40,31 +40,12 @@ function initialTheme(): Theme {
   return 'dark' // Night is the default edition
 }
 
-/** Removes the pre-JS Night poster background index.html puts on <html> (no-op if absent). */
-export function clearBlackHolePrepaint() {
-  const root = document.documentElement
-  if (!root.hasAttribute('data-bh-prepaint')) return
-  root.removeAttribute('data-bh-prepaint')
-  const s = root.style
-  s.backgroundImage = ''
-  s.backgroundSize = ''
-  s.backgroundPosition = ''
-  s.backgroundRepeat = ''
-  s.backgroundAttachment = ''
-  s.minHeight = ''
-}
-
 /** Applies data-theme, favicon, and theme-color to the document. */
 function applyTheme(t: Theme) {
   const root = document.documentElement
   root.dataset.theme = t
   root.style.colorScheme = t
   root.style.backgroundColor = '' // drop the pre-paint inline fallback; CSS tokens take over
-  if (t === 'light') {
-    // Day never shows or fetches black hole art: drop the Night pre-paint poster + preloads.
-    clearBlackHolePrepaint()
-    document.querySelectorAll('link[data-bh-preload]').forEach(l => l.remove())
-  }
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
   if (meta) meta.content = THEME_COLOR[t]
   const href = FAVICON[t]

@@ -22,11 +22,21 @@ const isApple =
   )
 const shortcutLabel = isApple ? '⌘K' : 'Ctrl K'
 
+/**
+ * Page-ordered anchors. `desk` = the breakpoint from which a link shows in the
+ * desktop bar, so the bar never crowds the controls: the four Wave-1 anchors
+ * from md, Studio/Index from lg, everything from xl. The mobile jump bar lists
+ * all of them in a horizontally scrollable strip.
+ */
 const links = [
-  { href: '#studio', label: ui.nav.studio },
-  { href: '#featured', label: ui.nav.featured },
-  { href: '#signals', label: ui.nav.signals },
-  { href: '#manifesto', label: ui.nav.manifesto },
+  { href: '#studio', label: ui.nav.studio, desk: 'hidden lg:block' },
+  { href: '#updates', label: ui.nav.updates, desk: '' },
+  { href: '#articles', label: ui.nav.articles, desk: '' },
+  { href: '#featured', label: ui.nav.featured, desk: 'hidden xl:block' },
+  { href: '#skills', label: ui.nav.skills, desk: '' },
+  { href: '#signals', label: ui.nav.signals, desk: 'hidden lg:block' },
+  { href: '#mcp', label: ui.nav.mcp, desk: '' },
+  { href: '#manifesto', label: ui.nav.manifesto, desk: 'hidden xl:block' },
 ]
 
 export function Nav({
@@ -49,7 +59,7 @@ export function Nav({
   }
 
   return (
-    <header className="bh-nav fixed inset-x-0 top-0 z-50 border-b border-line/[0.06] bg-[var(--bg-elevated)] backdrop-blur-xl backdrop-saturate-150">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/[0.06] bg-[var(--bg-elevated)] backdrop-blur-xl backdrop-saturate-150">
       <nav
         aria-label={tx(ui.aria.primaryNav, lang)}
         className="relative mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 md:h-16 md:px-6"
@@ -67,13 +77,13 @@ export function Nav({
         </a>
 
         {/* Desktop nav links */}
-        <ul className="hidden min-w-0 items-center gap-0 md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-0.5">
+        <ul className="hidden min-w-0 flex-1 items-center justify-center gap-0 md:flex lg:gap-1">
           {links.map(l => (
-            <li key={l.href}>
+            <li key={l.href} className={l.desk}>
               <a
                 href={l.href}
                 onClick={e => go(e, l.href)}
-                className="flex min-h-[44px] items-center rounded-full px-2.5 text-[13.5px] whitespace-nowrap text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent lg:px-4"
+                className="flex min-h-[44px] items-center rounded-full px-2 text-[13.5px] whitespace-nowrap text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent xl:px-3"
               >
                 {tx(l.label, lang)}
               </a>
@@ -167,13 +177,13 @@ export function Nav({
 
       {/* Mobile jump links */}
       <nav aria-label={tx(ui.nav.mobileJump, lang)} className="border-t border-line/[0.06] md:hidden dark:border-line/[0.09]">
-        <ul className="mx-auto flex max-w-[1200px] items-center justify-center gap-1 px-2">
+        <ul className="no-scrollbar mx-auto flex max-w-[1200px] items-center gap-1 overflow-x-auto px-2 [mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-16px),transparent)]">
           {links.map(l => (
-            <li key={l.href} className="min-w-0">
+            <li key={l.href} className="shrink-0">
               <a
                 href={l.href}
                 onClick={e => go(e, l.href)}
-                className="flex min-h-11 items-center truncate rounded-full px-3 text-[13px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                className="flex min-h-11 items-center rounded-full px-3 text-[13px] font-medium whitespace-nowrap text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
               >
                 {tx(l.label, lang)}
               </a>

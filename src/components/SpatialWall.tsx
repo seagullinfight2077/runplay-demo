@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
@@ -17,6 +17,11 @@ import {
 import type { LiveItem, LiveData, Source, Category } from '../data'
 import { SourceLabel, HeatMeta } from './Meta'
 import { RaycastGlowCard } from './RaycastGlow'
+import { TrendingSkills } from './TrendingSkills'
+import { Wave1Boundary } from './Wave1Bits'
+import { REVEAL_EVENT, useWave1, type RevealDetail } from '../wave1'
+
+export type WallTab = 'playbooks' | 'skills'
 
 type View = 'wall' | 'index'
 
@@ -40,13 +45,32 @@ export function SpatialWall({
   items,
   data,
   onSelectItem,
+  tabRequest,
 }: {
   items: LiveItem[]
   data: LiveData
   onSelectItem: (item: LiveItem) => void
+  /** Bump `n` to switch tabs from outside (Nav "Skills" / "Index"). */
+  tabRequest?: { tab: WallTab; n: number }
 }) {
   const { lang } = useLang()
   const reduce = useReducedMotion() ?? false
+  const wave1 = useWave1()
+  const [tab, setTab] = useState<WallTab>('playbooks')
+  const [lastReq, setLastReq] = useState(tabRequest?.n ?? 0)
+  if (tabRequest && tabRequest.n !== lastReq) {
+    setLastReq(tabRequest.n)
+    setTab(tabRequest.tab)
+  }
+  // ⌘K skill result → show the Skills tab (TrendingSkills handles the scroll + focus).
+  useEffect(() => {
+    const onReveal = (e: Event) => {
+      if ((e as CustomEvent<RevealDetail>).detail?.kind === 'skill') setTab('skills')
+    }
+    window.addEventListener(REVEAL_EVENT, onReveal)
+    return () => window.removeEventListener(REVEAL_EVENT, onReveal)
+  }, [])
+  const skillCount = wave1.feed?.trendingSkills.length
   const [catFilter, setCatFilter] = useState<Category | null>(null)
   const [srcFilter, setSrcFilter] = useState<Source | null>(null)
   const [view, setView] = useState<View>('wall')
@@ -69,9 +93,9 @@ export function SpatialWall({
 
   return (
     <section id="signals" className="px-4 py-24 md:px-6 md:py-28">
-      <div className="bh-section mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1200px]">
         {/* Header */}
-        <div className="bh-head max-w-2xl">
+        <div className="max-w-2xl">
           <p className="meta-label">{tx(ui.wall.eyebrow, lang)}</p>
           <h2 className="display-2 mt-3 text-balance text-ink">{tx(ui.wall.title, lang)}</h2>
           <p className="mt-4 text-pretty text-[17px] leading-relaxed text-ink-2 md:text-lg">
@@ -82,14 +106,61 @@ export function SpatialWall({
           </p>
         </div>
 
+        {/* Dataset tabs: the 72 playbooks ↔ the Wave-1 trending skills radar */}
+        <div
+          id="skills"
+          role="group"
+          aria-label={tx(ui.skills.tabLabel, lang)}
+          className="surface-well mt-8 flex w-max max-w-full items-center gap-1 rounded-full p-1 md:mt-12"
+        >
+          {(['playbooks', 'skills'] as const).map(t => {
+            const on = tab === t
+            const n = t === 'playbooks' ? items.length : skillCount
+            return (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setTab(t)}
+                className={`relative flex min-h-12 min-w-0 cursor-pointer items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent sm:px-6 ${
+                  on ? 'text-ink' : 'text-ink-2 hover:text-ink'
+                }`}
+              >
+                {on &&
+                  (reduce ? (
+                    <span className="surface-thumb absolute inset-0 rounded-full" />
+                  ) : (
+                    <motion.span
+                      layoutId="wall-tab"
+                      className="surface-thumb absolute inset-0 rounded-full"
+                      transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
+                    />
+                  ))}
+                <span className="relative z-10 truncate">{tx(t === 'playbooks' ? ui.skills.tabPlaybooks : ui.skills.tabSkills, lang)}</span>
+                {n !== undefined && (
+                  <span className="relative z-10 font-mono text-[12px] font-normal tabular-nums text-meta">{n}</span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+
+        <div hidden={tab !== 'skills'}>
+          <Wave1Boundary>
+            <TrendingSkills skills={wave1.feed?.trendingSkills ?? null} loading={wave1.loading} />
+          </Wave1Boundary>
+        </div>
+
+        <div hidden={tab !== 'playbooks'}>
+
         {/* Filter dock */}
-        <div className="mt-10 space-y-3 md:mt-12">
+        <div className="mt-6 space-y-3">
           {/* Category pills */}
           <div className="no-scrollbar -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
             <div
               role="group"
               aria-label={tx(ui.wall.filterLabel, lang)}
-              className="surface-well flex w-max shrink-0 items-center gap-0.5 rounded-full p-[3px]"
+              className="surface-well flex w-max shrink-0 items-center gap-1 rounded-full p-1"
             >
               <FilterPill
                 active={catFilter === null}
@@ -108,7 +179,7 @@ export function SpatialWall({
                   layoutId="cat-pill"
                 >
                   {tx(categoryI18n[cat], lang)}
-                  <span className="ml-1.5 font-mono text-[11px] tabular-nums text-meta">{data.categoryCounts[cat] ?? 0}</span>
+                  <span className="ml-2 font-mono text-[11px] tabular-nums text-meta">{data.categoryCounts[cat] ?? 0}</span>
                 </FilterPill>
               ))}
             </div>
@@ -120,7 +191,7 @@ export function SpatialWall({
               <div
                 role="group"
                 aria-label={tx(ui.wall.sourceLabel, lang)}
-                className="surface-well flex w-max shrink-0 items-center gap-0.5 rounded-full p-[3px]"
+                className="surface-well flex w-max shrink-0 items-center gap-1 rounded-full p-1"
               >
                 <FilterPill
                   active={srcFilter === null}
@@ -141,7 +212,7 @@ export function SpatialWall({
                       layoutId="src-pill"
                     >
                       {src}
-                      <span className="ml-1.5 font-mono text-[11px] tabular-nums text-meta">{info?.finalCount ?? 0}</span>
+                      <span className="ml-2 font-mono text-[11px] tabular-nums text-meta">{info?.finalCount ?? 0}</span>
                     </FilterPill>
                   )
                 })}
@@ -151,7 +222,7 @@ export function SpatialWall({
             <div
               role="group"
               aria-label={tx(ui.wall.viewLabel, lang)}
-              className="surface-well flex w-max shrink-0 items-center rounded-full p-[3px]"
+              className="surface-well flex w-max shrink-0 items-center rounded-full p-1"
             >
               {(['wall', 'index'] as const).map(v => {
                 const on = view === v
@@ -203,11 +274,11 @@ export function SpatialWall({
 
         {/* Show all toggle */}
         {canToggle && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <button
               type="button"
               onClick={() => setShowAll(s => !s)}
-              className="surface-card inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-7 text-[15px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="surface-card inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-8 text-[15px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {showAll
                 ? tx(ui.wall.showTop, lang).replace('{n}', String(DEFAULT_SHOW))
@@ -215,6 +286,7 @@ export function SpatialWall({
             </button>
           </div>
         )}
+        </div>
       </div>
     </section>
   )
@@ -240,7 +312,7 @@ function FilterPill({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`relative flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+      className={`relative flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
         active ? 'text-ink' : 'text-ink-2 hover:text-ink'
       }`}
     >
@@ -275,7 +347,7 @@ function WallGrid({
   return (
     <motion.div
       layout={!reduce}
-      className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-12"
+      className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-6 lg:grid-cols-12"
     >
       <AnimatePresence mode="popLayout" initial={false}>
         {items.map((item, idx) => {
@@ -386,7 +458,7 @@ function StandardCard({
 
   return (
     <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-[20px]">
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex min-w-0 items-center gap-2">
           <SourceLabel source={item.source} />
           <HeatMeta score={item.heatScore} label={tx(ui.common.heatBadge, lang)} className="ml-auto shrink-0" />
@@ -405,7 +477,7 @@ function StandardCard({
             {title}
           </button>
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink-2">
+        <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-ink-2">
           {summary}
         </p>
 
@@ -429,9 +501,9 @@ function FastIndex({
   onSelectItem: (item: LiveItem) => void
 }) {
   return (
-    <div className="surface-card mt-10 overflow-hidden rounded-[20px]">
+    <div className="surface-card mt-8 overflow-hidden rounded-[20px]">
       {/* Desktop header */}
-      <div className="meta-label hidden border-b border-line/[0.06] bg-studio px-5 py-3 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
+      <div className="meta-label hidden border-b border-line/[0.06] bg-studio px-6 py-3 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
         <span>#</span>
         <span>{tx(ui.drawer.source, lang)}</span>
         <span>{tx(ui.wall.thTitle, lang)}</span>
@@ -473,7 +545,7 @@ function FastIndexRow({
   return (
     <li className="border-b border-line/[0.05] last:border-b-0">
       {/* Desktop row */}
-      <div className="hidden items-center gap-0 px-5 py-3 transition-colors hover:bg-studio/70 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
+      <div className="hidden items-center gap-0 px-6 py-3 transition-colors hover:bg-studio/70 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
         <span className="font-mono text-[12px] tabular-nums text-meta">{String(rank).padStart(2, '0')}</span>
         <span className="flex min-w-0 items-center pr-2">
           <SourceLabel source={item.source} />
@@ -512,7 +584,7 @@ function FastIndexRow({
           <button
             type="button"
             onClick={onSelect}
-            className="flex h-8 cursor-pointer items-center rounded-lg border border-line/[0.10] bg-card px-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
+            className="flex h-8 cursor-pointer items-center rounded-lg border border-line/[0.10] bg-card px-2 text-[11px] font-semibold text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
           >
             Run
           </button>
@@ -529,13 +601,13 @@ function FastIndexRow({
           {String(rank).padStart(2, '0')}
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex min-w-0 items-center gap-1.5">
+          <div className="flex min-w-0 items-center gap-2">
             <SourceLabel source={item.source} />
             <span className="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-ink">{formatMetric(item)}</span>
           </div>
           <p className="mt-1 truncate text-[14px] font-semibold text-ink">{title}</p>
-          <p className="mt-0.5 line-clamp-1 text-[12px] text-ink-2">{summary}</p>
-          <div className="mt-1.5 flex items-center gap-2">
+          <p className="mt-1 line-clamp-1 text-[12px] text-ink-2">{summary}</p>
+          <div className="mt-2 flex items-center gap-2">
             <span className="truncate text-[11px] text-meta">{tx(categoryI18n[item.category], lang)}</span>
             <HeatMeta score={item.heatScore} label={tx(ui.common.heatBadge, lang)} className="ml-auto shrink-0" />
           </div>
