@@ -58,14 +58,6 @@ export interface LiveData {
 
 /* ── Constants ──────────────────────────────────────────────── */
 
-export const sourceColors: Record<Source, string> = {
-  GitHub: '#111111',
-  'Hacker News': '#D95F02',
-  'Hugging Face': '#CA8A04',
-  'Dev.to': '#4F46E5',
-  Zenn: '#0071E3',
-}
-
 export const sourceList: Source[] = ['GitHub', 'Hacker News', 'Hugging Face', 'Dev.to', 'Zenn']
 
 export const categories: Category[] = [

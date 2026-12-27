@@ -1,9 +1,8 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Copy, Check, Download, ArrowUpRight, RotateCcw, Flame } from 'lucide-react'
+import { X, Copy, Check, Download, ArrowUpRight, RotateCcw } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
 import {
-  sourceColors,
   categoryI18n,
   localTitle,
   localSummary,
@@ -16,6 +15,7 @@ import {
 import type { LiveItem, Category } from '../data'
 import type { Lang } from '../i18n'
 import { PromptView } from './PromptView'
+import { SourceLabel, HeatMeta } from './Meta'
 import { copyText } from '../clipboard'
 import { buildSkillMarkdown } from '../skillExport'
 
@@ -225,12 +225,10 @@ export function Drawer({
               {/* Sticky top bar */}
               <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-black/[0.06] bg-white/85 px-4 backdrop-blur-xl md:px-6">
                 <span className="flex items-center gap-2 truncate text-[13px] font-medium text-ink-2">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: sourceColors[it.source] }}
-                    aria-hidden="true"
-                  />
-                  {it.source} · {tx(categoryI18n[it.category as Category], lang)}
+                  <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-quiet" aria-hidden="true" />
+                  <span className="meta-label">{it.source}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="truncate">{tx(categoryI18n[it.category as Category], lang)}</span>
                 </span>
                 <button
                   type="button"
@@ -248,10 +246,10 @@ export function Drawer({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <SourceBadge source={it.source} />
-                    <span className="rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 font-mono text-[12px] font-medium tabular-nums text-accent-ink">
+                    <span className="font-mono text-[12px] font-medium tabular-nums text-ink">
                       {formatMetric(it)}
                     </span>
-                    <HeatPill score={it.heatScore} />
+                    <HeatMeta score={it.heatScore} label={tx(ui.common.heatBadge, lang)} />
                     {!enriched && (
                       <span className="rounded-full bg-studio px-2.5 py-1 text-[11px] font-medium text-ink-2">
                         PENDING
@@ -330,7 +328,7 @@ export function Drawer({
                     type="button"
                     onClick={handleCopy}
                     className={`flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                      copied ? 'bg-[rgba(0,113,227,0.08)] text-accent-ink ring-1 ring-[rgba(0,113,227,0.22)]' : 'bg-ink text-white hover:bg-ink-hover'
+                      copied ? 'bg-studio text-ink ring-1 ring-[rgba(15,15,17,0.10)]' : 'btn-hardware'
                     }`}
                   >
                     {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
@@ -362,7 +360,7 @@ export function Drawer({
                     <button
                       type="button"
                       onClick={handleDownloadSkill}
-                      className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[rgba(0,113,227,0.22)] bg-white px-5 text-sm font-medium text-accent-ink transition-colors hover:bg-[rgba(0,113,227,0.08)] focus-visible:outline-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[rgba(15,15,17,0.10)] bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
                     >
                       <Download size={15} aria-hidden="true" />
                       {tx(ui.drawer.downloadSkill, lang)}
@@ -418,7 +416,7 @@ function EnrichedSection({
         <button
           type="button"
           onClick={onReset}
-          className="-mr-2 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-accent-ink transition-colors hover:bg-[rgba(0,113,227,0.08)] focus-visible:outline-2 focus-visible:outline-accent"
+          className="-mr-2 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-ink-2 transition-colors hover:bg-studio hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
         >
           <RotateCcw size={13} aria-hidden="true" />
           {tx(ui.drawer.reset, lang)}
@@ -426,7 +424,7 @@ function EnrichedSection({
       </div>
       <p className="mt-1 text-[13px] text-ink-2">{tx(ui.drawer.customize, lang)}</p>
       {carried && (
-        <p className="mt-2 inline-flex rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 text-[12px] font-medium text-accent-ink">
+        <p className="mt-2 inline-flex rounded-full bg-studio px-2.5 py-1 text-[12px] font-medium text-ink-2">
           {tx(ui.drawer.fromStudio, lang)}
         </p>
       )}
@@ -510,26 +508,5 @@ function PendingSection({
 }
 
 function SourceBadge({ source }: { source: string }) {
-  const color = sourceColors[source as keyof typeof sourceColors] ?? '#6E6E73'
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium text-white" style={{ backgroundColor: color }}>
-      <span className="h-1.5 w-1.5 rounded-full bg-white/60" aria-hidden="true" />
-      {source}
-    </span>
-  )
-}
-
-function HeatPill({ score }: { score: number }) {
-  const bg =
-    score >= 80
-      ? 'bg-[rgba(239,68,68,0.10)] text-[#DC2626]'
-      : score >= 50
-        ? 'bg-[rgba(245,158,11,0.10)] text-[#D97706]'
-        : 'bg-[rgba(0,113,227,0.08)] text-accent-ink'
-  return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums ${bg}`}>
-      <Flame size={12} aria-hidden="true" />
-      {score}
-    </span>
-  )
+  return <SourceLabel source={source} />
 }

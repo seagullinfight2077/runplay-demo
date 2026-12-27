@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEve
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
-import { sourceColors, localTitle, localSummary, formatMetric, isValidUrl } from '../data'
-import type { LiveItem, LiveData, Source } from '../data'
+import { localTitle, localSummary, formatMetric, isValidUrl } from '../data'
+import type { LiveItem, LiveData } from '../data'
+import { SourceLabel, HeatMeta } from './Meta'
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 const TOUR_MS = 2600
@@ -20,7 +21,7 @@ function computeNodes(items: LiveItem[]): NodePos[] {
     const angle = GOLDEN_ANGLE * i - Math.PI / 2
     const t = i / Math.max(items.length - 1, 1)
     const dist = 0.18 + t * 0.72
-    const size = 8 + (item.heatScore / 100) * 10
+    const size = 5 + (item.heatScore / 100) * 9
     return {
       item,
       x: 50 + Math.cos(angle) * dist * 46,
@@ -150,16 +151,36 @@ export function PulseRadar({
             className="relative aspect-square w-full"
           >
             <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(0,0,0,0.07)" strokeWidth="0.25" />
-              <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="0.2" />
-              <circle cx="50" cy="50" r="21" fill="none" stroke="rgba(0,0,0,0.05)" strokeWidth="0.2" />
-              <circle cx="50" cy="50" r="9" fill="none" stroke="rgba(0,0,0,0.04)" strokeWidth="0.15" />
-              <line x1="4" y1="50" x2="96" y2="50" stroke="rgba(0,0,0,0.04)" strokeWidth="0.15" />
-              <line x1="50" y1="4" x2="50" y2="96" stroke="rgba(0,0,0,0.04)" strokeWidth="0.15" />
-              {[15, 25, 35, 65, 75, 85].map(t => (
+              {/* Hairline concentric rings */}
+              {[46, 34.5, 23, 11.5].map(r => (
+                <circle key={`r-${r}`} cx="50" cy="50" r={r} fill="none" stroke="rgba(15,15,17,0.07)" strokeWidth="0.2" />
+              ))}
+              {/* Crosshair */}
+              <line x1="2" y1="50" x2="98" y2="50" stroke="rgba(15,15,17,0.05)" strokeWidth="0.15" />
+              <line x1="50" y1="2" x2="50" y2="98" stroke="rgba(15,15,17,0.05)" strokeWidth="0.15" />
+              {/* Bezel: 72 precision ticks, every 6th long */}
+              {Array.from({ length: 72 }, (_, k) => {
+                const a = (k / 72) * Math.PI * 2
+                const long = k % 6 === 0
+                const r1 = 46
+                const r2 = long ? 48.4 : 47.2
+                return (
+                  <line
+                    key={`b-${k}`}
+                    x1={50 + Math.cos(a) * r1}
+                    y1={50 + Math.sin(a) * r1}
+                    x2={50 + Math.cos(a) * r2}
+                    y2={50 + Math.sin(a) * r2}
+                    stroke={long ? 'rgba(15,15,17,0.22)' : 'rgba(15,15,17,0.10)'}
+                    strokeWidth={long ? 0.22 : 0.15}
+                  />
+                )
+              })}
+              {/* Axis ticks */}
+              {[15, 26.5, 38, 62, 73.5, 85].map(t => (
                 <g key={`t-${t}`}>
-                  <line x1={t} y1="49.4" x2={t} y2="50.6" stroke="rgba(0,0,0,0.06)" strokeWidth="0.15" />
-                  <line x1="49.4" y1={t} x2="50.6" y2={t} stroke="rgba(0,0,0,0.06)" strokeWidth="0.15" />
+                  <line x1={t} y1="49.2" x2={t} y2="50.8" stroke="rgba(15,15,17,0.14)" strokeWidth="0.15" />
+                  <line x1="49.2" y1={t} x2="50.8" y2={t} stroke="rgba(15,15,17,0.14)" strokeWidth="0.15" />
                 </g>
               ))}
               {!reduce && (
@@ -167,31 +188,32 @@ export function PulseRadar({
                   x1="50"
                   y1="50"
                   x2="50"
-                  y2="5"
-                  stroke="rgba(0,113,227,0.14)"
-                  strokeWidth="0.3"
-                  className="origin-center animate-[radar-sweep_8s_linear_infinite]"
+                  y2="4"
+                  stroke="rgba(15,15,17,0.10)"
+                  strokeWidth="0.25"
+                  className="origin-center animate-[radar-sweep_10s_linear_infinite]"
                 />
               )}
-              {/* Link from the core to the active node */}
+              <circle cx="50" cy="50" r="0.45" fill="#0F0F11" />
+              {/* Hairline from the core to the locked node */}
               {nodes[activeIdx] && (
                 <line
                   x1="50"
                   y1="50"
                   x2={nodes[activeIdx].x}
                   y2={nodes[activeIdx].y}
-                  stroke={sourceColors[nodes[activeIdx].item.source]}
-                  strokeOpacity="0.28"
-                  strokeWidth="0.25"
-                  strokeDasharray="0.8 0.8"
+                  stroke="rgba(15,15,17,0.22)"
+                  strokeWidth="0.18"
+                  strokeDasharray="0.6 0.8"
                 />
               )}
             </svg>
 
             {nodes.map((n, i) => {
               const active = i === activeIdx
-              const color = sourceColors[n.item.source]
               const hit = Math.max(n.size, 28)
+              // Graphite → obsidian as heat rises (monochrome, no hue).
+              const ink = `rgba(15, 15, 17, ${(0.38 + (n.item.heatScore / 100) * 0.5).toFixed(2)})`
               return (
                 <button
                   key={n.item.id}
@@ -217,30 +239,19 @@ export function PulseRadar({
                   <span
                     className="absolute left-1/2 top-1/2 rounded-full transition-transform duration-300"
                     style={{
-                      backgroundColor: color,
+                      backgroundColor: active ? '#0F0F11' : ink,
                       width: n.size,
                       height: n.size,
-                      transform: `translate(-50%, -50%) scale(${active ? 1.25 : 1})`,
+                      transform: 'translate(-50%, -50%)',
                     }}
                   />
-                  {!reduce && active && (
-                    <span
-                      className="absolute inset-[-4px] rounded-full"
-                      style={{ border: `1.5px solid ${color}`, animation: 'node-pulse 2s ease-in-out infinite' }}
-                    />
-                  )}
-                  {active && (
-                    <span
-                      className="absolute inset-[-7px] rounded-full border border-black/[0.08]"
-                      style={{ boxShadow: `0 0 0 2px ${color}22` }}
-                    />
-                  )}
+                  {active && <Reticle size={n.size} reduce={reduce} />}
                 </button>
               )
             })}
           </div>
         </div>
-        <p id="radar-hint" className="mt-3 text-center text-[12px] text-ink-2">
+        <p id="radar-hint" className="mt-3 text-center text-[12px] text-meta">
           {tx(ui.radar.hint, lang)}
         </p>
       </div>
@@ -254,21 +265,16 @@ export function PulseRadar({
             type="button"
             aria-pressed={touring}
             onClick={() => setTouring(t => !t)}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-black/[0.1] bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[rgba(15,15,17,0.10)] bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {touring ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
             {tx(touring ? ui.radar.pauseTour : ui.radar.playTour, lang)}
           </button>
           <ul aria-label={tx(ui.hero.legendLabel, lang)} className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
             {data.sources.map(s => (
-              <li key={s.name} className="inline-flex items-center gap-1.5 text-[12px] text-ink-2">
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: sourceColors[s.name as Source] ?? '#6E6E73' }}
-                  aria-hidden="true"
-                />
-                {s.name}
-                <span className="font-mono text-[11px] tabular-nums">{s.finalCount}</span>
+              <li key={s.name} className="inline-flex items-center gap-1.5">
+                <SourceLabel source={s.name} />
+                <span className="font-mono text-[11px] tabular-nums text-meta">{s.finalCount}</span>
               </li>
             ))}
           </ul>
@@ -290,11 +296,10 @@ function InspectorCard({
   reduce: boolean
 }) {
   const { lang } = useLang()
-  const color = sourceColors[item.source]
   const validUrl = isValidUrl(item.url)
 
   return (
-    <div className="min-w-0 rounded-[20px] border border-black/[0.06] bg-white p-5 shadow-[0_8px_30px_-10px_rgba(0,0,0,0.08)] md:p-6">
+    <div className="surface-card min-w-0 rounded-[18px] p-5 md:p-6">
       {/* Only the content re-animates per item; the action row below stays mounted so focus survives item changes. */}
       <motion.div
         key={item.id}
@@ -303,22 +308,14 @@ function InspectorCard({
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="min-w-0"
       >
-      <div className="flex flex-wrap items-center gap-2">
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium text-white"
-          style={{ backgroundColor: color }}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-white/60" aria-hidden="true" />
-          {item.source}
-        </span>
-        <span className="rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 font-mono text-[12px] font-medium tabular-nums text-accent-ink">
-          {formatMetric(item)}
-        </span>
-        <span className="rounded-full bg-studio px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-ink-2">
-          {tx(ui.common.heatBadge, lang)} {item.heatScore}
-        </span>
-        <span className="ml-auto font-mono text-[11px] tabular-nums text-ink-2">
-          {tx(ui.radar.rank, lang).replace('{n}', String(rank))}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <SourceLabel source={item.source} />
+        <span className="font-mono text-[12px] font-medium tabular-nums text-ink">{formatMetric(item)}</span>
+        <span className="ml-auto flex items-center gap-2.5">
+          <HeatMeta score={item.heatScore} label={tx(ui.common.heatBadge, lang)} />
+          <span className="font-mono text-[11px] tabular-nums text-meta">
+            {tx(ui.radar.rank, lang).replace('{n}', String(rank))}
+          </span>
         </span>
       </div>
       <h3 className="mt-3 text-balance text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink md:text-lg">
@@ -330,7 +327,7 @@ function InspectorCard({
         <button
           type="button"
           onClick={() => onSelect(item)}
-          className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-accent px-5 text-[13px] font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="btn-hardware inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {tx(ui.hero.runPlaybook, lang)}
         </button>
@@ -339,7 +336,7 @@ function InspectorCard({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-black/[0.1] px-4 text-[13px] font-medium text-ink-2 transition-colors hover:bg-studio hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-full px-3 text-[13px] font-medium text-ink-2 transition-colors hover:bg-studio hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {tx(ui.hero.openOriginal, lang)}
             <ArrowUpRight size={13} aria-hidden="true" />
@@ -347,5 +344,26 @@ function InspectorCard({
         )}
       </div>
     </div>
+  )
+}
+
+/** The single Electric Cobalt element on the radar: a precision lock-on reticle. */
+function Reticle({ size, reduce }: { size: number; reduce: boolean }) {
+  const d = size + 14
+  return (
+    <motion.span
+      aria-hidden="true"
+      key="reticle"
+      initial={reduce ? false : { scale: 1.6, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="pointer-events-none absolute left-1/2 top-1/2 -ml-[var(--r)] -mt-[var(--r)] rounded-full border-[1.25px] border-accent"
+      style={{ width: d, height: d, ['--r' as string]: `${d / 2}px` }}
+    >
+      <span className="absolute -top-[6.25px] left-1/2 h-[5px] w-[1.25px] -translate-x-1/2 bg-accent" />
+      <span className="absolute -bottom-[6.25px] left-1/2 h-[5px] w-[1.25px] -translate-x-1/2 bg-accent" />
+      <span className="absolute -left-[6.25px] top-1/2 h-[1.25px] w-[5px] -translate-y-1/2 bg-accent" />
+      <span className="absolute -right-[6.25px] top-1/2 h-[1.25px] w-[5px] -translate-y-1/2 bg-accent" />
+    </motion.span>
   )
 }

@@ -23,8 +23,8 @@ function StandardStrip({ lang }: { lang: Lang }) {
     <section id="manifesto" className="px-4 pb-24 md:px-6 md:pb-32">
       <div className="mx-auto max-w-[1200px]">
         <div className="max-w-2xl">
-          <p className="text-[15px] font-semibold text-accent-ink">{tx(ui.manifesto.eyebrow, lang)}</p>
-          <h2 className="display-2 mt-2 text-balance text-ink">{tx(ui.manifesto.title, lang)}</h2>
+          <p className="meta-label">{tx(ui.manifesto.eyebrow, lang)}</p>
+          <h2 className="display-2 mt-3 text-balance text-ink">{tx(ui.manifesto.title, lang)}</h2>
         </div>
 
         <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-5">
@@ -37,10 +37,10 @@ function StandardStrip({ lang }: { lang: Lang }) {
                 whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={reduce ? { duration: 0 } : { duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-[24px] bg-studio p-6 transition-colors duration-300 hover:bg-studio-hover md:p-7"
+                className="surface-card rounded-[20px] p-6 md:p-7"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.06]">
-                  <Icon size={20} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+                <span className="surface-well flex h-10 w-10 items-center justify-center rounded-full">
+                  <Icon size={18} strokeWidth={1.6} className="text-ink" aria-hidden="true" />
                 </span>
                 <h3 className="mt-6 text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink">
                   {tx(item.label, lang)}
@@ -58,7 +58,7 @@ function StandardStrip({ lang }: { lang: Lang }) {
 function Footer({ lang }: { lang: Lang }) {
   const { setLang } = useLang()
   return (
-    <footer className="border-t border-black/[0.06] bg-white px-4 pb-28 md:px-6">
+    <footer className="border-t border-[rgba(15,15,17,0.06)] bg-white px-4 pb-10 md:px-6">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <Emblem className="h-6 w-6" />

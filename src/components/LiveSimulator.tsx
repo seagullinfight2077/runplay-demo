@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Check, Copy, Loader2, Play, RotateCcw, Sparkles } from 'lucide-react'
+import { AlertCircle, ArrowRight, ArrowUpRight, Check, Copy, Info, Loader2, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { useLang, tx, ui, langTagMap } from '../i18n'
 import type { Lang } from '../i18n'
 import {
-  sourceColors,
   localTitle,
   localSummary,
   formatMetric,
@@ -18,6 +17,7 @@ import { copyText } from '../clipboard'
 import { buildSkillMarkdown } from '../skillExport'
 import { PromptView } from './PromptView'
 import { MagneticButton } from './MagneticButton'
+import { SourceLabel, HeatMeta } from './Meta'
 
 export type SimPhase = 'idle' | 'running' | 'done'
 type ConsoleView = 'prompt' | 'output'
@@ -219,7 +219,7 @@ export function LiveSimulator({
     return (
       <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[20px] border border-black/[0.06] bg-white px-6 py-10 text-center">
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-studio ring-1 ring-black/[0.06]">
-          <Sparkles size={18} className="text-accent" aria-hidden="true" />
+          <Sparkles size={18} className="text-quiet" aria-hidden="true" />
         </span>
         <p role="status" className="max-w-[42ch] text-pretty text-[14px] leading-relaxed text-ink-2">
           {tx(ui.studio.empty, lang)}
@@ -235,7 +235,6 @@ export function LiveSimulator({
   const running = shownPhase === 'running'
   const done = shownPhase === 'done'
   const msText = run ? (run.compileMs < 1 ? run.compileMs.toFixed(2) : run.compileMs.toFixed(1)) : ''
-  const color = sourceColors[item.source]
   const validUrl = isValidUrl(item.url)
   const locale = langTagMap[lang]
   const stepDetails = [
@@ -270,14 +269,13 @@ export function LiveSimulator({
               onClick={() => selectItem(idx)}
               className={`group/pick relative flex min-h-[64px] min-w-0 cursor-pointer flex-col justify-center gap-1 rounded-2xl border px-4 py-3 text-left transition-[border-color,box-shadow,background-color] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 on
-                  ? 'border-[rgba(0,113,227,0.35)] bg-white shadow-[0_0_0_4px_rgba(0,113,227,0.08),0_2px_12px_rgba(0,0,0,0.05)]'
-                  : 'border-black/[0.06] bg-white/70 hover:border-black/[0.12] hover:bg-white'
+                  ? 'border-transparent bg-white shadow-[0_0_0_1.5px_rgba(15,15,17,0.85),0_8px_20px_-10px_rgba(15,15,17,0.18)]'
+                  : 'border-[rgba(15,15,17,0.06)] bg-white/60 hover:border-[rgba(15,15,17,0.12)] hover:bg-white'
               }`}
             >
-              <span className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-ink-2">
-                <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: sourceColors[it.source] }} aria-hidden="true" />
-                <span className="truncate">{it.source}</span>
-                <span className="ml-auto shrink-0 font-mono tabular-nums text-accent-ink">{formatMetric(it)}</span>
+              <span className="flex min-w-0 items-center gap-2">
+                <SourceLabel source={it.source} />
+                <span className="ml-auto shrink-0 font-mono text-[12px] tabular-nums text-ink-2">{formatMetric(it)}</span>
               </span>
               <span className="truncate text-[14px] font-semibold tracking-[-0.01em] text-ink">{localTitle(it, lang)}</span>
             </button>
@@ -293,21 +291,11 @@ export function LiveSimulator({
 
       <div className="mt-3 grid grid-cols-1 gap-3 md:mt-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-4">
         {/* ── Left: real signal + editable variables ─────── */}
-        <div className="min-w-0 rounded-[20px] border border-black/[0.06] bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] md:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium text-white"
-              style={{ backgroundColor: color }}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-white/60" aria-hidden="true" />
-              {item.source}
-            </span>
-            <span className="rounded-full bg-[rgba(0,113,227,0.08)] px-2.5 py-1 font-mono text-[12px] font-medium tabular-nums text-accent-ink">
-              {formatMetric(item)}
-            </span>
-            <span className="rounded-full bg-studio px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-ink-2">
-              {tx(ui.common.heatBadge, lang)} {item.heatScore}
-            </span>
+        <div className="min-w-0 rounded-[16px] bg-white p-5 shadow-[0_0_0_1px_rgba(15,15,17,0.055),0_2px_8px_rgba(0,0,0,0.02)] md:p-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <SourceLabel source={item.source} />
+            <span className="font-mono text-[12px] font-medium tabular-nums text-ink">{formatMetric(item)}</span>
+            <HeatMeta score={item.heatScore} label={tx(ui.common.heatBadge, lang)} className="ml-auto" />
           </div>
           <h3 className="mt-3 text-balance text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink">
             {localTitle(item, lang)}
@@ -318,7 +306,7 @@ export function LiveSimulator({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex min-h-[36px] max-w-full items-center gap-1 rounded-full text-[13px] font-medium text-accent-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-2 inline-flex min-h-[36px] max-w-full items-center gap-1 rounded-full text-[13px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span className="truncate">{hostOf(item.url)}</span>
               <ArrowUpRight size={13} className="shrink-0" aria-hidden="true" />
@@ -337,7 +325,8 @@ export function LiveSimulator({
                     <label htmlFor={id} className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 text-[13px] font-medium text-ink">
                       {v.label[lang] ?? v.label.en}
                       {invalid && (
-                        <span id={`${id}-err`} className="text-[12px] font-medium text-[#B3261E]">
+                        <span id={`${id}-err`} className="inline-flex items-center gap-1 text-[12px] font-semibold text-ink">
+                          <AlertCircle size={13} strokeWidth={2.25} aria-hidden="true" />
                           {tx(ui.studio.required, lang)}
                         </span>
                       )}
@@ -352,7 +341,7 @@ export function LiveSimulator({
                       spellCheck={false}
                       className={`h-12 w-full rounded-xl border bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] focus:ring-4 md:h-11 md:text-[15px] ${
                         invalid
-                          ? 'border-[#B3261E] focus:ring-[#B3261E]/15'
+                          ? 'border-ink ring-1 ring-ink focus:ring-4 focus:ring-ink/15'
                           : 'border-black/[0.12] hover:border-black/20 focus:border-accent focus:ring-accent/25'
                       }`}
                     />
@@ -364,13 +353,13 @@ export function LiveSimulator({
         </div>
 
         {/* ── Right: compiled prompt / live output console ── */}
-        <div className="flex min-w-0 flex-col rounded-[20px] border border-black/[0.06] bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] md:p-6">
+        <div className="flex min-w-0 flex-col rounded-[16px] bg-white p-5 shadow-[0_0_0_1px_rgba(15,15,17,0.055),0_2px_8px_rgba(0,0,0,0.02)] md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
               {tx(view === 'prompt' ? ui.studio.promptTitle : ui.studio.outputTitle, lang)}
             </h3>
             <div className="flex flex-wrap items-center gap-2">
-              <div role="group" aria-label={tx(ui.studio.viewLabel, lang)} className="flex rounded-full bg-black/[0.05] p-1">
+              <div role="group" aria-label={tx(ui.studio.viewLabel, lang)} className="surface-well flex rounded-full p-[3px]">
                 {(['prompt', 'output'] as const).map(v => {
                   const on = view === v
                   return (
@@ -386,7 +375,7 @@ export function LiveSimulator({
                       {on && (
                         <motion.span
                           layoutId={reduce ? undefined : 'studio-console-view'}
-                          className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]"
+                          className="surface-thumb absolute inset-0 rounded-full"
                           transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
                         />
                       )}
@@ -398,14 +387,14 @@ export function LiveSimulator({
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium tabular-nums ${
                   dirty
-                    ? 'bg-[rgba(245,158,11,0.12)] text-[#92400E]'
+                    ? 'bg-studio text-ink'
                     : done
-                      ? 'bg-[rgba(16,185,129,0.12)] text-[#047857]'
-                      : 'bg-[rgba(0,113,227,0.08)] text-accent-ink'
+                      ? 'bg-studio text-ink'
+                      : 'bg-studio text-ink-2'
                 }`}
               >
                 <span
-                  className={`h-1.5 w-1.5 rounded-full ${dirty ? 'bg-[#F59E0B]' : done ? 'bg-[#10B981]' : 'bg-accent'} ${running && !reduce ? 'animate-pulse' : ''}`}
+                  className={`h-1.5 w-1.5 rounded-full ${dirty ? 'bg-quiet' : done ? 'bg-ink' : running ? 'bg-accent' : 'bg-quiet'} ${running && !reduce ? 'animate-pulse' : ''}`}
                   aria-hidden="true"
                 />
                 {tx(statusLabel, lang)}
@@ -474,7 +463,7 @@ export function LiveSimulator({
               onClick={runSim}
               disabled={running}
               aria-busy={running || undefined}
-              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-[#4F46E5] px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,113,227,0.6)] transition-[filter,box-shadow] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress sm:mr-auto"
+              className="btn-hardware inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress sm:mr-auto"
             >
               {running ? (
                 <Loader2 size={15} className={reduce ? '' : 'animate-spin'} aria-hidden="true" />
@@ -490,8 +479,8 @@ export function LiveSimulator({
               onClick={handleCopy}
               className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 copied
-                  ? 'border-[rgba(0,113,227,0.22)] bg-[rgba(0,113,227,0.08)] text-accent-ink'
-                  : 'border-black/[0.12] bg-white text-ink hover:bg-studio'
+                  ? 'border-[rgba(15,15,17,0.12)] bg-studio text-ink'
+                  : 'border-[rgba(15,15,17,0.10)] bg-white text-ink hover:bg-studio'
               }`}
             >
               {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
@@ -500,7 +489,7 @@ export function LiveSimulator({
             <button
               type="button"
               onClick={() => onOpenRemix(item, itemEdits)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[rgba(15,15,17,0.10)] bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {tx(ui.studio.openRemix, lang)}
               <ArrowRight size={15} aria-hidden="true" />
@@ -559,7 +548,7 @@ function Pipeline({
         className="relative mb-3 h-1.5 overflow-hidden rounded-full bg-black/[0.06]"
       >
         <motion.div
-          className={`h-full rounded-full bg-gradient-to-r from-accent via-[#4F46E5] to-[#06B6D4] ${phase === 'running' && !reduce ? 'sheen-flow' : ''}`}
+          className={`h-full rounded-full bg-ink ${phase === 'running' && !reduce ? 'sheen-flow' : ''}`}
           initial={false}
           animate={{ width: `${pct}%` }}
           transition={reduce ? { duration: 0 } : { duration: 0.42, ease: [0.4, 0, 0.2, 1] }}
@@ -576,11 +565,11 @@ function Pipeline({
               animate={isCurrent && !reduce ? { scale: [1, 1.035, 1] } : { scale: 1 }}
               transition={{ type: 'tween', duration: 0.32, ease: 'easeInOut', times: [0, 0.5, 1] }}
               className={`relative min-w-0 rounded-2xl border bg-white px-4 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow] duration-300 ${
-                isCurrent ? 'border-[rgba(0,113,227,0.35)] shadow-[0_0_0_4px_rgba(0,113,227,0.08)]' : 'border-black/[0.06]'
+                isCurrent ? 'border-[rgba(15,15,17,0.22)]' : 'border-[rgba(15,15,17,0.06)]'
               }`}
             >
               <div className="flex min-w-0 items-center justify-between gap-2">
-                <span className={`min-w-0 text-[12px] font-medium ${done ? 'text-accent-ink' : 'text-ink-2'}`}>
+                <span className={`min-w-0 text-[12px] font-medium ${done ? 'text-ink' : 'text-ink-2'}`}>
                   {tx(ui.studio.step, lang)} {i + 1}
                   <span className="sr-only">
                     {' · '}
@@ -588,7 +577,7 @@ function Pipeline({
                   </span>
                 </span>
                 {checked ? (
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-accent text-white" aria-hidden="true">
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-ink text-white" aria-hidden="true">
                     <Check size={10} strokeWidth={3} />
                   </span>
                 ) : isCurrent ? (
@@ -650,7 +639,7 @@ function LiveOutput({
     return (
       <div className="flex h-full min-h-[188px] min-w-0 flex-col items-center justify-center gap-3 px-4 text-center">
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.06]">
-          <Sparkles size={18} className="text-accent" aria-hidden="true" />
+          <Sparkles size={18} className="text-quiet" aria-hidden="true" />
         </span>
         <p className="max-w-[34ch] text-pretty text-[14px] leading-relaxed text-ink-2">{tx(ui.studio.outputEmpty, lang)}</p>
       </div>
@@ -668,9 +657,9 @@ function LiveOutput({
             className="flex min-w-0 items-center gap-2"
           >
             {i < lit - 1 ? (
-              <Check size={12} className="shrink-0 text-accent" />
+              <Check size={12} className="shrink-0 text-ink" />
             ) : (
-              <Loader2 size={12} className={`shrink-0 text-accent ${reduce ? '' : 'animate-spin'}`} />
+              <Loader2 size={12} className={`shrink-0 text-ink-2 ${reduce ? '' : 'animate-spin'}`} />
             )}
             <span className="shrink-0 text-ink">{tx(s, lang)}</span>
             <span className="truncate">· {details[i]}</span>
@@ -686,8 +675,9 @@ function LiveOutput({
   return (
     <div className="min-w-0 space-y-4">
       {dirty && (
-        <p className="rounded-lg bg-[rgba(245,158,11,0.10)] px-3 py-2 text-[12.5px] leading-relaxed text-[#92400E] ring-1 ring-[rgba(245,158,11,0.25)]">
-          {tx(ui.studio.dirtyNote, lang)}
+        <p className="surface-well flex items-start gap-2 rounded-lg px-3 py-2 text-[12.5px] leading-relaxed text-ink-2">
+          <Info size={14} className="mt-[3px] shrink-0 text-ink" aria-hidden="true" />
+          <span>{tx(ui.studio.dirtyNote, lang)}</span>
         </p>
       )}
       <motion.section {...anim(0)} className="min-w-0">
@@ -705,7 +695,7 @@ function LiveOutput({
       <motion.section {...anim(0.08)} className="min-w-0">
         <h4 className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-2">
           {tx(ui.studio.deliverable, lang)}
-          <span className="rounded-full bg-[rgba(16,185,129,0.12)] px-2 py-0.5 font-mono text-[10.5px] normal-case tracking-normal text-[#047857]">
+          <span className="surface-well rounded-full px-2 py-0.5 font-mono text-[10.5px] normal-case tracking-normal text-ink-2">
             SKILL.md
           </span>
         </h4>
@@ -744,7 +734,7 @@ function LiveOutput({
         <button
           type="button"
           onClick={onOpenRemix}
-          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[rgba(0,113,227,0.08)] px-4 text-[13px] font-medium text-accent-ink transition-colors hover:bg-[rgba(0,113,227,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[rgba(15,15,17,0.10)] bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {tx(ui.studio.openRemix, lang)}
           <ArrowRight size={14} aria-hidden="true" />

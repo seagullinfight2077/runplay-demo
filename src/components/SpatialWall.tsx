@@ -1,10 +1,9 @@
 import { useState, useMemo } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Flame, Zap } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
 import {
-  sourceColors,
   sourceList,
   categories,
   categoryI18n,
@@ -13,8 +12,10 @@ import {
   formatMetric,
   isValidUrl,
   isEnriched,
+  byHeat,
 } from '../data'
 import type { LiveItem, LiveData, Source, Category } from '../data'
+import { SourceLabel, HeatMeta } from './Meta'
 
 type View = 'wall' | 'index'
 
@@ -50,10 +51,8 @@ export function SpatialWall({
   const [view, setView] = useState<View>('wall')
   const [showAll, setShowAll] = useState(false)
 
-  const sorted = useMemo(
-    () => [...items].sort((a, b) => b.heatScore - a.heatScore),
-    [items],
-  )
+  // Same comparator as the radar so ranks agree across every view.
+  const sorted = useMemo(() => byHeat(items), [items])
 
   const filtered = useMemo(() => {
     let list = sorted
@@ -68,12 +67,12 @@ export function SpatialWall({
   const canToggle = noFilter && filtered.length > DEFAULT_SHOW
 
   return (
-    <section id="signals" className="px-4 py-24 md:px-6 md:py-32">
+    <section id="signals" className="px-4 py-24 md:px-6 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         {/* Header */}
         <div className="max-w-2xl">
-          <p className="text-[15px] font-semibold text-accent-ink">{tx(ui.wall.eyebrow, lang)}</p>
-          <h2 className="display-2 mt-2 text-balance text-ink">{tx(ui.wall.title, lang)}</h2>
+          <p className="meta-label">{tx(ui.wall.eyebrow, lang)}</p>
+          <h2 className="display-2 mt-3 text-balance text-ink">{tx(ui.wall.title, lang)}</h2>
           <p className="mt-4 text-pretty text-[17px] leading-relaxed text-ink-2 md:text-lg">
             {tx(ui.wall.subtitle, lang)
               .replace('{enriched}', String(items.filter(isEnriched).length))
@@ -89,7 +88,7 @@ export function SpatialWall({
             <div
               role="group"
               aria-label={tx(ui.wall.filterLabel, lang)}
-              className="flex shrink-0 items-center gap-1.5 rounded-full bg-studio p-1"
+              className="surface-well flex w-max shrink-0 items-center gap-0.5 rounded-full p-[3px]"
             >
               <FilterPill
                 active={catFilter === null}
@@ -107,8 +106,8 @@ export function SpatialWall({
                   reduce={reduce}
                   layoutId="cat-pill"
                 >
-                  {tx(categoryI18n[cat], lang)}{' '}
-                  <span className="text-ink-2">({data.categoryCounts[cat] ?? 0})</span>
+                  {tx(categoryI18n[cat], lang)}
+                  <span className="ml-1.5 font-mono text-[11px] tabular-nums text-meta">{data.categoryCounts[cat] ?? 0}</span>
                 </FilterPill>
               ))}
             </div>
@@ -120,7 +119,7 @@ export function SpatialWall({
               <div
                 role="group"
                 aria-label={tx(ui.wall.sourceLabel, lang)}
-                className="flex shrink-0 items-center gap-1.5 rounded-full bg-studio p-1"
+                className="surface-well flex w-max shrink-0 items-center gap-0.5 rounded-full p-[3px]"
               >
                 <FilterPill
                   active={srcFilter === null}
@@ -140,13 +139,8 @@ export function SpatialWall({
                       reduce={reduce}
                       layoutId="src-pill"
                     >
-                      <span
-                        className="mr-1 inline-block h-2 w-2 rounded-full"
-                        style={{ backgroundColor: sourceColors[src] }}
-                        aria-hidden="true"
-                      />
-                      {src}{' '}
-                      <span className="text-ink-2">({info?.finalCount ?? 0})</span>
+                      {src}
+                      <span className="ml-1.5 font-mono text-[11px] tabular-nums text-meta">{info?.finalCount ?? 0}</span>
                     </FilterPill>
                   )
                 })}
@@ -156,7 +150,7 @@ export function SpatialWall({
             <div
               role="group"
               aria-label={tx(ui.wall.viewLabel, lang)}
-              className="flex shrink-0 items-center rounded-full bg-studio p-1"
+              className="surface-well flex w-max shrink-0 items-center rounded-full p-[3px]"
             >
               {(['wall', 'index'] as const).map(v => {
                 const on = view === v
@@ -166,17 +160,17 @@ export function SpatialWall({
                     type="button"
                     aria-pressed={on}
                     onClick={() => setView(v)}
-                    className={`relative flex min-h-11 cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                    className={`relative flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
                       on ? 'text-ink' : 'text-ink-2 hover:text-ink'
                     }`}
                   >
                     {on && reduce && (
-                      <span className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]" />
+                      <span className="surface-thumb absolute inset-0 rounded-full" />
                     )}
                     {on && !reduce && (
                       <motion.span
                         layoutId="view-pill"
-                        className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]"
+                        className="surface-thumb absolute inset-0 rounded-full"
                         transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
                       />
                     )}
@@ -212,7 +206,7 @@ export function SpatialWall({
             <button
               type="button"
               onClick={() => setShowAll(s => !s)}
-              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-black/[0.12] bg-white px-7 text-[15px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="surface-card inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-7 text-[15px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {showAll
                 ? tx(ui.wall.showTop, lang).replace('{n}', String(DEFAULT_SHOW))
@@ -245,17 +239,17 @@ function FilterPill({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`relative flex min-h-11 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+      className={`relative flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
         active ? 'text-ink' : 'text-ink-2 hover:text-ink'
       }`}
     >
       {active && reduce && (
-        <span className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]" />
+        <span className="surface-thumb absolute inset-0 rounded-full" />
       )}
       {active && !reduce && (
         <motion.span
           layoutId={layoutId}
-          className="absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05]"
+          className="surface-thumb absolute inset-0 rounded-full"
           transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
         />
       )}
@@ -280,7 +274,7 @@ function WallGrid({
   return (
     <motion.div
       layout={!reduce}
-      className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-12"
+      className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-12"
     >
       <AnimatePresence mode="popLayout" initial={false}>
         {items.map((item, idx) => {
@@ -324,49 +318,49 @@ function HeroCard({
   const metric = formatMetric(item)
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-black/[0.06] bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.14)]">
+    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-[20px]">
       <div className="flex flex-1 flex-col p-6 md:p-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <SourceBadge source={item.source} />
-          <HeatPill score={item.heatScore} />
-          <span className="rounded-full bg-studio px-2.5 py-1 text-[12px] font-medium text-ink">
-            {tx(categoryI18n[item.category], lang)}
-          </span>
+        <div className="flex min-w-0 items-center gap-3">
+          <SourceLabel source={item.source} />
+          <span className="truncate text-[12px] text-meta">{tx(categoryI18n[item.category], lang)}</span>
+          <HeatMeta score={item.heatScore} label={tx(ui.common.heatBadge, lang)} className="ml-auto shrink-0" />
         </div>
 
-        <p className="mt-5 font-mono text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-none tracking-tight text-ink/10">
+        <p className="mt-6 font-mono text-[clamp(2.25rem,4.5vw,3.25rem)] font-medium leading-none tracking-[-0.04em] text-ink/85 tabular-nums">
           {metric}
         </p>
 
-        <h3 className="mt-3 text-balance text-xl font-semibold leading-snug tracking-[-0.02em] text-ink md:text-[22px]">
+        <h3 className="mt-4 text-balance text-xl font-semibold leading-snug tracking-[-0.02em] text-ink md:text-[22px]">
           <button
             type="button"
             onClick={onClick}
-            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
+            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
           >
             {title}
           </button>
         </h3>
-        <p className="mt-2 line-clamp-3 text-pretty text-[15px] leading-relaxed text-ink-2">
+        <p className="mt-2 line-clamp-2 text-pretty text-[15px] leading-relaxed text-ink-2">
           {summary}
         </p>
 
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-          <span className="inline-flex items-center gap-1 text-[15px] font-medium text-accent-ink">
-            {tx(ui.wall.runPlaybook, lang)}
-            <Zap size={14} aria-hidden="true" />
-          </span>
-          {isValidUrl(item.url) && (
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={e => e.stopPropagation()}
-              className="relative z-20 inline-flex items-center gap-1 text-[13px] text-ink-2 transition-colors hover:text-ink"
-            >
-              {item.source} <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-          )}
+        <div className="mt-auto pt-6">
+          <div className="flex items-center justify-between gap-3 border-t border-[rgba(15,15,17,0.06)] pt-3">
+            <span className="text-[14px] font-medium text-ink-2 transition-colors group-hover:text-ink">
+              {tx(ui.wall.runPlaybook, lang)} <span aria-hidden="true">→</span>
+            </span>
+            {isValidUrl(item.url) && (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={e => e.stopPropagation()}
+                aria-label={`${tx(ui.hero.openOriginal, lang)} · ${item.source}`}
+                className="relative z-20 inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full text-meta transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>
@@ -388,25 +382,22 @@ function StandardCard({
   const summary = localSummary(item, lang)
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-black/[0.06] bg-white transition-shadow duration-300 hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-[20px]">
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-2">
-          <span
-            className="h-2 w-2 shrink-0 rounded-full"
-            style={{ backgroundColor: sourceColors[item.source] }}
-            aria-hidden="true"
-          />
-          <span className="text-[12px] font-medium text-ink-2">{item.source}</span>
-          <span className="ml-auto font-mono text-[12px] font-medium text-ink-2">
-            {formatMetric(item)}
-          </span>
+        <div className="flex min-w-0 items-center gap-2">
+          <SourceLabel source={item.source} />
+          <HeatMeta score={item.heatScore} label={tx(ui.common.heatBadge, lang)} className="ml-auto shrink-0" />
         </div>
+
+        <p className="mt-4 font-mono text-[24px] font-medium leading-none tracking-[-0.03em] text-ink/85 tabular-nums">
+          {formatMetric(item)}
+        </p>
 
         <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink md:text-base">
           <button
             type="button"
             onClick={onClick}
-            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
+            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
           >
             {title}
           </button>
@@ -415,12 +406,9 @@ function StandardCard({
           {summary}
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-          <span className="rounded-full bg-studio px-2 py-0.5 text-[11px] font-medium text-ink">
-            {tx(categoryI18n[item.category], lang)}
-          </span>
-          <HeatPill score={item.heatScore} small />
-        </div>
+        <p className="mt-auto truncate pt-4 text-[12px] text-meta">
+          {tx(categoryI18n[item.category], lang)}
+        </p>
       </div>
     </article>
   )
@@ -438,15 +426,15 @@ function FastIndex({
   onSelectItem: (item: LiveItem) => void
 }) {
   return (
-    <div className="mt-8 overflow-hidden rounded-[20px] border border-black/[0.06] bg-white">
+    <div className="surface-card mt-10 overflow-hidden rounded-[20px]">
       {/* Desktop header */}
-      <div className="hidden border-b border-black/[0.06] bg-studio/60 px-5 py-2.5 text-[11.5px] font-semibold text-ink-2 md:grid md:grid-cols-[2.5rem_6rem_1fr_8rem_5.5rem_5rem_4.5rem]">
+      <div className="meta-label hidden border-b border-[rgba(15,15,17,0.06)] bg-studio px-5 py-3 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
         <span>#</span>
         <span>{tx(ui.drawer.source, lang)}</span>
         <span>{tx(ui.wall.thTitle, lang)}</span>
         <span>{tx(ui.wall.thCategory, lang)}</span>
         <span className="text-right">{tx(ui.wall.thMetric, lang)}</span>
-        <span className="text-center">{tx(ui.drawer.heat, lang)}</span>
+        <span className="text-right">{tx(ui.drawer.heat, lang)}</span>
         <span />
       </div>
 
@@ -480,36 +468,31 @@ function FastIndexRow({
   const summary = localSummary(item, lang)
 
   return (
-    <li className="border-b border-black/[0.04] last:border-b-0">
+    <li className="border-b border-[rgba(15,15,17,0.05)] last:border-b-0">
       {/* Desktop row */}
-      <div className="hidden items-center gap-0 px-5 py-3 transition-colors hover:bg-studio/40 md:grid md:grid-cols-[2.5rem_6rem_1fr_8rem_5.5rem_5rem_4.5rem]">
-        <span className="font-mono text-[12px] font-semibold text-ink-2">{rank}</span>
-        <span className="flex items-center gap-1.5">
-          <span
-            className="h-2 w-2 shrink-0 rounded-full"
-            style={{ backgroundColor: sourceColors[item.source] }}
-            aria-hidden="true"
-          />
-          <span className="truncate text-[12px] font-medium text-ink">{item.source}</span>
+      <div className="hidden items-center gap-0 px-5 py-3 transition-colors hover:bg-studio/70 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
+        <span className="font-mono text-[12px] tabular-nums text-meta">{String(rank).padStart(2, '0')}</span>
+        <span className="flex min-w-0 items-center pr-2">
+          <SourceLabel source={item.source} />
         </span>
         <div className="min-w-0 pr-3">
           <button
             type="button"
             onClick={onSelect}
-            className="cursor-pointer truncate text-left text-[14px] font-semibold text-ink transition-colors hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-accent"
+            className="max-w-full cursor-pointer truncate text-left text-[14px] font-semibold text-ink transition-colors hover:text-ink-2 focus-visible:outline-2 focus-visible:outline-accent"
           >
             {title}
           </button>
           <p className="truncate text-[12px] text-ink-2">{summary}</p>
         </div>
-        <span className="truncate rounded-full bg-studio px-2 py-0.5 text-center text-[11px] font-medium text-ink">
+        <span className="truncate text-[12px] text-meta">
           {tx(categoryI18n[item.category], lang)}
         </span>
-        <span className="text-right font-mono text-[13px] font-medium text-ink">
+        <span className="whitespace-nowrap text-right font-mono text-[13px] font-medium tabular-nums text-ink">
           {formatMetric(item)}
         </span>
-        <span className="text-center">
-          <HeatPill score={item.heatScore} small />
+        <span className="text-right font-mono text-[12px] tabular-nums text-meta">
+          {item.heatScore.toFixed(1)}
         </span>
         <span className="flex justify-end gap-1">
           {isValidUrl(item.url) && (
@@ -526,7 +509,7 @@ function FastIndexRow({
           <button
             type="button"
             onClick={onSelect}
-            className="flex h-8 cursor-pointer items-center rounded-lg bg-ink px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-accent"
+            className="flex h-8 cursor-pointer items-center rounded-lg border border-[rgba(15,15,17,0.10)] bg-white px-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
           >
             Run
           </button>
@@ -537,75 +520,24 @@ function FastIndexRow({
       <button
         type="button"
         onClick={onSelect}
-        className="flex w-full cursor-pointer items-start gap-3 p-4 text-left transition-colors hover:bg-studio/40 focus-visible:outline-2 focus-visible:outline-accent md:hidden"
+        className="flex w-full cursor-pointer items-start gap-3 p-4 text-left transition-colors hover:bg-studio/70 focus-visible:outline-2 focus-visible:outline-accent md:hidden"
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-studio font-mono text-[11px] font-bold text-ink-2">
-          {rank}
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center font-mono text-[11px] tabular-nums text-meta">
+          {String(rank).padStart(2, '0')}
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: sourceColors[item.source] }}
-              aria-hidden="true"
-            />
-            <span className="text-[11px] font-medium text-ink-2">{item.source}</span>
-            <span className="ml-auto font-mono text-[11px] text-ink-2">{formatMetric(item)}</span>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <SourceLabel source={item.source} />
+            <span className="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-ink">{formatMetric(item)}</span>
           </div>
           <p className="mt-1 truncate text-[14px] font-semibold text-ink">{title}</p>
           <p className="mt-0.5 line-clamp-1 text-[12px] text-ink-2">{summary}</p>
-          <div className="mt-2 flex items-center gap-2">
-            <span className="rounded-full bg-studio px-2 py-0.5 text-[10px] font-medium text-ink">
-              {tx(categoryI18n[item.category], lang)}
-            </span>
-            <HeatPill score={item.heatScore} small />
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="truncate text-[11px] text-meta">{tx(categoryI18n[item.category], lang)}</span>
+            <HeatMeta score={item.heatScore} label={tx(ui.common.heatBadge, lang)} className="ml-auto shrink-0" />
           </div>
         </div>
       </button>
     </li>
-  )
-}
-
-/* ── Shared badges ────────────────────────────────────── */
-
-function SourceBadge({ source }: { source: Source }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-studio px-2.5 py-1 text-[12px] font-medium text-ink">
-      <span
-        className="h-2 w-2 rounded-full"
-        style={{ backgroundColor: sourceColors[source] }}
-        aria-hidden="true"
-      />
-      {source}
-    </span>
-  )
-}
-
-function HeatPill({ score, small }: { score: number; small?: boolean }) {
-  const bg =
-    score >= 80
-      ? 'bg-[rgba(239,68,68,0.10)] text-[#DC2626]'
-      : score >= 50
-        ? 'bg-[rgba(245,158,11,0.10)] text-[#D97706]'
-        : 'bg-[rgba(0,113,227,0.08)] text-accent-ink'
-
-  if (small) {
-    return (
-      <span
-        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${bg}`}
-      >
-        <Flame size={10} aria-hidden="true" />
-        {score}
-      </span>
-    )
-  }
-
-  return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums ${bg}`}
-    >
-      <Flame size={12} aria-hidden="true" />
-      {score}
-    </span>
   )
 }

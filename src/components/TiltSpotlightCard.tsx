@@ -2,13 +2,12 @@ import { useRef, type PointerEvent, type ReactNode } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion'
 import { useFineMotion } from '../hooks/useMediaQuery'
 
-const MAX_TILT = 6
+const MAX_TILT = 3
 const SPRING = { stiffness: 260, damping: 24 }
 
 /**
- * Aceternity-style 3D card: perspective tilt (±6°) on fine-pointer hover with a
- * cursor-tracking specular spotlight sheen, spring hover lift, and a prism
- * border shimmer. Renders a plain wrapper on touch / reduced-motion.
+ * Aceternity-style 3D card: perspective tilt (±3°) on fine-pointer hover with a
+ * cursor-tracking specular spotlight sheen and a spring hover lift. Renders a plain wrapper on touch / reduced-motion.
  */
 export function TiltSpotlightCard({
   children,
@@ -33,7 +32,7 @@ export function TiltSpotlightCard({
   const sheenX = useSpring(mx, { stiffness: 320, damping: 32 })
   const sheenY = useSpring(my, { stiffness: 320, damping: 32 })
   const opacity = useSpring(glow, { stiffness: 200, damping: 28 })
-  const sheen = useMotionTemplate`radial-gradient(420px circle at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.65), rgba(0, 113, 227, 0.08) 38%, transparent 70%)`
+  const sheen = useMotionTemplate`radial-gradient(420px circle at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.12) 38%, transparent 70%)`
 
   if (!enabled) return <div className={`h-full ${className}`}>{children}</div>
 
@@ -63,7 +62,7 @@ export function TiltSpotlightCard({
       className={`h-full [perspective:1100px] ${className}`}
     >
       <motion.div
-        whileHover={{ y: -6 }}
+        whileHover={{ y: -4 }}
         transition={{ type: 'spring', ...SPRING }}
         style={{ rotateX, rotateY, borderRadius: radius }}
         className="group relative h-full will-change-transform [transform-style:preserve-3d]"
@@ -74,7 +73,6 @@ export function TiltSpotlightCard({
           className="pointer-events-none absolute inset-0 z-20"
           style={{ background: sheen, opacity, borderRadius: radius }}
         />
-        <span aria-hidden="true" className="shimmer-border z-20" style={{ borderRadius: radius }} />
       </motion.div>
     </div>
   )

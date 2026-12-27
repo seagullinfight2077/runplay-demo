@@ -15,7 +15,7 @@ export function PromptView({ template, vars }: { template: string; vars: Record<
             className={`rounded-md px-1.5 py-[1px] font-medium [box-decoration-break:clone] [-webkit-box-decoration-break:clone] transition-colors ${
               empty
                 ? 'border border-dashed border-black/25 bg-black/[0.03] text-ink-2'
-                : 'bg-[rgba(0,113,227,0.08)] text-accent-ink ring-1 ring-inset ring-[rgba(0,113,227,0.22)]'
+                : 'bg-white text-ink font-medium ring-1 ring-inset ring-[rgba(15,15,17,0.14)]'
             }`}
           >
             {empty ? m[1] : val}

@@ -1,18 +1,39 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Sparkles, Search, X, CornerDownLeft } from 'lucide-react'
+import { Search, X, CornerDownLeft } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
 import {
-  sourceColors,
   localTitle,
   localSummary,
   formatMetric,
 } from '../data'
 import type { LiveItem } from '../data'
 
-const ISLAND_SPRING = { type: 'spring' as const, stiffness: 380, damping: 32, mass: 0.8 }
 const LANGS: Lang[] = ['en', 'zh-tw', 'es']
+
+/** The Navbar ⌘K button is the palette's persistent trigger (and focus-return fallback). */
+const searchTrigger = () => document.querySelector<HTMLElement>('[data-search-trigger]')
+
+/**
+ * Focus `pick()` once it is no longer inside an `inert` subtree. The page is made
+ * inert while the palette / drawer is open and only released after React commits,
+ * so retry for a few frames. Returns a cancel function.
+ */
+function focusWhenInteractive(pick: () => HTMLElement | null): () => void {
+  let id = 0
+  let tries = 0
+  const attempt = () => {
+    const el = pick()
+    if (el && !el.closest('[inert]')) {
+      el.focus({ preventScroll: true })
+      return
+    }
+    if (++tries < 12) id = requestAnimationFrame(attempt)
+  }
+  id = requestAnimationFrame(attempt)
+  return () => cancelAnimationFrame(id)
+}
 
 const norm = (s: string) =>
   s
@@ -117,11 +138,9 @@ export function CommandIsland({
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [activeIdx, setActiveIdx] = useState(0)
-  const triggerRef = useRef<HTMLButtonElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
-  const [isMac] = useState(() => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform))
 
   const index = useMemo(() => buildIndex(items), [items])
 
@@ -144,10 +163,7 @@ export function CommandIsland({
     const target = returnFocus.current
     returnFocus.current = null
     if (restoreFocus) {
-      requestAnimationFrame(() => {
-        const el = target && target.isConnected ? target : triggerRef.current
-        el?.focus({ preventScroll: true })
-      })
+      focusWhenInteractive(() => (target && target.isConnected ? target : searchTrigger()))
     }
   }, [])
 
@@ -169,11 +185,7 @@ export function CommandIsland({
     restoreAfterDrawer.current = false
     const target = afterDrawerFocus.current
     afterDrawerFocus.current = null
-    const id = requestAnimationFrame(() => {
-      const el = target && target.isConnected ? target : triggerRef.current
-      el?.focus({ preventScroll: true })
-    })
-    return () => cancelAnimationFrame(id)
+    return focusWhenInteractive(() => (target && target.isConnected ? target : searchTrigger()))
   }, [hidden])
 
   useEffect(() => {
@@ -207,13 +219,18 @@ export function CommandIsland({
     return () => window.removeEventListener('runplay:search', handler)
   }, [hidden, openIsland])
 
-  const [vv, setVv] = useState<{ inset: number; maxH: number } | null>(null)
+  // Position + size the palette from the *visual* viewport so it never slides under
+  // the on-screen keyboard: top offset and max height share one source of truth.
+  const [vv, setVv] = useState<{ top: number; maxH: number } | null>(null)
   useEffect(() => {
     const view = window.visualViewport
     if (!open || !view) { setVv(null); return }
     const update = () => {
-      const inset = Math.max(0, window.innerHeight - (view.height + view.offsetTop))
-      setVv({ inset, maxH: Math.max(220, view.height - 40) })
+      const gap = Math.min(Math.max(view.height * 0.12, 16), 96)
+      setVv({
+        top: view.offsetTop + gap,
+        maxH: Math.max(0, Math.min(view.height - gap - 16, 560)),
+      })
     }
     update()
     view.addEventListener('resize', update)
@@ -274,192 +291,154 @@ export function CommandIsland({
 
   const listId = `${uid}-list`
   const optId = (i: number) => `${uid}-opt-${i}`
-  const kbd = isMac ? '⌘K' : 'Ctrl K'
 
   return (
-    <>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="island-dim"
-            aria-hidden="true"
-            className="fixed inset-0 z-[55] bg-[rgba(29,29,31,0.16)] backdrop-blur-[2px]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => close()}
-          />
-        )}
-      </AnimatePresence>
-
-      <motion.div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-[56] flex justify-center px-4 pb-[calc(20px+env(safe-area-inset-bottom))]"
-        style={open && vv ? { bottom: vv.inset } : undefined}
-        initial={false}
-        animate={hidden ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        aria-hidden={hidden || undefined}
-        inert={hidden || undefined}
-      >
+    <AnimatePresence>
+      {open && (
         <motion.div
-          ref={panelRef}
-          layout={!reduce}
-          transition={ISLAND_SPRING}
-          role={open ? 'dialog' : undefined}
-          aria-modal={open || undefined}
-          aria-label={open ? tx(ui.island.dialogLabel, lang) : undefined}
-          onKeyDown={open ? onPanelKeyDown : undefined}
-          style={{ borderRadius: open ? 26 : 999 }}
-          className={`pointer-events-auto overflow-hidden border border-black/[0.08] bg-white/85 shadow-[0_18px_50px_-18px_rgba(29,29,31,0.35),0_2px_6px_rgba(0,0,0,0.05)] backdrop-blur-xl backdrop-saturate-150 ${
-            open ? 'w-full max-w-[600px]' : 'w-auto max-w-full'
-          }`}
+          key="palette-dim"
+          aria-hidden="true"
+          className="fixed inset-0 z-[55] bg-[rgba(15,15,17,0.14)] backdrop-blur-[3px]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={() => close()}
+        />
+      )}
+      {open && (
+        <motion.div
+          key="palette-wrap"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[56] flex justify-center px-4"
+          style={{ paddingTop: vv ? `${vv.top}px` : 'max(12vh, 72px)' }}
+          // The wrapper is the AnimatePresence child: it must be a motion component with
+          // its own exit so presence waits for the panel's exit animation below.
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 1 }}
         >
-          {!open ? (
-            <motion.button
-              layout={!reduce ? 'position' : false}
-              ref={triggerRef}
-              type="button"
-              onClick={openIsland}
-              aria-label={tx(ui.island.open, lang)}
-              aria-haspopup="dialog"
-              aria-keyshortcuts="Meta+K Control+K"
-              className="flex min-h-[48px] max-w-full cursor-pointer items-center gap-2.5 py-2 pr-2 pl-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent via-[#6366F1] to-[#06B6D4] text-white">
-                <Sparkles size={13} className={reduce ? '' : 'animate-pulse'} aria-hidden="true" />
-              </span>
-              <span className="min-w-0 truncate text-[14px] font-medium text-ink-2">{tx(ui.island.prompt, lang)}</span>
-              <kbd className="hidden shrink-0 rounded-md border border-black/[0.1] bg-white px-1.5 py-0.5 font-mono text-[11.5px] font-medium text-ink-2 sm:inline-block">
-                {kbd}
-              </kbd>
-            </motion.button>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.18, delay: reduce ? 0 : 0.06 }}
-              className="flex max-h-[min(72vh,560px)] flex-col"
-              style={vv ? { maxHeight: `min(${vv.maxH}px, 72vh, 560px)` } : undefined}
-            >
-              {/* Search */}
-              <div className="flex items-center gap-2 border-b border-black/[0.06] px-4 py-2">
-                <Search size={17} className="shrink-0 text-ink-2" aria-hidden="true" />
-                <input
-                  ref={inputRef}
-                  type="text"
-                  role="combobox"
-                  aria-label={tx(ui.island.searchLabel, lang)}
-                  aria-expanded="true"
-                  aria-controls={listId}
-                  aria-autocomplete="list"
-                  aria-activedescendant={results.length ? optId(active) : undefined}
-                  value={query}
-                  placeholder={tx(ui.island.placeholder, lang).replace('{n}', String(items.length))}
-                  spellCheck={false}
-                  autoComplete="off"
-                  onChange={e => {
-                    setQuery(e.target.value)
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={tx(ui.island.dialogLabel, lang)}
+            onKeyDown={onPanelKeyDown}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.985, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="surface-stage pointer-events-auto flex w-full max-w-[600px] flex-col overflow-hidden rounded-[22px] bg-white/95 backdrop-blur-xl backdrop-saturate-150"
+            style={{ maxHeight: vv ? `${vv.maxH}px` : 'min(72vh, 560px)' }}
+          >
+            {/* Search */}
+            <div className="flex items-center gap-2 border-b border-[rgba(15,15,17,0.06)] px-4 py-2">
+              <Search size={17} className="shrink-0 text-quiet" aria-hidden="true" />
+              <input
+                ref={inputRef}
+                type="text"
+                role="combobox"
+                aria-label={tx(ui.island.searchLabel, lang)}
+                aria-expanded="true"
+                aria-controls={listId}
+                aria-autocomplete="list"
+                aria-activedescendant={results.length ? optId(active) : undefined}
+                value={query}
+                placeholder={tx(ui.island.placeholder, lang).replace('{n}', String(items.length))}
+                spellCheck={false}
+                autoComplete="off"
+                onChange={e => {
+                  setQuery(e.target.value)
+                  setActiveIdx(0)
+                }}
+                onKeyDown={onInputKeyDown}
+                className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-meta md:text-[15px]"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('')
                     setActiveIdx(0)
+                    inputRef.current?.focus()
                   }}
-                  onKeyDown={onInputKeyDown}
-                  className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-2 md:text-[15px]"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery('')
-                      setActiveIdx(0)
-                      inputRef.current?.focus()
-                    }}
-                    aria-label={tx(ui.island.clear, lang)}
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-studio hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                  aria-label={tx(ui.island.clear, lang)}
+                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-studio hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              )}
+              <kbd className="hidden shrink-0 rounded-md border border-[rgba(15,15,17,0.08)] px-1.5 py-0.5 font-mono text-[11px] text-meta sm:inline-block" aria-hidden="true">
+                esc
+              </kbd>
+            </div>
+
+            {/* Results */}
+            <div className="flex items-center justify-between px-4 pt-3 pb-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-meta">
+              <span id={`${listId}-label`}>{tx(ui.island.results, lang)}</span>
+              <span aria-live="polite" className="font-mono tabular-nums normal-case tracking-normal">
+                {tx(ui.island.count, lang).replace('{n}', String(results.length))}
+              </span>
+            </div>
+            <ul
+              ref={listRef}
+              id={listId}
+              role="listbox"
+              aria-labelledby={`${listId}-label`}
+              className="soft-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-2"
+            >
+              {results.length === 0 && (
+                <li role="presentation" className="px-3 py-6 text-center text-[14px] text-ink-2">
+                  {tx(ui.island.noResults, lang)}
+                </li>
+              )}
+              {results.map((item, i) => {
+                const sel = i === active
+                return (
+                  <li
+                    key={item.id}
+                    id={optId(i)}
+                    data-idx={i}
+                    role="option"
+                    aria-selected={sel}
+                    onPointerMove={() => i !== active && setActiveIdx(i)}
+                    onClick={() => choose(item)}
+                    className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                      sel ? 'bg-[#F7F7F9] shadow-[inset_0_0_0_1px_rgba(15,15,17,0.06)]' : ''
+                    }`}
                   >
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-
-              {/* Results */}
-              <div className="flex items-center justify-between px-4 pt-3 pb-1.5 text-[12px] font-medium text-ink-2">
-                <span id={`${listId}-label`}>{tx(ui.island.results, lang)}</span>
-                <span aria-live="polite" className="tabular-nums">
-                  {tx(ui.island.count, lang).replace('{n}', String(results.length))}
-                </span>
-              </div>
-              <ul
-                ref={listRef}
-                id={listId}
-                role="listbox"
-                aria-labelledby={`${listId}-label`}
-                className="soft-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-2"
-              >
-                {results.length === 0 && (
-                  <li role="presentation" className="px-3 py-6 text-center text-[14px] text-ink-2">
-                    {tx(ui.island.noResults, lang)}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[14px] font-semibold text-ink">{localTitle(item, lang)}</span>
+                      <span className="mt-0.5 flex items-center gap-2 text-[12px] text-ink-2">
+                        <span className="shrink-0 text-[10.5px] font-medium uppercase tracking-[0.06em] text-meta">{item.source}</span>
+                        <span className="shrink-0 font-mono tabular-nums">{formatMetric(item)}</span>
+                        <span className="min-w-0 truncate">{localSummary(item, lang)}</span>
+                      </span>
+                    </span>
+                    <CornerDownLeft
+                      size={15}
+                      className={`shrink-0 text-quiet transition-opacity ${sel ? 'opacity-100' : 'opacity-0'}`}
+                      aria-hidden="true"
+                    />
                   </li>
-                )}
-                {results.map((item, i) => {
-                  const sel = i === active
-                  const color = sourceColors[item.source]
-                  return (
-                    <li
-                      key={item.id}
-                      id={optId(i)}
-                      data-idx={i}
-                      role="option"
-                      aria-selected={sel}
-                      onPointerMove={() => i !== active && setActiveIdx(i)}
-                      onClick={() => choose(item)}
-                      className={`flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors ${
-                        sel ? 'bg-studio ring-1 ring-[rgba(0,113,227,0.22)]' : ''
-                      }`}
-                    >
-                      <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                        style={{ backgroundColor: `${color}10` }}
-                      >
-                        <span
-                          className="h-3 w-3 rounded-full"
-                          style={{ backgroundColor: color }}
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[14px] font-semibold text-ink">{localTitle(item, lang)}</span>
-                        <span className="mt-0.5 flex items-center gap-2 text-[12px] text-ink-2">
-                          <span className="shrink-0 font-medium">{item.source}</span>
-                          <span className="shrink-0 font-mono">{formatMetric(item)}</span>
-                          <span className="min-w-0 truncate">{localSummary(item, lang)}</span>
-                        </span>
-                      </span>
-                      <CornerDownLeft
-                        size={15}
-                        className={`shrink-0 text-ink-2 transition-opacity ${sel ? 'opacity-100' : 'opacity-0'}`}
-                        aria-hidden="true"
-                      />
-                    </li>
-                  )
-                })}
-              </ul>
+                )
+              })}
+            </ul>
 
-              {/* Hints */}
-              <div className="hidden items-center gap-4 border-t border-black/[0.06] px-4 py-2 text-[11.5px] text-ink-2 sm:flex" aria-hidden="true">
-                <span>
-                  <kbd className="font-mono">↑↓</kbd> {tx(ui.island.hintNavigate, lang)}
-                </span>
-                <span>
-                  <kbd className="font-mono">↵</kbd> {tx(ui.island.hintOpen, lang)}
-                </span>
-                <span>
-                  <kbd className="font-mono">esc</kbd> {tx(ui.island.hintClose, lang)}
-                </span>
-              </div>
-            </motion.div>
-          )}
+            {/* Hints */}
+            <div className="hidden items-center gap-4 border-t border-[rgba(15,15,17,0.06)] px-4 py-2 text-[11.5px] text-meta sm:flex" aria-hidden="true">
+              <span>
+                <kbd className="font-mono">↑↓</kbd> {tx(ui.island.hintNavigate, lang)}
+              </span>
+              <span>
+                <kbd className="font-mono">↵</kbd> {tx(ui.island.hintOpen, lang)}
+              </span>
+              <span>
+                <kbd className="font-mono">esc</kbd> {tx(ui.island.hintClose, lang)}
+              </span>
+            </div>
+          </motion.div>
         </motion.div>
-      </motion.div>
-    </>
+      )}
+    </AnimatePresence>
   )
 }

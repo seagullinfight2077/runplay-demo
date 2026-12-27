@@ -74,18 +74,18 @@ export const ui = {
   nav: {
     studio: { en: 'Studio', 'zh-tw': '工作室', es: 'Estudio' } as T,
     featured: { en: 'Featured', 'zh-tw': '精選', es: 'Destacados' } as T,
-    signals: { en: 'Signals', 'zh-tw': '即時訊號', es: 'Señales' } as T,
-    manifesto: { en: 'Manifesto', 'zh-tw': '宣言', es: 'Manifiesto' } as T,
+    signals: { en: 'Index', 'zh-tw': '索引', es: 'Índice' } as T,
+    manifesto: { en: 'Standard', 'zh-tw': '標準', es: 'Estándar' } as T,
     language: { en: 'Language', 'zh-tw': '語言', es: 'Idioma' } as T,
     mobileJump: { en: 'Jump to section', 'zh-tw': '快速跳轉', es: 'Ir a sección' } as T,
   },
   hero: {
     telemetry: {
-      en: '{n} LIVE SIGNALS · {s} GLOBAL PLATFORMS',
-      'zh-tw': '{n} 筆即時訊號 · {s} 個全球平台',
-      es: '{n} SEÑALES EN VIVO · {s} PLATAFORMAS GLOBALES',
+      en: '{n} signals · {s} platforms',
+      'zh-tw': '{n} 筆即時訊號 · {s} 個平台',
+      es: '{n} señales · {s} plataformas',
     } as T,
-    snapshot: { en: 'Snapshot {d}', 'zh-tw': '快照 {d}', es: 'Instantánea {d}' } as T,
+    snapshot: { en: 'Updated {d}', 'zh-tw': '更新於 {d}', es: 'Actualizado {d}' } as T,
     headline: {
       en: 'The global AI pulse, ready to Run.',
       'zh-tw': '全球 AI 脈搏，一鍵 Run 起來。',
@@ -103,9 +103,9 @@ export const ui = {
       { en: 'remixed in seconds.', 'zh-tw': '幾秒完成混搭。', es: 'en segundos.' },
     ] as T[],
     subheadline: {
-      en: 'RunPlay scans GitHub, Hacker News, Hugging Face, Dev.to, and Zenn daily — so you can remix and run real AI workflows in seconds.',
-      'zh-tw': 'RunPlay 每日掃描 GitHub、Hacker News、Hugging Face、Dev.to 與 Zenn，讓你幾秒內就能混搭並執行真實 AI 工作流程。',
-      es: 'RunPlay escanea GitHub, Hacker News, Hugging Face, Dev.to y Zenn a diario para que puedas mezclar y ejecutar flujos de IA reales en segundos.',
+      en: 'Real AI workflows from five live sources, daily — remix and run them in seconds.',
+      'zh-tw': '每日彙整五大來源的真實 AI 工作流程，幾秒內混搭並 Run 起來。',
+      es: 'Flujos de IA reales de cinco fuentes, a diario: mézclalos y ejecútalos al instante.',
     } as T,
     ctaPrimary: { en: 'Run Live', 'zh-tw': '立即 Run 起來', es: 'Run en vivo' } as T,
     ctaSecondary: { en: 'Play Demo', 'zh-tw': '搶先 Play 看看', es: 'Play Demo' } as T,

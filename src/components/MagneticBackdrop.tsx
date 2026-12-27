@@ -2,35 +2,21 @@ import { useEffect, useRef } from 'react'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
 /**
- * Hero backdrop: a cool-gray dot field that gently repels from the cursor and
- * refracts into a cobalt → indigo → cyan prism, layered over a soft, drifting
- * iridescent light mesh (pure CSS). Decorative only.
+ * Hero backdrop: a whisper-soft studio dome (CSS) over a faint graphite dot
+ * field (canvas, ≤ 0.25 opacity) that gently repels from the cursor.
+ * Monochrome and decorative only.
  *
  * Perf/safety: RAF runs only while the hero is on screen, the tab is visible,
  * and something is actually moving (it idles once dots settle). Reduced-motion
- * users get a single static frame. Subscribes to motion/pointer preference changes,
- * pauses the CSS mesh off-screen, and defers resize redraws until visible.
+ * users get a single static frame. Subscribes to motion/pointer preference changes
+ * and defers resize redraws until visible.
  */
 
 const SPACING = 26
 const RADIUS = 150
 const PUSH = 16
 const EASE = 0.14
-const BASE = 'rgba(29, 29, 31, 0.10)'
-const PRISM: [number, number, number][] = [
-  [0, 113, 227], // #0071E3
-  [99, 102, 241], // #6366F1
-  [6, 182, 212], // #06B6D4
-]
-
-function prism(t: number): [number, number, number] {
-  const x = Math.min(Math.max(t, 0), 1) * (PRISM.length - 1)
-  const i = Math.min(Math.floor(x), PRISM.length - 2)
-  const f = x - i
-  const a = PRISM[i]
-  const b = PRISM[i + 1]
-  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]
-}
+const BASE = 'rgba(15, 15, 17, 0.34)'
 
 export function MagneticBackdrop() {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -126,15 +112,14 @@ export function MagneticBackdrop() {
       }
       ctx.fill()
 
-      // Illuminated dots: prism hue sweeps diagonally across the field
+      // Illuminated dots: graphite deepens + swells near the cursor
       for (const i of lit) {
         const r = Math.floor(i / cols)
         const c = i % cols
         const x = px0 + c * SPACING + ox[i]
         const y = r * SPACING + SPACING / 2 + oy[i]
         const g = glow[i]
-        const [cr, cg, cb] = prism((x / w) * 0.7 + (y / h) * 0.3)
-        ctx.fillStyle = `rgba(${cr | 0}, ${cg | 0}, ${cb | 0}, ${0.1 + g * 0.75})`
+        ctx.fillStyle = `rgba(15, 15, 17, ${0.34 + g * 0.5})`
         ctx.beginPath()
         ctx.arc(x, y, 1.1 + g * 1.3, 0, Math.PI * 2)
         ctx.fill()
@@ -231,10 +216,6 @@ export function MagneticBackdrop() {
       aria-hidden="true"
       className="hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-[760px] overflow-hidden md:h-[820px]"
     >
-      {/* Stripe-style soft iridescent light mesh */}
-      <div className="mesh-blob mesh-blob-a" />
-      <div className="mesh-blob mesh-blob-b" />
-      <div className="mesh-blob mesh-blob-c" />
       <canvas ref={canvasRef} className="absolute inset-0 block" />
     </div>
   )

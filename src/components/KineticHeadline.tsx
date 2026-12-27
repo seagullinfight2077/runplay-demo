@@ -46,12 +46,12 @@ export function KineticHeadline() {
             </span>
           ))}
           {reduce ? (
-            <span className="ink-gradient col-start-1 row-start-1 pb-[0.08em]">{tx(phrases[0], lang)}</span>
+            <span className="col-start-1 row-start-1 pb-[0.08em]">{tx(phrases[0], lang)}</span>
           ) : (
             <AnimatePresence initial={false}>
               <motion.span
                 key={`${lang}-${current}`}
-                className="ink-gradient col-start-1 row-start-1 pb-[0.08em] [transform-origin:50%_100%]"
+                className="col-start-1 row-start-1 pb-[0.08em] [transform-origin:50%_100%]"
                 initial={{ opacity: 0, y: '0.45em', rotateX: -70, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: '-0.45em', rotateX: 70, filter: 'blur(10px)' }}

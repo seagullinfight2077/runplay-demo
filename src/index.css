@@ -2,16 +2,22 @@
 
 @theme {
   --color-canvas: #FFFFFF;
-  --color-studio: #F5F5F7;
+  /* Recessed alabaster surface */
+  --color-studio: #F7F7F9;
   --color-studio-hover: #EFEFF2;
-  --color-ink: #1D1D1F;
-  --color-ink-hover: #333336;
-  --color-ink-2: #636366;
-  /* Apple blue — fills, rings, dots */
+  /* Elevated glass surface */
+  --color-glass: #FBFBFD;
+  /* Ink: obsidian · graphite · quiet metadata */
+  --color-ink: #0F0F11;
+  --color-ink-hover: #2A2A2E;
+  --color-ink-2: #52525B;
+  /* Meaningful small text (≈5:1 on white, AA). */
+  --color-meta: #6E6E73;
+  /* Decorative only (icons, separators, dots) — ≈3.3:1, never for readable text. */
+  --color-quiet: #8E8E93;
+  /* The ONE accent — Electric Cobalt. Reticle, focus ring, rare primary accent only. */
   --color-accent: #0071E3;
   --color-accent-hover: #0077ED;
-  /* AA-safe blue for small text on #FFFFFF and #F5F5F7 (≥5:1) */
-  --color-accent-ink: #0066CC;
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang TC", "Noto Sans TC", "Helvetica Neue", "Microsoft JhengHei", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -20,7 +26,7 @@
 html {
   scrollbar-gutter: stable;
   background-color: #FFFFFF;
-  color: #1D1D1F;
+  color: #0F0F11;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -43,7 +49,7 @@ h1, h2, h3, h4, button, input, select, textarea {
 
 ::selection {
   background-color: rgba(0, 113, 227, 0.18);
-  color: #1D1D1F;
+  color: #0F0F11;
 }
 
 section[id] {
@@ -96,9 +102,9 @@ html:lang(zh-TW) body {
   }
 }
 
-/* ── Toasts: always clear of the bottom CommandIsland pill ── */
+/* ── Toasts ───────────────────────────────────── */
 .toast-pos {
-  bottom: calc(88px + env(safe-area-inset-bottom));
+  bottom: calc(28px + env(safe-area-inset-bottom));
 }
 
 /* ── Marquee: infinite horizontal scroll ────────── */
@@ -115,10 +121,6 @@ html:lang(zh-TW) body {
 @keyframes radar-sweep {
   to { transform: rotate(360deg); }
 }
-@keyframes node-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50% { transform: scale(1.35); opacity: 0; }
-}
 
 /* ── Anchor offsets: clear the fixed nav (taller on mobile) ── */
 [data-anchor] {
@@ -128,119 +130,105 @@ html:lang(zh-TW) body {
   section[id], [data-anchor] { scroll-margin-top: 80px; }
 }
 
-/* ── Kinetic: hero iridescent light mesh ────────── */
+/* ── Optical depth system (pure white, physical light) ───────── */
+/* Stage: the hero dual-mode app window. */
+.surface-stage {
+  background-color: #FBFBFD;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(15, 15, 17, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.02),
+    0 16px 40px -12px rgba(15, 15, 17, 0.07),
+    0 40px 80px -24px rgba(15, 15, 17, 0.05);
+}
+/* Card: Top 6 + Spatial Wall. */
+.surface-card {
+  background-color: #FFFFFF;
+  box-shadow:
+    0 0 0 1px rgba(15, 15, 17, 0.055),
+    0 2px 8px rgba(0, 0, 0, 0.02),
+    0 12px 28px -12px rgba(15, 15, 17, 0.06);
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.surface-card:hover,
+.group:hover > .surface-card,
+.surface-card:focus-within {
+  box-shadow:
+    0 0 0 1px rgba(15, 15, 17, 0.11),
+    0 20px 44px -16px rgba(15, 15, 17, 0.10);
+}
+/* Recessed alabaster well (segmented controls, inner panes). */
+.surface-well {
+  background-color: #F7F7F9;
+  box-shadow: inset 0 1px 2px rgba(15, 15, 17, 0.04), inset 0 0 0 1px rgba(15, 15, 17, 0.04);
+}
+/* Selected thumb inside a well. */
+.surface-thumb {
+  background-color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(15, 15, 17, 0.06),
+    0 1px 3px rgba(15, 15, 17, 0.08);
+}
+
+/* Tactile matte-black hardware button. */
+.btn-hardware {
+  background-color: #0F0F11;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 55%);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(15, 15, 17, 0.9),
+    0 2px 4px rgba(15, 15, 17, 0.12),
+    0 10px 24px -10px rgba(15, 15, 17, 0.45);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+}
+.btn-hardware:hover:not(:disabled) { background-color: #26262A; }
+.btn-hardware:active:not(:disabled) {
+  transform: translateY(0.5px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(15, 15, 17, 0.9),
+    0 1px 2px rgba(15, 15, 17, 0.12);
+}
+
+/* Micro-typography: source labels + quiet metadata. */
+.meta-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6E6E73;
+  line-height: 1.2;
+}
+
+/* ── Hero: museum studio dome + faint dot field ─────────────── */
 .hero-backdrop {
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(15, 15, 17, 0.035), transparent 70%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
 }
-.mesh-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.42;
-  will-change: transform;
-}
-.hero-backdrop[data-paused='true'] .mesh-blob {
-  animation-play-state: paused;
-  will-change: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mesh-blob { animation: none !important; }
-  .border-beam::before { animation: none !important; }
-}
-.mesh-blob-a {
-  width: 560px; height: 420px; left: 8%; top: -120px;
-  background: radial-gradient(closest-side, rgba(0, 113, 227, 0.16), transparent);
-  animation: mesh-drift-a 22s ease-in-out infinite alternate;
-}
-.mesh-blob-b {
-  width: 520px; height: 440px; right: 4%; top: -60px;
-  background: radial-gradient(closest-side, rgba(99, 102, 241, 0.14), transparent);
-  animation: mesh-drift-b 26s ease-in-out infinite alternate;
-}
-.mesh-blob-c {
-  width: 600px; height: 360px; left: 30%; top: 220px;
-  background: radial-gradient(closest-side, rgba(6, 182, 212, 0.12), transparent);
-  animation: mesh-drift-c 30s ease-in-out infinite alternate;
-}
-@keyframes mesh-drift-a { to { transform: translate3d(90px, 60px, 0) scale(1.12); } }
-@keyframes mesh-drift-b { to { transform: translate3d(-110px, 70px, 0) scale(0.92); } }
-@keyframes mesh-drift-c { to { transform: translate3d(-70px, -50px, 0) scale(1.08); } }
+.hero-backdrop canvas { opacity: 0.25; }
 
-/* ── Kinetic: gradient ink for the rotating headline phrase ── */
-.ink-gradient {
-  background-image: linear-gradient(100deg, #0071E3 0%, #4F46E5 70%, #6366F1 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+/* ── Marquee edge fade masks ─────────────────────── */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
 
-/* ── Kinetic: Aceternity-style border beam ──────── */
-@property --beam-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-.border-beam {
-  position: relative;
+/* ── Studio running state: a single quiet cobalt hairline ── */
+.stage-live {
   transition: box-shadow 0.6s ease;
 }
-.border-beam::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0deg,
-    transparent 230deg,
-    rgba(0, 113, 227, 0.9) 280deg,
-    rgba(99, 102, 241, 0.95) 315deg,
-    rgba(6, 182, 212, 0.9) 345deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: beam-spin 12s linear infinite;
-  /* Idle: an ultra-subtle whisper of light */
-  opacity: 0.14;
-  pointer-events: none;
-  transition: opacity 0.5s ease, filter 0.5s ease;
+.stage-live[data-running='true'] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(0, 113, 227, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.02),
+    0 16px 40px -12px rgba(15, 15, 17, 0.08),
+    0 40px 80px -24px rgba(15, 15, 17, 0.06);
 }
-.border-beam[data-running='true'] {
-  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.07), 0 30px 80px -40px rgba(79, 70, 229, 0.42);
-}
-.border-beam[data-running='true']::before {
-  /* Running: bright, luminous beam */
-  opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(0, 113, 227, 0.55)) brightness(1.15);
-  animation-duration: 1.4s;
-}
-@keyframes beam-spin { to { --beam-angle: 360deg; } }
-
-/* ── Kinetic: tilt card shimmer border ──────────── */
-.shimmer-border {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(120deg, rgba(0, 113, 227, 0.55), rgba(99, 102, 241, 0.5), rgba(6, 182, 212, 0.55), rgba(0, 113, 227, 0.55));
-  background-size: 300% 300%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-  animation: shimmer-pan 4s linear infinite;
-}
-.group:hover .shimmer-border { opacity: 1; }
-@keyframes shimmer-pan { to { background-position: 300% 0; } }
-
 
 /* ── Live Studio: flowing sheen on the pipeline progress bar ── */
 .sheen-flow {
@@ -251,7 +239,7 @@ html:lang(zh-TW) body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
   transform: translateX(-100%);
   animation: sheen-sweep 1.1s ease-in-out infinite;
 }

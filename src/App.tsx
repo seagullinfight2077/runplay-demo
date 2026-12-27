@@ -104,7 +104,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-full bg-accent px-6 py-2 text-[15px] font-medium text-white"
+          className="btn-hardware rounded-full px-6 py-2 text-[15px] font-medium"
         >
           {tx(ui.loading.retry, lang)}
         </button>
@@ -116,7 +116,6 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div ref={mainRef} className="min-h-screen overflow-x-clip bg-white text-ink">
         <Nav
-          totalItems={data.totalItems}
           onScrollToTop={() => scrollTo(0)}
           onNavigate={navigate}
           onSearchOpen={openSearch}
