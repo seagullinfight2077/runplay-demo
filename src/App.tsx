@@ -9,6 +9,7 @@ import { Drawer } from './components/Drawer'
 import { CommandIsland } from './components/CommandIsland'
 import { Manifesto, SiteFooter } from './components/Manifesto'
 import { BlackHoleHorizonCanvas } from './components/BlackHoleHorizonCanvas'
+import { HorizonAperture } from './components/HorizonAperture'
 import { useLiveData } from './data'
 import type { LiveItem } from './data'
 import { useLang, tx, ui, langTagMap } from './i18n'
@@ -143,13 +144,26 @@ export default function App() {
               items={data.items}
               onSelectItem={handleSelectItem}
             />
+            {/* Night-only Horizon Apertures (render nothing in Day): open windows onto the descent. */}
+            <HorizonAperture label={tx(ui.horizon.accretionCurve, lang)} variant="wide" />
             <FeaturedGallery data={data} onSelectItem={handleSelectItem} />
+            <HorizonAperture label={tx(ui.horizon.horizonSkim, lang)} align="right" />
             <SpatialWall
               items={data.items}
               data={data}
               onSelectItem={handleSelectItem}
             />
+            <HorizonAperture
+              label={`${tx(ui.horizon.photonSphere, lang)} · ${tx(ui.horizon.lensedStarlight, lang)}`}
+              short={tx(ui.horizon.photonSphere, lang)}
+            />
             <Manifesto />
+            <HorizonAperture
+              label={`${tx(ui.horizon.singularity, lang)} · ${tx(ui.horizon.lensingRing, lang)}`}
+              short={tx(ui.horizon.singularity, lang)}
+              variant="finale"
+              align="right"
+            />
           </main>
           <SiteFooter />
         </div>

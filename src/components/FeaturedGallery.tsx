@@ -32,8 +32,8 @@ export function FeaturedGallery({
 
   return (
     <section id="featured" aria-labelledby="featured-title" className="px-4 py-24 md:px-6 md:py-28">
-      <div className="bh-glass bh-panel mx-auto max-w-[1200px]">
-        <div className="max-w-2xl">
+      <div className="bh-section mx-auto max-w-[1200px]">
+        <div className="bh-head max-w-2xl">
           <p className="meta-label">{tx(ui.featured.eyebrow, lang)}</p>
           <h2 id="featured-title" className="display-2 mt-3 text-balance text-ink">
             {tx(ui.featured.title, lang)}
@@ -81,9 +81,11 @@ function FeaturedCard({
     <article className="surface-card relative flex h-full min-w-0 flex-col overflow-hidden rounded-[24px]">
       {/* Pure, uninterrupted sculpture — nothing pasted over the photography */}
       <div className="p-2">
-        {/* Night: recessed museum vitrine so the white alabaster sculpture reads as an exhibit, not a white slab. */}
-        <div className="h-[240px] overflow-hidden rounded-2xl bg-[#F5F5F7] sm:h-[300px] dark:bg-[#14171F] dark:p-1.5 dark:shadow-[inset_0_2px_10px_rgba(0,0,0,0.6)] dark:ring-1 dark:ring-white/10">
-          <div className="h-full w-full overflow-hidden dark:rounded-[12px]">
+        {/* Night: dark-keyed sculpture — the white studio sweep becomes matte obsidian and the
+            piece reads as brushed titanium / amber-lit glass; a radial vignette melts the edges
+            into the card (no light frame). Day: the original studio photography, untouched. */}
+        <div data-cover={(index % 6) + 1} className="bh-cover h-[240px] overflow-hidden rounded-2xl bg-[#F5F5F7] sm:h-[300px] dark:relative dark:bg-[#0A0B0F]">
+          <div className="h-full w-full overflow-hidden">
             <img
               src={cover(index)}
               alt=""
@@ -91,7 +93,7 @@ function FeaturedCard({
               height={800}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] dark:brightness-[0.92] dark:contrast-[1.04]"
+              className="h-full w-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
             />
           </div>
         </div>

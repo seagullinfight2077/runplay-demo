@@ -69,9 +69,9 @@ export function SpatialWall({
 
   return (
     <section id="signals" className="px-4 py-24 md:px-6 md:py-28">
-      <div className="bh-glass bh-panel mx-auto max-w-[1200px]">
+      <div className="bh-section mx-auto max-w-[1200px]">
         {/* Header */}
-        <div className="max-w-2xl">
+        <div className="bh-head max-w-2xl">
           <p className="meta-label">{tx(ui.wall.eyebrow, lang)}</p>
           <h2 className="display-2 mt-3 text-balance text-ink">{tx(ui.wall.title, lang)}</h2>
           <p className="mt-4 text-pretty text-[17px] leading-relaxed text-ink-2 md:text-lg">

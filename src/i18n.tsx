@@ -417,8 +417,22 @@ export const ui = {
     'zh-tw': 'RunPlay — 全球 AI 脈搏',
     es: 'RunPlay — El pulso global de la IA',
   } as T,
+  /* Night "Into the Horizon" decorative telemetry (aria-hidden). Technical tokens
+     (RS, c) stay as-is; only descriptive phrases are localized. */
+  horizon: {
+    eventHorizon: { en: 'Event Horizon', 'zh-tw': '事件視界', es: 'Horizonte de sucesos' } as T,
+    liveSignals: { en: 'Live Signals', 'zh-tw': '即時訊號', es: 'Señales en vivo' } as T,
+    accretion: { en: 'Accretion', 'zh-tw': '吸積盤', es: 'Acreción' } as T,
+    descent: { en: 'Descent', 'zh-tw': '下降深度', es: 'Descenso' } as T,
+    accretionCurve: { en: 'Accretion Curve', 'zh-tw': '吸積曲線', es: 'Curva de acreción' } as T,
+    horizonSkim: { en: 'Horizon Skim', 'zh-tw': '掠過視界', es: 'Roce del horizonte' } as T,
+    photonSphere: { en: 'Photon Sphere', 'zh-tw': '光子球', es: 'Esfera de fotones' } as T,
+    lensedStarlight: { en: 'Lensed Starlight', 'zh-tw': '透鏡星光', es: 'Luz estelar curvada' } as T,
+    singularity: { en: 'Singularity', 'zh-tw': '奇異點', es: 'Singularidad' } as T,
+    lensingRing: { en: 'Lensing Ring', 'zh-tw': '透鏡光環', es: 'Anillo de lente' } as T,
+  },
   loading: {
-    title: { en: 'Loading live signals…', 'zh-tw': '正在載入即時訊號…', es: 'Cargando señales en vivo…' } as T,
+    title:{ en: 'Loading live signals…', 'zh-tw': '正在載入即時訊號…', es: 'Cargando señales en vivo…' } as T,
     error: { en: 'Failed to load signals', 'zh-tw': '訊號載入失敗', es: 'Error al cargar las señales' } as T,
     retry: { en: 'Retry', 'zh-tw': '重試', es: 'Reintentar' } as T,
   },

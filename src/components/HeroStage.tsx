@@ -116,11 +116,11 @@ export function HeroStage({
 
   // Museum-poster caption: telemetry + value proposition · hardware CTAs (shared by both editions).
   const caption = (
-    <div className={`mx-auto flex flex-col items-center gap-4 text-center lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:text-left ${night ? 'bh-glass bh-plate w-full' : 'mt-4 sm:mt-5 lg:px-1'}`}>
+    <div className={`mx-auto flex flex-col items-center gap-4 text-center lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:text-left ${night ? 'bh-plate w-full' : 'mt-4 sm:mt-5 lg:px-1'}`}>
       <motion.div {...enter(reduce, 0.1)} className="min-w-0">
         {/* Phones: proportional sans + tabular figures — monospace advance widths made
             every space and CJK fallback glyph read as letter-spaced at 390px. */}
-        <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-sans text-[12.5px] tracking-normal tabular-nums text-meta sm:gap-x-2 sm:font-mono sm:text-[12px] sm:tracking-[0.01em] lg:justify-start">
+        <p className={`${night ? 'bh-plate-tel ' : ''}flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-sans text-[12.5px] tracking-normal tabular-nums text-meta sm:gap-x-2 sm:font-mono sm:text-[12px] sm:tracking-[0.01em] lg:justify-start`}>
           <span className="inline-flex items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2">
             <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
               {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />}
@@ -135,14 +135,14 @@ export function HeroStage({
             </time>
           </span>
         </p>
-        <p className="mt-1.5 max-w-[40rem] text-pretty break-keep text-[16px] font-medium leading-snug tracking-[-0.01em] text-ink md:text-[17px]">
+        <p className={`${night ? 'bh-plate-sub ' : ''}mt-1.5 max-w-[40rem] text-pretty break-keep text-[16px] font-medium leading-snug tracking-[-0.01em] text-ink md:text-[17px]`}>
           {tx(ui.hero.subheadline, lang)}
         </p>
       </motion.div>
 
       <motion.div
         {...enter(reduce, 0.18)}
-        className="flex w-full shrink-0 flex-col items-center justify-center gap-2 sm:w-auto sm:flex-row sm:gap-3"
+        className={`flex w-full shrink-0 items-center justify-center gap-2 sm:w-auto sm:flex-row sm:gap-3 ${night ? 'bh-plate-ctas flex-row flex-wrap sm:flex-nowrap' : 'flex-col'}`}
       >
         <MagneticButton
           type="button"
@@ -150,7 +150,7 @@ export function HeroStage({
           disabled={!canRun}
           aria-disabled={!canRun || undefined}
           title={canRun ? undefined : tx(ui.studio.empty, lang)}
-          className="btn-hardware btn-shimmer inline-flex min-h-[46px] w-full max-w-[280px] cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className={`btn-hardware btn-shimmer inline-flex min-h-[46px] cursor-pointer ${night ? 'bh-cta w-auto whitespace-nowrap' : 'w-full max-w-[280px]'} items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto`}
         >
           <Play size={14} aria-hidden="true" className="fill-current" />
           {tx(ui.hero.ctaPrimary, lang)}
@@ -158,7 +158,7 @@ export function HeroStage({
         <MagneticButton
           type="button"
           onClick={playDemo}
-          className="group/ghost inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className={`group/ghost inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent${night ? ' bh-cta bh-cta-ghost whitespace-nowrap' : ''}`}
         >
           {tx(ui.hero.ctaSecondary, lang)}
           <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/ghost:translate-x-0.5" />
@@ -178,12 +178,18 @@ export function HeroStage({
       </h1>
 
       {night ? (
-        /* ── Night: floating sculptural RUN / PLAY over the live black hole ── */
-        <div className="bh-hero mx-auto flex max-w-[1240px] flex-col px-4 sm:px-6">
-          <motion.div {...enter(reduce, 0)} className="flex flex-1 items-center justify-center py-6">
-            <HorizonLockup />
-          </motion.div>
-          {caption}
+        /* ── Night: split-frame RUN / PLAY flanking the (unobstructed) black hole ── */
+        /* Glide track: the hero pins (sticky) while RUN / PLAY part over 0 → 12% of
+           the page; the spacer's height (--bh-glide) is solved by HorizonLockup and
+           is 0 under reduced motion. */
+        <div className="bh-hero-track">
+          <div className="bh-hero mx-auto flex max-w-[1240px] flex-col px-4 sm:px-6">
+            <motion.div {...enter(reduce, 0)} className="relative flex-1">
+              <HorizonLockup count={data.totalItems} />
+            </motion.div>
+            {caption}
+          </div>
+          <div aria-hidden="true" className="bh-hero-glide" />
         </div>
       ) : (
         /* ── Day: editorial depth-masked RUN / PLAY poster ─────────────── */
@@ -214,7 +220,7 @@ export function HeroStage({
             studio's position: fixed toast keeps the viewport as its containing block). */}
         <span aria-hidden="true" className="bh-stage-glass" />
         {/* Window chrome: monochrome dots · title · segmented switcher */}
-        <div className="flex flex-col gap-2.5 border-b border-line/[0.06] bg-card/70 px-3 py-2.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:px-4">
+        <div className="bh-stage-chrome flex flex-col gap-2.5 border-b border-line/[0.06] bg-card/70 px-3 py-2.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex shrink-0 items-center gap-[7px]" aria-hidden="true">
               <span className="h-[11px] w-[11px] rounded-full bg-[#E4E4E7] shadow-[inset_0_0_0_0.5px_rgba(15,15,17,0.12)] dark:bg-white/[0.12] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.14)]" />

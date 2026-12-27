@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import { clearBlackHolePrepaint, useTheme } from '../theme'
 import { useMediaQuery } from '../hooks/useMediaQuery'
+import { publishRs } from '../bhReadout'
+import { useFinaleScrollFallback } from '../bhFinaleFallback'
 
 /**
  * "Into the Horizon" — fixed, full-viewport, scroll-scrubbed black hole descent
@@ -223,6 +225,9 @@ function HorizonEngine() {
 
   // .bh-stage (same poster, same cover geometry) now covers the viewport: drop the pre-JS one.
   useEffect(() => clearBlackHolePrepaint(), [])
+
+  // Phones without CSS scroll timelines: drive the finale framing from JS (CSS-only otherwise).
+  useFinaleScrollFallback(reduce)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -795,6 +800,7 @@ function HorizonEngine() {
       if (text === hudText) return
       hudText = text
       hudValue.textContent = text
+      publishRs(text)
       hudUnit.textContent = p >= 0.995 ? 'HORIZON' : 'RS'
       hud.style.setProperty('--bh-p', text)
     }

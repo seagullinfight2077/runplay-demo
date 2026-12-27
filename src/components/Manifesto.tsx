@@ -22,8 +22,8 @@ function StandardStrip({ lang }: { lang: Lang }) {
   const reduce = useReducedMotion()
   return (
     <section id="manifesto" className="px-4 pb-24 md:px-6 md:pb-32">
-      <div className="bh-glass bh-panel mx-auto max-w-[1200px]">
-        <div className="max-w-2xl">
+      <div className="bh-section mx-auto max-w-[1200px]">
+        <div className="bh-head max-w-2xl">
           <p className="meta-label">{tx(ui.manifesto.eyebrow, lang)}</p>
           <h2 className="display-2 mt-3 text-balance text-ink">{tx(ui.manifesto.title, lang)}</h2>
         </div>
