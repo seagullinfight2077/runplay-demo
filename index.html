@@ -1,21 +1,48 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FFFFFF" />
+    <script>
+      /* Pre-paint theme (no flash): ?theme= → localStorage(runplay-theme) → light. Mirrors src/theme.tsx. */
+      (function () {
+        var t = null
+        try {
+          var p = (new URLSearchParams(location.search).get('theme') || '').toLowerCase()
+          if (p === 'dark' || p === 'light') t = p
+        } catch (e) {}
+        if (!t) {
+          try {
+            var s = localStorage.getItem('runplay-theme')
+            if (s === 'dark' || s === 'light') t = s
+          } catch (e) {}
+        }
+        t = t || 'light'
+        var d = document.documentElement
+        d.setAttribute('data-theme', t)
+        d.style.colorScheme = t
+        if (t === 'dark') {
+          d.style.backgroundColor = '#07080A'
+          var icon = document.querySelector('link[rel="icon"]')
+          if (icon) icon.setAttribute('href', './favicon-night.png')
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', '#07080A')
+        }
+      })()
+    </script>
     <meta name="description" content="Real-time global AI signals scanned daily from GitHub, Hacker News, Hugging Face, Dev.to, and Zenn. Remix and run in seconds." />
     <title>RunPlay — AI that actually works for you</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/runplay-demo/assets/index-CCL_h6eg.js"></script>
+    <script type="module" crossorigin src="/runplay-demo/assets/index-Ddho2_T6.js"></script>
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/rolldown-runtime-Dl_DZoUm.js">
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/react-D5entB1X.js">
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/motion-BTwDO7Cg.js">
-    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/vendor-CjONs-br.js">
-    <link rel="stylesheet" crossorigin href="/runplay-demo/assets/index-BPYRymOa.css">
+    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/vendor-Bp4bFmbg.js">
+    <link rel="stylesheet" crossorigin href="/runplay-demo/assets/index-DiQMjJJg.css">
   </head>
   <body>
     <div id="root"></div>
