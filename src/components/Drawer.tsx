@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { X, Copy, Check, Download, ArrowUpRight, RotateCcw } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
 import {
@@ -43,6 +43,8 @@ export function Drawer({
   onExitComplete: () => void
 }) {
   const { lang } = useLang()
+  // Reduced motion: no slide / bounce — the panel and toast simply cross-fade.
+  const reduce = useReducedMotion() ?? false
   const [copied, setCopied] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [vars, setVars] = useState<Record<string, string>>({})
@@ -204,8 +206,8 @@ export function Drawer({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="fixed inset-0 z-[60] bg-black/25 backdrop-blur-sm"
+              transition={{ duration: reduce ? 0.15 : 0.3 }}
+              className="fixed inset-0 z-[60] bg-black/25 backdrop-blur-sm dark:bg-black/60"
               onClick={onClose}
               aria-hidden="true"
             />
@@ -213,17 +215,17 @@ export function Drawer({
             <motion.div
               key="panel"
               ref={panelRef}
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 34, stiffness: 320 }}
-              className="soft-scroll fixed inset-y-0 right-0 z-[61] w-full max-w-[600px] overflow-y-auto overscroll-contain bg-white shadow-[-24px_0_60px_-20px_rgba(0,0,0,0.18)]"
+              initial={reduce ? { opacity: 0 } : { x: '100%' }}
+              animate={reduce ? { opacity: 1 } : { x: 0 }}
+              exit={reduce ? { opacity: 0 } : { x: '100%' }}
+              transition={reduce ? { duration: 0.15 } : { type: 'spring', damping: 34, stiffness: 320 }}
+              className="soft-scroll fixed inset-y-0 right-0 z-[61] w-full max-w-[600px] overflow-y-auto overscroll-contain bg-card shadow-[-24px_0_60px_-20px_rgba(0,0,0,0.18)] dark:border-l dark:border-line/[0.08] dark:shadow-[-24px_0_80px_-20px_rgba(0,0,0,0.9)]"
               role="dialog"
               aria-modal="true"
               aria-labelledby="drawer-title"
             >
               {/* Sticky top bar */}
-              <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-black/[0.06] bg-white/85 px-4 backdrop-blur-xl md:px-6">
+              <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-line/[0.06] bg-card/85 px-4 backdrop-blur-xl md:px-6">
                 <span className="flex items-center gap-2 truncate text-[13px] font-medium text-ink-2">
                   <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-quiet" aria-hidden="true" />
                   <span className="meta-label">{it.source}</span>
@@ -263,7 +265,7 @@ export function Drawer({
                 </div>
 
                 {/* Meta grid */}
-                <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-black/[0.06] bg-black/[0.06] sm:grid-cols-4">
+                <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line/[0.06] bg-line/[0.06] sm:grid-cols-4">
                   {[
                     { label: ui.drawer.source, value: it.source },
                     { label: ui.drawer.author, value: it.author },
@@ -294,7 +296,7 @@ export function Drawer({
                     href={it.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-black/[0.1] px-5 text-[14px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
+                    className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line/[0.1] px-5 text-[14px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     {tx(ui.drawer.openOriginal, lang)}
                     <ArrowUpRight size={14} className="text-ink-2" aria-hidden="true" />
@@ -328,7 +330,7 @@ export function Drawer({
                     type="button"
                     onClick={handleCopy}
                     className={`flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                      copied ? 'bg-studio text-ink ring-1 ring-[rgba(15,15,17,0.10)]' : 'btn-hardware'
+                      copied ? 'bg-studio text-ink ring-1 ring-line/[0.10]' : 'btn-hardware'
                     }`}
                   >
                     {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
@@ -343,7 +345,7 @@ export function Drawer({
                           key={tool.key}
                           type="button"
                           onClick={() => handleOpenIn(tool)}
-                          className="flex min-h-[48px] cursor-pointer items-center justify-center gap-1 rounded-full border border-black/[0.12] bg-white px-2 text-sm font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
+                          className="flex min-h-[48px] cursor-pointer items-center justify-center gap-1 rounded-full border border-line/[0.12] bg-card px-2 text-sm font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
                         >
                           {tool.label}
                           <ArrowUpRight size={14} className="text-ink-2" aria-hidden="true" />
@@ -352,7 +354,7 @@ export function Drawer({
                     </div>
                   </div>
 
-                  <div className="!mt-6 flex flex-col items-stretch gap-3 rounded-2xl border border-black/[0.06] bg-studio p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="!mt-6 flex flex-col items-stretch gap-3 rounded-2xl border border-line/[0.06] bg-studio p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="font-mono text-[13px] font-medium text-ink">SKILL.md</p>
                       <p className="text-[13px] text-ink-2">{tx(ui.drawer.skillHint, lang)}</p>
@@ -360,7 +362,7 @@ export function Drawer({
                     <button
                       type="button"
                       onClick={handleDownloadSkill}
-                      className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[rgba(15,15,17,0.10)] bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-line/[0.10] bg-card px-5 text-sm font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
                     >
                       <Download size={15} aria-hidden="true" />
                       {tx(ui.drawer.downloadSkill, lang)}
@@ -378,11 +380,11 @@ export function Drawer({
           <motion.div
             key="toast"
             role="status"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.25 }}
-            className="toast-pos fixed left-1/2 z-[65] w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-center text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.18)]"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: reduce ? 0.15 : 0.25 }}
+            className="toast-pos fixed left-1/2 z-[65] w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-center text-sm font-medium text-canvas shadow-[0_12px_32px_rgba(0,0,0,0.18)]"
           >
             {toast}
           </motion.div>
@@ -445,7 +447,7 @@ function EnrichedSection({
                 onChange={e =>
                   setVars({ ...vars, [rv.key]: e.target.value })
                 }
-                className="h-12 w-full rounded-xl border border-black/[0.12] bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] hover:border-black/20 focus:border-accent focus:ring-4 focus:ring-accent/25 md:text-[15px]"
+                className="h-12 w-full rounded-xl border border-line/[0.12] bg-card px-4 text-base text-ink outline-none transition-[border-color,box-shadow] hover:border-line/20 focus:border-accent focus:ring-4 focus:ring-accent/25 md:text-[15px]"
               />
             </div>
           )
@@ -455,7 +457,7 @@ function EnrichedSection({
       {/* Prompt preview */}
       <div className="mt-6">
         <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{tx(ui.drawer.promptPreview, lang)}</h3>
-        <div className="soft-scroll mt-3 max-h-64 overflow-y-auto overscroll-contain whitespace-pre-wrap rounded-2xl border border-black/[0.06] bg-studio p-4 text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere] md:p-5">
+        <div className="soft-scroll mt-3 max-h-64 overflow-y-auto overscroll-contain whitespace-pre-wrap rounded-2xl border border-line/[0.06] bg-studio p-4 text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere] md:p-5">
           <PromptView
             template={item.remixPrompt[lang] ?? item.remixPrompt.en ?? ''}
             vars={vars}
@@ -493,13 +495,13 @@ function PendingSection({
           spellCheck={false}
           placeholder={tx(ui.drawer.goalPlaceholder, lang)}
           onChange={e => setGoal(e.target.value)}
-          className="h-12 w-full rounded-xl border border-black/[0.12] bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink-2 hover:border-black/20 focus:border-accent focus:ring-4 focus:ring-accent/25 md:text-[15px]"
+          className="h-12 w-full rounded-xl border border-line/[0.12] bg-card px-4 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink-2 hover:border-line/20 focus:border-accent focus:ring-4 focus:ring-accent/25 md:text-[15px]"
         />
       </div>
 
       <div className="mt-6">
         <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{tx(ui.drawer.promptPreview, lang)}</h3>
-        <div className="soft-scroll mt-3 max-h-64 overflow-y-auto overscroll-contain whitespace-pre-wrap rounded-2xl border border-black/[0.06] bg-studio p-4 text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere] md:p-5">
+        <div className="soft-scroll mt-3 max-h-64 overflow-y-auto overscroll-contain whitespace-pre-wrap rounded-2xl border border-line/[0.06] bg-studio p-4 text-[14px] leading-[1.7] text-ink [overflow-wrap:anywhere] md:p-5">
           {promptText}
         </div>
       </div>

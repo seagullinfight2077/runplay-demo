@@ -46,7 +46,7 @@ export function SignalMarquee({
       <span className="text-[10px] font-medium uppercase tracking-[0.06em]">{item.source}</span>
       <span className="max-w-[260px] truncate">{localTitle(item, lang)}</span>
       <span className="font-mono text-[11px] tabular-nums">{formatMetric(item)}</span>
-      <span className="pl-2 text-[rgba(15,15,17,0.15)]" aria-hidden="true">/</span>
+      <span className="pl-2 text-line/[0.15]" aria-hidden="true">/</span>
     </button>
   )
 
@@ -54,7 +54,7 @@ export function SignalMarquee({
     <div
       role="region"
       aria-label={tx(ui.marquee.label, lang)}
-      className={`edge-fade no-scrollbar mx-auto max-w-[1200px] border-y border-[rgba(15,15,17,0.05)] ${animated ? 'overflow-hidden' : 'overflow-x-auto'}`}
+      className={`edge-fade no-scrollbar mx-auto max-w-[1200px] border-y border-line/[0.05] ${animated ? 'overflow-hidden' : 'overflow-x-auto'}`}
     >
       <div
         className={`flex w-max ${animated ? 'marquee-track' : ''}`}

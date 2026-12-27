@@ -5,7 +5,7 @@
 export function SourceLabel({ source, className = '' }: { source: string; className?: string }) {
   return (
     <span className={`meta-label inline-flex min-w-0 items-center gap-1.5 ${className}`}>
-      <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#8E8E93]" aria-hidden="true" />
+      <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-quiet" aria-hidden="true" />
       <span className="truncate">{source}</span>
     </span>
   )

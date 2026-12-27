@@ -91,7 +91,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white">
+      <div className="flex min-h-screen items-center justify-center bg-canvas">
         <p className="text-[17px] text-ink-2">{tx(ui.loading.title, lang)}</p>
       </div>
     )
@@ -99,7 +99,7 @@ export default function App() {
 
   if (error || !data) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-white">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas">
         <p className="text-[17px] text-ink-2">{tx(ui.loading.error, lang)}</p>
         <button
           type="button"
@@ -114,7 +114,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div ref={mainRef} className="min-h-screen overflow-x-clip bg-white text-ink">
+      <div ref={mainRef} className="min-h-screen overflow-x-clip bg-canvas text-ink">
         <Nav
           onScrollToTop={() => scrollTo(0)}
           onNavigate={navigate}

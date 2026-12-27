@@ -1,32 +1,115 @@
 @import "tailwindcss";
 
-@theme {
-  --color-canvas: #FFFFFF;
-  /* Recessed alabaster surface */
-  --color-studio: #F7F7F9;
-  --color-studio-hover: #EFEFF2;
-  /* Elevated glass surface */
-  --color-glass: #FBFBFD;
-  /* Ink: obsidian · graphite · quiet metadata */
-  --color-ink: #0F0F11;
-  --color-ink-hover: #2A2A2E;
-  --color-ink-2: #52525B;
-  /* Meaningful small text (≈5:1 on white, AA). */
-  --color-meta: #6E6E73;
-  /* Decorative only (icons, separators, dots) — ≈3.3:1, never for readable text. */
-  --color-quiet: #8E8E93;
-  /* The ONE accent — Electric Cobalt. Reticle, focus ring, rare primary accent only. */
-  --color-accent: #0071E3;
-  --color-accent-hover: #0077ED;
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/* ── Dual-theme design tokens (explicit data-theme, never OS prefers-color-scheme) ── */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #FFFFFF;
+  --bg-subtle: #F7F7F9;
+  --bg-subtle-hover: #EFEFF2;
+  --bg-card: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --bg-glass: #FBFBFD;
+  --ink-primary: #0F0F11;
+  --ink-hover: #2A2A2E;
+  --ink-secondary: #52525B;
+  --ink-muted: #71717A;
+  /* Meaningful small metadata (≥ 4.5:1 on canvas) */
+  --ink-meta: #6E6E73;
+  /* Decorative only (icons, separators, dots) */
+  --ink-quiet: #8E8E93;
+  --border-hairline: rgba(15, 15, 17, 0.08);
+  --border-strong: rgba(15, 15, 17, 0.16);
+  --line: #0F0F11;
+  --accent: #0071E3;
+  --accent-hover: #0077ED;
+  --dot-rgb: 15, 15, 17;
+  --scroll-thumb: rgba(0, 0, 0, 0.14);
+
+  /* Raycast luminous border glow — Day */
+  --glow-border-color: rgba(0, 113, 227, 0.45);
+  --glow-sheen-color: rgba(255, 255, 255, 0.7);
+  --glow-halo-color: rgba(0, 113, 227, 0.06);
+  /* Pointer-following OUTER ambient halo (poster + stage) */
+  --glow-ambient-color: rgba(0, 113, 227, 0.10);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 0 0 1px rgba(15, 15, 17, 0.06), 0 8px 24px -10px rgba(15, 15, 17, 0.07);
+  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 0 0 1px rgba(15, 15, 17, 0.09), 0 24px 50px -16px rgba(15, 15, 17, 0.14);
+  --card-lift: -3px;
+  --beam-color: rgba(15, 15, 17, 1);
+  --beam-opacity: 0.07;
+  --tilt-sheen-a: rgba(255, 255, 255, 0.5);
+  --tilt-sheen-b: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #07080A;
+  --bg-subtle: #0D0F14;
+  --bg-subtle-hover: #151821;
+  --bg-card: #0F1117;
+  --bg-elevated: rgba(15, 17, 23, 0.82);
+  --bg-glass: #0F1117;
+  --ink-primary: #F5F5F7;
+  --ink-hover: #FFFFFF;
+  --ink-secondary: #A1A5B2;
+  --ink-muted: #6C707D;
+  --ink-meta: #8B8F9C;
+  --ink-quiet: #6C707D;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --line: #FFFFFF;
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --dot-rgb: 245, 245, 247;
+  --scroll-thumb: rgba(255, 255, 255, 0.16);
+
+  /* Raycast luminous border glow — Night */
+  --glow-border-color: rgba(255, 255, 255, 0.55);
+  --glow-sheen-color: rgba(255, 255, 255, 0.05);
+  --glow-halo-color: rgba(59, 130, 246, 0.14);
+  --glow-ambient-color: rgba(59, 130, 246, 0.14);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 16px 40px -12px rgba(0, 0, 0, 0.75);
+  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.11), 0 28px 64px -16px rgba(0, 0, 0, 0.92), 0 0 36px -8px rgba(59, 130, 246, 0.18);
+  --card-lift: -2px;
+  --beam-color: rgba(255, 255, 255, 1);
+  --beam-opacity: 0.14;
+  --tilt-sheen-a: rgba(255, 255, 255, 0.07);
+  --tilt-sheen-b: rgba(255, 255, 255, 0.02);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  /* Recessed surface */
+  --color-studio: var(--bg-subtle);
+  --color-studio-hover: var(--bg-subtle-hover);
+  /* Raised card surface */
+  --color-card: var(--bg-card);
+  /* Elevated glass surface */
+  --color-glass: var(--bg-glass);
+  /* Ink: primary · hover · secondary · meta (≥ AA) · quiet (decorative only) */
+  --color-ink: var(--ink-primary);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-2: var(--ink-secondary);
+  --color-meta: var(--ink-meta);
+  --color-quiet: var(--ink-quiet);
+  /* Theme-aware hairline base: use with an opacity modifier (border-line/[0.06]). */
+  --color-line: var(--line);
+  /* The ONE accent — Electric Cobalt (Day) / Raycast Blue (Night). */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+}
+
+@theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang TC", "Noto Sans TC", "Helvetica Neue", "Microsoft JhengHei", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
   scrollbar-gutter: stable;
-  background-color: #FFFFFF;
-  color: #0F0F11;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -39,7 +122,8 @@ body {
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
-  background-color: #FFFFFF;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   overflow-x: clip;
 }
 
@@ -48,8 +132,8 @@ h1, h2, h3, h4, button, input, select, textarea {
 }
 
 ::selection {
-  background-color: rgba(0, 113, 227, 0.18);
-  color: #0F0F11;
+  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--ink-primary);
 }
 
 section[id] {
@@ -84,11 +168,14 @@ html:lang(zh-TW) body {
 /* ── Quiet scrollbars for inner panes ───────────── */
 .soft-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.14) transparent;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 .soft-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
 .soft-scroll::-webkit-scrollbar-track { background: transparent; }
-.soft-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.14); border-radius: 3px; }
+.soft-scroll::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 3px; }
+
+/* Page scrollbar follows the theme */
+html { scrollbar-color: var(--scroll-thumb) var(--bg-canvas); }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -130,10 +217,10 @@ html:lang(zh-TW) body {
   section[id], [data-anchor] { scroll-margin-top: 80px; }
 }
 
-/* ── Optical depth system (pure white, physical light) ───────── */
+/* ── Optical depth system (physical light, Day + Night) ───────── */
 /* Stage: the hero dual-mode app window. */
 .surface-stage {
-  background-color: #FBFBFD;
+  background-color: var(--bg-glass);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 0 0 1px rgba(15, 15, 17, 0.06),
@@ -141,38 +228,56 @@ html:lang(zh-TW) body {
     0 16px 40px -12px rgba(15, 15, 17, 0.07),
     0 40px 80px -24px rgba(15, 15, 17, 0.05);
 }
-/* Card: Top 6 + Spatial Wall. */
-.surface-card {
-  background-color: #FFFFFF;
+[data-theme='dark'] .surface-stage {
   box-shadow:
-    0 0 0 1px rgba(15, 15, 17, 0.055),
-    0 2px 8px rgba(0, 0, 0, 0.02),
-    0 12px 28px -12px rgba(15, 15, 17, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 60px -18px rgba(0, 0, 0, 0.85),
+    0 60px 120px -40px rgba(0, 0, 0, 0.7);
+}
+/* Card: Top 6 + Spatial Wall + Manifesto. Top-lit specular rim + deep hardware shadow. */
+.surface-card {
+  background-color: var(--bg-card);
+  box-shadow: var(--card-shadow);
   transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .surface-card:hover,
 .group:hover > .surface-card,
+.rc-glow:hover > .surface-card,
+.rc-host:hover > .rc-glow > .surface-card,
 .surface-card:focus-within {
-  box-shadow:
-    0 0 0 1px rgba(15, 15, 17, 0.11),
-    0 20px 44px -16px rgba(15, 15, 17, 0.10);
+  box-shadow: var(--card-shadow-hover);
 }
-/* Recessed alabaster well (segmented controls, inner panes). */
+/* Recessed well (segmented controls, inner panes). */
 .surface-well {
-  background-color: #F7F7F9;
+  background-color: var(--bg-subtle);
   box-shadow: inset 0 1px 2px rgba(15, 15, 17, 0.04), inset 0 0 0 1px rgba(15, 15, 17, 0.04);
+}
+[data-theme='dark'] .surface-well {
+  background-color: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 /* Selected thumb inside a well. */
 .surface-thumb {
-  background-color: #FFFFFF;
+  background-color: var(--bg-card);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 0 0 1px rgba(15, 15, 17, 0.06),
     0 1px 3px rgba(15, 15, 17, 0.08);
 }
+[data-theme='dark'] .surface-thumb {
+  background-color: #1C1F28;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
 
-/* Tactile matte-black hardware button. */
+/* Tactile hardware button — matte obsidian (Day) / luminous porcelain (Night). */
 .btn-hardware {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: #0F0F11;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 55%);
   color: #FFFFFF;
@@ -182,15 +287,72 @@ html:lang(zh-TW) body {
     0 0 0 1px rgba(15, 15, 17, 0.9),
     0 2px 4px rgba(15, 15, 17, 0.12),
     0 10px 24px -10px rgba(15, 15, 17, 0.45);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+  transition: background-color 0.2s ease, box-shadow 0.25s ease, transform 0.12s ease;
 }
 .btn-hardware:hover:not(:disabled) { background-color: #26262A; }
 .btn-hardware:active:not(:disabled) {
-  transform: translateY(0.5px);
+  transform: translateY(0.5px) scale(0.98);
   box-shadow:
     inset 0 1px 2px rgba(0, 0, 0, 0.5),
     0 0 0 1px rgba(15, 15, 17, 0.9),
     0 1px 2px rgba(15, 15, 17, 0.12);
+}
+[data-theme='dark'] .btn-hardware {
+  background-color: #F5F5F7;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 60%);
+  color: #0B0C0F;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 15, 17, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 8px 24px -10px rgba(0, 0, 0, 0.9),
+    0 0 24px -8px rgba(255, 255, 255, 0.22);
+}
+[data-theme='dark'] .btn-hardware:hover:not(:disabled) { background-color: #FFFFFF; }
+[data-theme='dark'] .btn-hardware:active:not(:disabled) {
+  box-shadow:
+    inset 0 1px 3px rgba(15, 15, 17, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Diagonal glass light-sweep shimmer + luminous rim (primary CTA). */
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.34) 48%, rgba(255, 255, 255, 0.06) 56%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0s;
+}
+[data-theme='dark'] .btn-shimmer::after {
+  background: linear-gradient(115deg, transparent 30%, rgba(59, 130, 246, 0.22) 48%, rgba(255, 255, 255, 0.5) 52%, transparent 70%);
+}
+.btn-shimmer:hover:not(:disabled)::after {
+  transform: translateX(120%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-shimmer:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(0, 113, 227, 0.55),
+    0 0 0 4px rgba(0, 113, 227, 0.10),
+    0 14px 30px -12px rgba(15, 15, 17, 0.5);
+}
+[data-theme='dark'] .btn-shimmer:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 0 0 4px rgba(59, 130, 246, 0.22),
+    0 0 36px -6px rgba(59, 130, 246, 0.45),
+    0 12px 30px -12px rgba(0, 0, 0, 0.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer::after { display: none; }
 }
 
 /* Micro-typography: source labels + quiet metadata. */
@@ -199,7 +361,7 @@ html:lang(zh-TW) body {
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #6E6E73;
+  color: var(--ink-meta);
   line-height: 1.2;
 }
 
@@ -209,7 +371,12 @@ html:lang(zh-TW) body {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
 }
+/* Night: architectural ambient spotlight dome behind Hero & Stage. */
+[data-theme='dark'] .hero-backdrop {
+  background: radial-gradient(ellipse 70% 45% at 50% -5%, rgba(255, 255, 255, 0.06), rgba(59, 130, 246, 0.04) 40%, transparent 72%);
+}
 .hero-backdrop canvas { opacity: 0.25; }
+[data-theme='dark'] .hero-backdrop canvas { opacity: 0.16; }
 
 /* ── Marquee edge fade masks ─────────────────────── */
 .edge-fade {
@@ -229,6 +396,13 @@ html:lang(zh-TW) body {
     0 16px 40px -12px rgba(15, 15, 17, 0.08),
     0 40px 80px -24px rgba(15, 15, 17, 0.06);
 }
+[data-theme='dark'] .stage-live[data-running='true'] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(59, 130, 246, 0.45),
+    0 0 48px -12px rgba(59, 130, 246, 0.35),
+    0 24px 60px -18px rgba(0, 0, 0, 0.85);
+}
 
 /* ── Live Studio: flowing sheen on the pipeline progress bar ── */
 .sheen-flow {
@@ -243,9 +417,129 @@ html:lang(zh-TW) body {
   transform: translateX(-100%);
   animation: sheen-sweep 1.1s ease-in-out infinite;
 }
+[data-theme='dark'] .sheen-flow::after {
+  background: linear-gradient(100deg, transparent 0%, rgba(59, 130, 246, 0.55) 50%, transparent 100%);
+}
 @keyframes sheen-sweep {
   to { transform: translateX(100%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sheen-flow::after { animation: none !important; display: none; }
+}
+
+/* ══ Raycast Luminous Border Glow ══════════════════════════════
+   --mx / --my are written straight onto the node by usePointerGlow
+   (no React renders per frame). ::before = 1px masked luminous edge,
+   ::after = inner specular sheen + ambient halo. Both sit above
+   content (z-index 40), never intercept pointer events. */
+.rc-glow {
+  position: relative;
+  /* Own stacking context: the z-40 edge always paints above images,
+     stretched-link overlays and sheen layers inside the card. */
+  isolation: isolate;
+}
+.rc-glow::before,
+.rc-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Pointer position in this element's space; a lifted card shifts by --glow-dy. */
+  --gx: var(--mx, -999px);
+  --gy: calc(var(--my, -999px) - var(--glow-dy, 0px));
+}
+.rc-glow::before {
+  padding: 1px;
+  background: radial-gradient(320px circle at var(--gx) var(--gy), var(--glow-border-color), transparent 65%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.rc-glow::after {
+  background:
+    radial-gradient(240px circle at var(--gx) var(--gy), var(--glow-sheen-color), transparent 70%),
+    radial-gradient(520px circle at var(--gx) var(--gy), var(--glow-halo-color), transparent 72%);
+  mix-blend-mode: soft-light;
+}
+[data-theme='dark'] .rc-glow::after { mix-blend-mode: screen; }
+.rc-glow:hover::before,
+.rc-glow:hover::after,
+.rc-host:hover > .rc-glow::before,
+.rc-host:hover > .rc-glow::after,
+.rc-glow:focus-within::before,
+.rc-glow:focus-within::after {
+  opacity: 1;
+}
+/* Hover lift for discrete cards (Day −3px / Night −2px). The lift is driven by
+   the STATIONARY .rc-host wrapper, so the hit area and the measured rect never
+   move under the cursor. */
+.rc-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rc-host:hover > .rc-lift {
+  transform: translateY(var(--card-lift));
+  --glow-dy: var(--card-lift);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-host:hover > .rc-lift { transform: none; --glow-dy: 0px; }
+}
+/* Large frames (poster, stage): a wider luminous edge. */
+.rc-glow-frame::before {
+  background: radial-gradient(420px circle at var(--gx) var(--gy), var(--glow-border-color), transparent 65%);
+}
+/* Pointer-following OUTER ambient halo. Lives on the stationary, unclipped
+   wrapper (the frame inside keeps overflow-hidden), bleeds 48px past the frame
+   edges and sits behind it. Fine pointers only; the hero section clips x-overflow. */
+.rc-halo {
+  position: relative;
+  isolation: isolate;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rc-halo::before {
+    content: '';
+    position: absolute;
+    inset: -48px;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    background: radial-gradient(
+      560px circle at calc(var(--mx, -999px) + 48px) calc(var(--my, -999px) + 48px),
+      var(--glow-ambient-color),
+      transparent 70%
+    );
+  }
+  .rc-halo:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-halo::before { display: none; }
+}
+
+/* ══ Radar: live conic sweep beam ══════════════════════════ */
+.radar-beam {
+  position: absolute;
+  inset: 4%;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: var(--beam-opacity);
+  background: conic-gradient(from 0deg, transparent 0deg 280deg, var(--beam-color) 360deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 62%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 0%, #000 62%, transparent 72%);
+  animation: radar-sweep 10s linear infinite;
+}
+[data-theme='dark'] .radar-beam {
+  background: conic-gradient(from 0deg, transparent 0deg 270deg, rgba(59, 130, 246, 0.6) 330deg, var(--beam-color) 360deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-beam { animation: none !important; }
+}
+
+/* ══ Theme cross-fade for poster art ═══════════════════════ */
+.poster-layer {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }

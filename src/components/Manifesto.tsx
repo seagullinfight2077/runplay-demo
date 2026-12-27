@@ -4,6 +4,7 @@ import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
 import { Emblem } from './Logo'
 import { langs } from './Nav'
+import { RaycastGlowCard } from './RaycastGlow'
 
 const icons = { check: BadgeCheck, sliders: SlidersHorizontal, globe: Globe, refresh: RefreshCw } as const
 
@@ -37,15 +38,19 @@ function StandardStrip({ lang }: { lang: Lang }) {
                 whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={reduce ? { duration: 0 } : { duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="surface-card rounded-[20px] p-6 md:p-7"
+                className="min-w-0"
               >
-                <span className="surface-well flex h-10 w-10 items-center justify-center rounded-full">
-                  <Icon size={18} strokeWidth={1.6} className="text-ink" aria-hidden="true" />
-                </span>
-                <h3 className="mt-6 text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink">
-                  {tx(item.label, lang)}
-                </h3>
-                <p className="mt-2 text-pretty text-[15px] leading-relaxed text-ink-2">{tx(item.desc, lang)}</p>
+                <RaycastGlowCard radius={20} className="h-full">
+                  <div className="surface-card h-full rounded-[20px] p-6 md:p-7">
+                    <span className="surface-well flex h-10 w-10 items-center justify-center rounded-full">
+                      <Icon size={18} strokeWidth={1.6} className="text-ink" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-6 text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+                      {tx(item.label, lang)}
+                    </h3>
+                    <p className="mt-2 text-pretty text-[15px] leading-relaxed text-ink-2">{tx(item.desc, lang)}</p>
+                  </div>
+                </RaycastGlowCard>
               </motion.li>
             )
           })}
@@ -58,7 +63,7 @@ function StandardStrip({ lang }: { lang: Lang }) {
 function Footer({ lang }: { lang: Lang }) {
   const { setLang } = useLang()
   return (
-    <footer className="border-t border-[rgba(15,15,17,0.06)] bg-white px-4 pb-10 md:px-6">
+    <footer className="border-t border-line/[0.06] bg-canvas px-4 pb-10 md:px-6">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <Emblem className="h-6 w-6" />
@@ -72,7 +77,7 @@ function Footer({ lang }: { lang: Lang }) {
           <div className="-ml-3 flex items-center md:ml-0 md:-mr-3">
             {langs.map((l, i) => (
               <span key={l.code} className="flex items-center">
-                {i > 0 && <span className="text-[13px] text-black/20" aria-hidden="true">/</span>}
+                {i > 0 && <span className="text-[13px] text-line/20" aria-hidden="true">/</span>}
                 <button
                   type="button"
                   lang={l.code === 'zh-tw' ? 'zh-TW' : l.code}

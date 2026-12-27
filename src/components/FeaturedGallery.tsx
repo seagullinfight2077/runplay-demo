@@ -81,16 +81,19 @@ function FeaturedCard({
     <article className="surface-card relative flex h-full min-w-0 flex-col overflow-hidden rounded-[24px]">
       {/* Pure, uninterrupted sculpture — nothing pasted over the photography */}
       <div className="p-2">
-        <div className="h-[240px] overflow-hidden rounded-2xl bg-[#F5F5F7] sm:h-[300px]">
-          <img
-            src={cover(index)}
-            alt=""
-            width={1280}
-            height={800}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-          />
+        {/* Night: recessed museum vitrine so the white alabaster sculpture reads as an exhibit, not a white slab. */}
+        <div className="h-[240px] overflow-hidden rounded-2xl bg-[#F5F5F7] sm:h-[300px] dark:bg-[#14171F] dark:p-1.5 dark:shadow-[inset_0_2px_10px_rgba(0,0,0,0.6)] dark:ring-1 dark:ring-white/10">
+          <div className="h-full w-full overflow-hidden dark:rounded-[12px]">
+            <img
+              src={cover(index)}
+              alt=""
+              width={1280}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] dark:brightness-[0.92] dark:contrast-[1.04]"
+            />
+          </div>
         </div>
       </div>
 
@@ -109,7 +112,7 @@ function FeaturedCard({
         </h3>
         <p className="mt-1.5 line-clamp-1 text-[15px] leading-relaxed text-ink-2">{localSummary(item, lang)}</p>
         <div className="mt-auto pt-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(15,15,17,0.06)] pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/[0.06] pt-3">
             <button
               type="button"
               onClick={() => onSelect(item)}

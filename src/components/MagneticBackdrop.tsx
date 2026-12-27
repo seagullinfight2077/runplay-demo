@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useMediaQuery } from '../hooks/useMediaQuery'
+import { useTheme } from '../theme'
 
 /**
  * Hero backdrop: a whisper-soft studio dome (CSS) over a faint graphite dot
@@ -16,7 +17,6 @@ const SPACING = 26
 const RADIUS = 150
 const PUSH = 16
 const EASE = 0.14
-const BASE = 'rgba(15, 15, 17, 0.34)'
 
 export function MagneticBackdrop() {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -24,6 +24,8 @@ export function MagneticBackdrop() {
   // Live media-query subscriptions: the effect re-arms when either preference changes.
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
   const fine = useMediaQuery('(hover: hover) and (pointer: fine)')
+  // Re-arm on theme change so the dot ink follows Day / Night.
+  const { theme } = useTheme()
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -32,6 +34,9 @@ export function MagneticBackdrop() {
     if (!wrap || !canvas || !ctx) return
 
     const interactive = fine && !reduce
+    // Theme-aware dot ink (graphite on Day, porcelain on Night).
+    const rgb = theme === 'dark' ? '245, 245, 247' : '15, 15, 17'
+    const base = `rgba(${rgb}, 0.34)`
 
     let w = 0
     let h = 0
@@ -71,7 +76,7 @@ export function MagneticBackdrop() {
       let moving = false
       const lit: number[] = []
 
-      ctx.fillStyle = BASE
+      ctx.fillStyle = base
       ctx.beginPath()
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -119,7 +124,7 @@ export function MagneticBackdrop() {
         const x = px0 + c * SPACING + ox[i]
         const y = r * SPACING + SPACING / 2 + oy[i]
         const g = glow[i]
-        ctx.fillStyle = `rgba(15, 15, 17, ${0.34 + g * 0.5})`
+        ctx.fillStyle = `rgba(${rgb}, ${0.34 + g * 0.5})`
         ctx.beginPath()
         ctx.arc(x, y, 1.1 + g * 1.3, 0, Math.PI * 2)
         ctx.fill()
@@ -208,7 +213,7 @@ export function MagneticBackdrop() {
       window.removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)
     }
-  }, [reduce, fine])
+  }, [reduce, fine, theme])
 
   return (
     <div

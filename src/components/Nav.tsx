@@ -1,9 +1,10 @@
 import type { MouseEvent } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Search } from 'lucide-react'
+import { Moon, Search, Sun } from 'lucide-react'
 import { useLang, tx, ui } from '../i18n'
 import type { Lang } from '../i18n'
 import { Emblem } from './Logo'
+import { useTheme } from '../theme'
 
 export const langs: { code: Lang; label: string; name: string }[] = [
   { code: 'en', label: 'EN', name: 'English' },
@@ -38,7 +39,9 @@ export function Nav({
   onSearchOpen: () => void
 }) {
   const { lang, setLang } = useLang()
+  const { theme, toggleTheme } = useTheme()
   const reduce = useReducedMotion()
+  const night = theme === 'dark'
 
   const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
@@ -46,7 +49,7 @@ export function Nav({
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(15,15,17,0.06)] bg-white/[0.94] backdrop-blur-xl backdrop-saturate-150">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/[0.06] bg-[var(--bg-elevated)] backdrop-blur-xl backdrop-saturate-150">
       <nav
         aria-label={tx(ui.aria.primaryNav, lang)}
         className="relative mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 md:h-16 md:px-6"
@@ -59,7 +62,8 @@ export function Nav({
           onClick={e => { e.preventDefault(); onScrollToTop() }}
         >
           <Emblem className="h-7 w-7" />
-          <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">RunPlay</span>
+          {/* Wordmark yields on very narrow phones (<380px) so the controls never clip; the link keeps its aria-label. */}
+          <span className="hidden text-[17px] font-semibold tracking-[-0.02em] text-ink min-[380px]:inline">RunPlay</span>
         </a>
 
         {/* Desktop nav links */}
@@ -77,7 +81,7 @@ export function Nav({
           ))}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* ⌘K search trigger */}
           <button
             type="button"
@@ -90,6 +94,40 @@ export function Nav({
           >
             <Search size={14} aria-hidden="true" />
             <kbd className="hidden font-mono text-[11px] sm:inline">{shortcutLabel}</kbd>
+          </button>
+
+          {/* Day / Night theme switch — tactile pill with a spring-sliding thumb */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={tx(night ? ui.theme.toLight : ui.theme.toDark, lang)}
+            title={tx(night ? ui.theme.toLight : ui.theme.toDark, lang)}
+            data-theme-toggle
+            className="surface-well group/theme relative flex h-9 shrink-0 cursor-pointer items-center rounded-full p-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.97] transition-transform"
+          >
+            {(['light', 'dark'] as const).map(t => {
+              const on = theme === t
+              const Icon = t === 'light' ? Sun : Moon
+              return (
+                <span key={t} className="relative flex h-[30px] w-[28px] items-center justify-center sm:w-[32px]">
+                  {on && (
+                    <motion.span
+                      layoutId={reduce ? undefined : 'theme-pill'}
+                      className="surface-thumb absolute inset-0 rounded-full dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_0_0_1px_rgba(255,255,255,0.10),0_0_14px_-2px_rgba(59,130,246,0.55)]"
+                      transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }}
+                    />
+                  )}
+                  <Icon
+                    size={15}
+                    strokeWidth={on ? 2.1 : 1.7}
+                    aria-hidden="true"
+                    className={`relative z-10 transition-colors duration-300 ${
+                      on ? (t === 'light' ? 'text-[#B45309]' : 'text-ink') : 'text-meta group-hover/theme:text-ink'
+                    }`}
+                  />
+                </span>
+              )
+            })}
           </button>
 
           {/* Language switcher */}
@@ -108,16 +146,13 @@ export function Nav({
                   aria-pressed={active}
                   aria-label={l.name}
                   onClick={() => setLang(l.code)}
-                  className={`relative flex h-[30px] min-w-[36px] cursor-pointer items-center justify-center rounded-full px-2.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                  className={`relative flex h-[30px] min-w-[34px] cursor-pointer items-center justify-center rounded-full px-2 text-[12.5px] sm:min-w-[36px] sm:px-2.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
                     active ? 'text-ink' : 'text-ink-2 hover:text-ink'
                   }`}
                 >
-                  {active && reduce && (
-                    <span className="surface-thumb absolute inset-0 rounded-full" />
-                  )}
-                  {active && !reduce && (
+                  {active && (
                     <motion.span
-                      layoutId="lang-pill"
+                      layoutId={reduce ? undefined : 'lang-pill'}
                       className="surface-thumb absolute inset-0 rounded-full"
                       transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
                     />
@@ -131,7 +166,7 @@ export function Nav({
       </nav>
 
       {/* Mobile jump links */}
-      <nav aria-label={tx(ui.nav.mobileJump, lang)} className="border-t border-[rgba(15,15,17,0.04)] md:hidden">
+      <nav aria-label={tx(ui.nav.mobileJump, lang)} className="border-t border-line/[0.06] md:hidden dark:border-line/[0.09]">
         <ul className="mx-auto flex max-w-[1200px] items-center justify-center gap-1 px-2">
           {links.map(l => (
             <li key={l.href} className="min-w-0">

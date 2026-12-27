@@ -6,7 +6,8 @@ import { byHeat, pickStudioItems, formatDate } from '../data'
 import type { LiveData, LiveItem } from '../data'
 import { MagneticBackdrop } from './MagneticBackdrop'
 import { MagneticButton } from './MagneticButton'
-import { KineticHeadline } from './KineticHeadline'
+import { HeroPoster } from './HeroPoster'
+import { usePointerGlow } from './RaycastGlow'
 import { LiveSimulator, type SimPhase } from './LiveSimulator'
 import { PulseRadar } from './PulseRadar'
 
@@ -39,6 +40,7 @@ export function HeroStage({
   const [tourNonce, setTourNonce] = useState(0)
   const [phase, setPhase] = useState<SimPhase>('idle')
   const stageRef = useRef<HTMLDivElement>(null)
+  const { onPointerMove: onStageGlow } = usePointerGlow()
   const tabRefs = useRef<Record<Mode, HTMLButtonElement | null>>({ studio: null, radar: null })
 
   const studioItems = useMemo(() => pickStudioItems(data.items), [data.items])
@@ -109,58 +111,77 @@ export function HeroStage({
   ]
 
   return (
-    <section id="top" className="relative isolate px-4 pt-32 pb-16 md:px-6 md:pt-[7.5rem] md:pb-24">
+    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-x-clip pt-[7.75rem] pb-16 md:pt-24 md:pb-24">
       <MagneticBackdrop />
 
-      <div className="relative mx-auto max-w-4xl text-center">
-        {/* Whisper telemetry — derived from the real snapshot */}
-        <motion.p
-          {...enter(reduce, 0)}
-          className="mb-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[13px] text-meta"
-        >
-          <span>{telemetry}</span>
-          <span aria-hidden="true">·</span>
-          <time dateTime={data.generatedAt} title={snapshotFull}>
-            {snapshot}
-          </time>
-        </motion.p>
+      {/* Clean, crawlable title — the poster carries the visual RUN / PLAY headline. */}
+      <h1 id="hero-title" className="sr-only">
+        RunPlay — {tx(ui.hero.headline, lang)}
+      </h1>
 
-        <KineticHeadline />
-
-        <motion.p
-          {...enter(reduce, 0.12)}
-          className="mx-auto mt-5 max-w-[38rem] text-pretty break-keep md:max-w-[46rem] text-[16px] leading-relaxed text-ink-2 md:text-[17px]"
-        >
-          {tx(ui.hero.subheadline, lang)}
-        </motion.p>
-
-        <motion.div
-          {...enter(reduce, 0.2)}
-          className="mt-7 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4"
-        >
-          <MagneticButton
-            type="button"
-            onClick={runLive}
-            disabled={!canRun}
-            aria-disabled={!canRun || undefined}
-            title={canRun ? undefined : tx(ui.studio.empty, lang)}
-            className="btn-hardware inline-flex min-h-[46px] w-full max-w-[280px] cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-          >
-            <Play size={14} aria-hidden="true" />
-            {tx(ui.hero.ctaPrimary, lang)}
-          </MagneticButton>
-          <MagneticButton
-            type="button"
-            onClick={playDemo}
-            className="group/ghost inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {tx(ui.hero.ctaSecondary, lang)}
-            <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/ghost:translate-x-0.5" />
-          </MagneticButton>
+      {/* ── Editorial depth-masked RUN / PLAY poster ─────────────── */}
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <motion.div {...enter(reduce, 0)}>
+          <HeroPoster alt={{ day: tx(ui.hero.posterAltDay, lang), night: tx(ui.hero.posterAltNight, lang) }} />
         </motion.div>
+
+        {/* Museum-poster caption: telemetry + value proposition · hardware CTAs */}
+        <div className="mx-auto mt-4 flex flex-col items-center gap-4 text-center sm:mt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-1 lg:text-left">
+          <motion.div {...enter(reduce, 0.1)} className="min-w-0">
+            {/* Phones: proportional sans + tabular figures — monospace advance widths made
+                every space and CJK fallback glyph read as letter-spaced at 390px. */}
+            <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-sans text-[12.5px] tracking-normal tabular-nums text-meta sm:gap-x-2 sm:font-mono sm:text-[12px] sm:tracking-[0.01em] lg:justify-start">
+              <span className="inline-flex items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2">
+                <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                  {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />}
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                </span>
+                <span>{telemetry}</span>
+              </span>
+              <span className="inline-flex items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2">
+                <span aria-hidden="true">·</span>
+                <time dateTime={data.generatedAt} title={snapshotFull}>
+                  {snapshot}
+                </time>
+              </span>
+            </p>
+            <p className="mt-1.5 max-w-[40rem] text-pretty break-keep text-[16px] font-medium leading-snug tracking-[-0.01em] text-ink md:text-[17px]">
+              {tx(ui.hero.subheadline, lang)}
+            </p>
+          </motion.div>
+
+          <motion.div
+            {...enter(reduce, 0.18)}
+            className="flex w-full shrink-0 flex-col items-center justify-center gap-2 sm:w-auto sm:flex-row sm:gap-3"
+          >
+            <MagneticButton
+              type="button"
+              onClick={runLive}
+              disabled={!canRun}
+              aria-disabled={!canRun || undefined}
+              title={canRun ? undefined : tx(ui.studio.empty, lang)}
+              className="btn-hardware btn-shimmer inline-flex min-h-[46px] w-full max-w-[280px] cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            >
+              <Play size={14} aria-hidden="true" className="fill-current" />
+              {tx(ui.hero.ctaPrimary, lang)}
+            </MagneticButton>
+            <MagneticButton
+              type="button"
+              onClick={playDemo}
+              className="group/ghost inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {tx(ui.hero.ctaSecondary, lang)}
+              <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/ghost:translate-x-0.5" />
+            </MagneticButton>
+          </motion.div>
+        </div>
       </div>
 
+      <div className="px-4 md:px-6">
       {/* ── Unified Dual-Mode Flagship Stage ─────────────────────── */}
+      {/* Stationary, unclipped host: measures the pointer, holds --mx/--my (inherited
+          by the stage's glow edge) and paints the outer ambient halo. */}
+      <div onPointerMove={onStageGlow} className="rc-halo mx-auto mt-12 max-w-[1200px] md:mt-16">
       <motion.div
         ref={stageRef}
         id="studio"
@@ -169,15 +190,15 @@ export function HeroStage({
         aria-label={tx(ui.stage.label, lang)}
         {...enter(reduce, 0.3)}
         data-running={phase === 'running'}
-        className="surface-stage stage-live relative mx-auto mt-10 max-w-[1200px] overflow-hidden rounded-[22px] md:mt-12"
+        className="surface-stage stage-live rc-glow rc-glow-frame relative overflow-hidden rounded-[22px]"
       >
         {/* Window chrome: monochrome dots · title · segmented switcher */}
-        <div className="flex flex-col gap-2.5 border-b border-[rgba(15,15,17,0.06)] bg-white/70 px-3 py-2.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:px-4">
+        <div className="flex flex-col gap-2.5 border-b border-line/[0.06] bg-card/70 px-3 py-2.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex shrink-0 items-center gap-[7px]" aria-hidden="true">
-              <span className="h-[11px] w-[11px] rounded-full bg-[#E4E4E7] shadow-[inset_0_0_0_0.5px_rgba(15,15,17,0.12)]" />
-              <span className="h-[11px] w-[11px] rounded-full bg-[#E4E4E7] shadow-[inset_0_0_0_0.5px_rgba(15,15,17,0.12)]" />
-              <span className="h-[11px] w-[11px] rounded-full bg-[#E4E4E7] shadow-[inset_0_0_0_0.5px_rgba(15,15,17,0.12)]" />
+              <span className="h-[11px] w-[11px] rounded-full bg-[#E4E4E7] shadow-[inset_0_0_0_0.5px_rgba(15,15,17,0.12)] dark:bg-white/[0.12] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.14)]" />
+              <span className="h-[11px] w-[11px] rounded-full bg-[#E4E4E7] shadow-[inset_0_0_0_0.5px_rgba(15,15,17,0.12)] dark:bg-white/[0.12] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.14)]" />
+              <span className="h-[11px] w-[11px] rounded-full bg-[#E4E4E7] shadow-[inset_0_0_0_0.5px_rgba(15,15,17,0.12)] dark:bg-white/[0.12] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.14)]" />
             </span>
             <span className="truncate text-[12px] font-medium text-meta">
               {tx(ui.stage.liveFrom, lang).replace('{s}', String(data.sources.length))}
@@ -247,6 +268,8 @@ export function HeroStage({
           <PulseRadar items={top24} data={data} tourNonce={tourNonce} onSelectItem={onOpenRemix} />
         </div>
       </motion.div>
+      </div>
+      </div>
     </section>
   )
 }

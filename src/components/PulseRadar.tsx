@@ -150,14 +150,16 @@ export function PulseRadar({
             aria-describedby="radar-hint"
             className="relative aspect-square w-full"
           >
-            <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
+            {/* Live conic sweep beam (paused for reduced motion) */}
+            <div aria-hidden="true" className="radar-beam" />
+            <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full text-ink" aria-hidden="true">
               {/* Hairline concentric rings */}
               {[46, 34.5, 23, 11.5].map(r => (
-                <circle key={`r-${r}`} cx="50" cy="50" r={r} fill="none" stroke="rgba(15,15,17,0.07)" strokeWidth="0.2" />
+                <circle key={`r-${r}`} cx="50" cy="50" r={r} fill="none" stroke="currentColor" strokeOpacity={0.07} strokeWidth="0.2" />
               ))}
               {/* Crosshair */}
-              <line x1="2" y1="50" x2="98" y2="50" stroke="rgba(15,15,17,0.05)" strokeWidth="0.15" />
-              <line x1="50" y1="2" x2="50" y2="98" stroke="rgba(15,15,17,0.05)" strokeWidth="0.15" />
+              <line x1="2" y1="50" x2="98" y2="50" stroke="currentColor" strokeOpacity={0.05} strokeWidth="0.15" />
+              <line x1="50" y1="2" x2="50" y2="98" stroke="currentColor" strokeOpacity={0.05} strokeWidth="0.15" />
               {/* Bezel: 72 precision ticks, every 6th long */}
               {Array.from({ length: 72 }, (_, k) => {
                 const a = (k / 72) * Math.PI * 2
@@ -171,7 +173,8 @@ export function PulseRadar({
                     y1={50 + Math.sin(a) * r1}
                     x2={50 + Math.cos(a) * r2}
                     y2={50 + Math.sin(a) * r2}
-                    stroke={long ? 'rgba(15,15,17,0.22)' : 'rgba(15,15,17,0.10)'}
+                    stroke="currentColor"
+                    strokeOpacity={long ? 0.22 : 0.1}
                     strokeWidth={long ? 0.22 : 0.15}
                   />
                 )
@@ -179,8 +182,8 @@ export function PulseRadar({
               {/* Axis ticks */}
               {[15, 26.5, 38, 62, 73.5, 85].map(t => (
                 <g key={`t-${t}`}>
-                  <line x1={t} y1="49.2" x2={t} y2="50.8" stroke="rgba(15,15,17,0.14)" strokeWidth="0.15" />
-                  <line x1="49.2" y1={t} x2="50.8" y2={t} stroke="rgba(15,15,17,0.14)" strokeWidth="0.15" />
+                  <line x1={t} y1="49.2" x2={t} y2="50.8" stroke="currentColor" strokeOpacity={0.14} strokeWidth="0.15" />
+                  <line x1="49.2" y1={t} x2="50.8" y2={t} stroke="currentColor" strokeOpacity={0.14} strokeWidth="0.15" />
                 </g>
               ))}
               {!reduce && (
@@ -189,12 +192,12 @@ export function PulseRadar({
                   y1="50"
                   x2="50"
                   y2="4"
-                  stroke="rgba(15,15,17,0.10)"
+                  stroke="currentColor" strokeOpacity={0.10}
                   strokeWidth="0.25"
                   className="origin-center animate-[radar-sweep_10s_linear_infinite]"
                 />
               )}
-              <circle cx="50" cy="50" r="0.45" fill="#0F0F11" />
+              <circle cx="50" cy="50" r="0.45" fill="currentColor" />
               {/* Hairline from the core to the locked node */}
               {nodes[activeIdx] && (
                 <line
@@ -202,7 +205,7 @@ export function PulseRadar({
                   y1="50"
                   x2={nodes[activeIdx].x}
                   y2={nodes[activeIdx].y}
-                  stroke="rgba(15,15,17,0.22)"
+                  stroke="currentColor" strokeOpacity={0.22}
                   strokeWidth="0.18"
                   strokeDasharray="0.6 0.8"
                 />
@@ -213,7 +216,7 @@ export function PulseRadar({
               const active = i === activeIdx
               const hit = Math.max(n.size, 28)
               // Graphite → obsidian as heat rises (monochrome, no hue).
-              const ink = `rgba(15, 15, 17, ${(0.38 + (n.item.heatScore / 100) * 0.5).toFixed(2)})`
+              const ink = `rgba(var(--dot-rgb), ${(0.38 + (n.item.heatScore / 100) * 0.5).toFixed(2)})`
               return (
                 <button
                   key={n.item.id}
@@ -239,7 +242,7 @@ export function PulseRadar({
                   <span
                     className="absolute left-1/2 top-1/2 rounded-full transition-transform duration-300"
                     style={{
-                      backgroundColor: active ? '#0F0F11' : ink,
+                      backgroundColor: active ? 'var(--ink-primary)' : ink,
                       width: n.size,
                       height: n.size,
                       transform: 'translate(-50%, -50%)',
@@ -265,7 +268,7 @@ export function PulseRadar({
             type="button"
             aria-pressed={touring}
             onClick={() => setTouring(t => !t)}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[rgba(15,15,17,0.10)] bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-line/[0.10] bg-card px-4 text-[13px] font-medium text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {touring ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
             {tx(touring ? ui.radar.pauseTour : ui.radar.playTour, lang)}

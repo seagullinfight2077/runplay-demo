@@ -298,7 +298,7 @@ export function CommandIsland({
         <motion.div
           key="palette-dim"
           aria-hidden="true"
-          className="fixed inset-0 z-[55] bg-[rgba(15,15,17,0.14)] backdrop-blur-[3px]"
+          className="fixed inset-0 z-[55] bg-[rgba(15,15,17,0.14)] backdrop-blur-[3px] dark:bg-black/60"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -327,11 +327,11 @@ export function CommandIsland({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.985, y: -6 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="surface-stage pointer-events-auto flex w-full max-w-[600px] flex-col overflow-hidden rounded-[22px] bg-white/95 backdrop-blur-xl backdrop-saturate-150"
+            className="surface-stage pointer-events-auto flex w-full max-w-[600px] flex-col overflow-hidden rounded-[22px] bg-card/95 backdrop-blur-xl backdrop-saturate-150"
             style={{ maxHeight: vv ? `${vv.maxH}px` : 'min(72vh, 560px)' }}
           >
             {/* Search */}
-            <div className="flex items-center gap-2 border-b border-[rgba(15,15,17,0.06)] px-4 py-2">
+            <div className="flex items-center gap-2 border-b border-line/[0.06] px-4 py-2">
               <Search size={17} className="shrink-0 text-quiet" aria-hidden="true" />
               <input
                 ref={inputRef}
@@ -367,7 +367,7 @@ export function CommandIsland({
                   <X size={16} aria-hidden="true" />
                 </button>
               )}
-              <kbd className="hidden shrink-0 rounded-md border border-[rgba(15,15,17,0.08)] px-1.5 py-0.5 font-mono text-[11px] text-meta sm:inline-block" aria-hidden="true">
+              <kbd className="hidden shrink-0 rounded-md border border-line/[0.08] px-1.5 py-0.5 font-mono text-[11px] text-meta sm:inline-block" aria-hidden="true">
                 esc
               </kbd>
             </div>
@@ -403,7 +403,7 @@ export function CommandIsland({
                     onPointerMove={() => i !== active && setActiveIdx(i)}
                     onClick={() => choose(item)}
                     className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
-                      sel ? 'bg-[#F7F7F9] shadow-[inset_0_0_0_1px_rgba(15,15,17,0.06)]' : ''
+                      sel ? 'bg-studio shadow-[inset_0_0_0_1px_var(--border-hairline)]' : ''
                     }`}
                   >
                     <span className="min-w-0 flex-1">
@@ -425,7 +425,7 @@ export function CommandIsland({
             </ul>
 
             {/* Hints */}
-            <div className="hidden items-center gap-4 border-t border-[rgba(15,15,17,0.06)] px-4 py-2 text-[11.5px] text-meta sm:flex" aria-hidden="true">
+            <div className="hidden items-center gap-4 border-t border-line/[0.06] px-4 py-2 text-[11.5px] text-meta sm:flex" aria-hidden="true">
               <span>
                 <kbd className="font-mono">↑↓</kbd> {tx(ui.island.hintNavigate, lang)}
               </span>

@@ -1,10 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FFFFFF" />
+    <script>
+      /* Pre-paint theme (no flash): ?theme= → localStorage(runplay-theme) → light. Mirrors src/theme.tsx. */
+      (function () {
+        var t = null
+        try {
+          var p = (new URLSearchParams(location.search).get('theme') || '').toLowerCase()
+          if (p === 'dark' || p === 'light') t = p
+        } catch (e) {}
+        if (!t) {
+          try {
+            var s = localStorage.getItem('runplay-theme')
+            if (s === 'dark' || s === 'light') t = s
+          } catch (e) {}
+        }
+        t = t || 'light'
+        var d = document.documentElement
+        d.setAttribute('data-theme', t)
+        d.style.colorScheme = t
+        if (t === 'dark') {
+          d.style.backgroundColor = '#07080A'
+          var icon = document.querySelector('link[rel="icon"]')
+          if (icon) icon.setAttribute('href', './favicon-night.png')
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', '#07080A')
+        }
+      })()
+    </script>
     <meta name="description" content="Real-time global AI signals scanned daily from GitHub, Hacker News, Hugging Face, Dev.to, and Zenn. Remix and run in seconds." />
     <title>RunPlay — AI that actually works for you</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

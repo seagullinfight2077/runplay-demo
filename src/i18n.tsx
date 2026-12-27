@@ -17,7 +17,7 @@ function syncLangToUrl(l: Lang) {
   try {
     const url = new URL(window.location.href)
     url.searchParams.set('lang', l)
-    window.history.replaceState(null, '', url)
+    window.history.replaceState(window.history.state, '', url)
   } catch { /* ignore */ }
 }
 
@@ -112,6 +112,22 @@ export const ui = {
     runPlaybook: { en: 'Run Playbook →', 'zh-tw': '一鍵 Run 起來 →', es: 'Run Playbook →' } as T,
     openOriginal: { en: 'Original', 'zh-tw': '原始來源', es: 'Original' } as T,
     legendLabel: { en: 'Live platforms', 'zh-tw': '即時平台', es: 'Plataformas en vivo' } as T,
+    posterAltDay: {
+      en: 'RunPlay editorial poster, Day edition: giant RUN / PLAY letters on white, cut away to reveal a cosmic singularity — a black hole ringed by swirling blue and golden light — with a flowing brushed black-titanium ribbon sculpture in front. Discover · Remix · Automate · Run.',
+      'zh-tw': 'RunPlay 主視覺海報（日間版）：白底上的巨大 RUN / PLAY 字母，字體鏤空透出宇宙奇點——被藍金色漩渦光流環繞的黑洞，前方是一座流線型的黑色拉絲鈦金屬緞帶雕塑。探索 · 混搭 · 自動化 · Run。',
+      es: 'Póster editorial de RunPlay, edición Día: letras gigantes RUN / PLAY sobre blanco que dejan ver una singularidad cósmica —un agujero negro rodeado de remolinos de luz azul y dorada— con una escultura fluida de cinta de titanio negro cepillado al frente. Descubre · Remezcla · Automatiza · Run.',
+    } as T,
+    posterAltNight: {
+      en: 'RunPlay editorial poster, Night edition: giant RUN / PLAY letters on black, cut away to reveal a black hole with a glowing golden accretion disk, with a flowing white stone ribbon sculpture in front. Discover · Remix · Automate · Run.',
+      'zh-tw': 'RunPlay 主視覺海報（夜間版）：黑底上的巨大 RUN / PLAY 字母，字體鏤空透出帶有金色發光吸積盤的黑洞，前方是一座流線型的白色石材緞帶雕塑。探索 · 混搭 · 自動化 · Run。',
+      es: 'Póster editorial de RunPlay, edición Noche: letras gigantes RUN / PLAY sobre negro que dejan ver un agujero negro con un disco de acreción dorado y luminoso, con una escultura fluida de cinta de piedra blanca al frente. Descubre · Remezcla · Automatiza · Run.',
+    } as T,
+  },
+  theme: {
+    toDark: { en: 'Switch to Night mode', 'zh-tw': '切換為夜間模式', es: 'Cambiar al modo noche' } as T,
+    toLight: { en: 'Switch to Day mode', 'zh-tw': '切換為日間模式', es: 'Cambiar al modo día' } as T,
+    day: { en: 'Day', 'zh-tw': '日間', es: 'Día' } as T,
+    night: { en: 'Night', 'zh-tw': '夜間', es: 'Noche' } as T,
   },
   stage: {
     label: { en: 'RunPlay flagship stage', 'zh-tw': 'RunPlay 旗艦舞台', es: 'Escenario insignia de RunPlay' } as T,

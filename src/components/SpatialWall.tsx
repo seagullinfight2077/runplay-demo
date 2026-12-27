@@ -16,6 +16,7 @@ import {
 } from '../data'
 import type { LiveItem, LiveData, Source, Category } from '../data'
 import { SourceLabel, HeatMeta } from './Meta'
+import { RaycastGlowCard } from './RaycastGlow'
 
 type View = 'wall' | 'index'
 
@@ -289,11 +290,13 @@ function WallGrid({
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className={`min-w-0 ${colSpanClass(idx)}`}
             >
-              {hero ? (
-                <HeroCard item={item} lang={lang} onClick={() => onSelectItem(item)} />
-              ) : (
-                <StandardCard item={item} lang={lang} onClick={() => onSelectItem(item)} />
-              )}
+              <RaycastGlowCard radius={20} className="h-full">
+                {hero ? (
+                  <HeroCard item={item} lang={lang} onClick={() => onSelectItem(item)} />
+                ) : (
+                  <StandardCard item={item} lang={lang} onClick={() => onSelectItem(item)} />
+                )}
+              </RaycastGlowCard>
             </motion.div>
           )
         })}
@@ -334,7 +337,7 @@ function HeroCard({
           <button
             type="button"
             onClick={onClick}
-            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
+            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
           >
             {title}
           </button>
@@ -344,7 +347,7 @@ function HeroCard({
         </p>
 
         <div className="mt-auto pt-6">
-          <div className="flex items-center justify-between gap-3 border-t border-[rgba(15,15,17,0.06)] pt-3">
+          <div className="flex items-center justify-between gap-3 border-t border-line/[0.06] pt-3">
             <span className="text-[14px] font-medium text-ink-2 transition-colors group-hover:text-ink">
               {tx(ui.wall.runPlaybook, lang)} <span aria-hidden="true">→</span>
             </span>
@@ -397,7 +400,7 @@ function StandardCard({
           <button
             type="button"
             onClick={onClick}
-            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
+            className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card after:absolute after:inset-0 after:z-10 after:rounded-[20px] after:content-['']"
           >
             {title}
           </button>
@@ -428,7 +431,7 @@ function FastIndex({
   return (
     <div className="surface-card mt-10 overflow-hidden rounded-[20px]">
       {/* Desktop header */}
-      <div className="meta-label hidden border-b border-[rgba(15,15,17,0.06)] bg-studio px-5 py-3 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
+      <div className="meta-label hidden border-b border-line/[0.06] bg-studio px-5 py-3 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
         <span>#</span>
         <span>{tx(ui.drawer.source, lang)}</span>
         <span>{tx(ui.wall.thTitle, lang)}</span>
@@ -468,7 +471,7 @@ function FastIndexRow({
   const summary = localSummary(item, lang)
 
   return (
-    <li className="border-b border-[rgba(15,15,17,0.05)] last:border-b-0">
+    <li className="border-b border-line/[0.05] last:border-b-0">
       {/* Desktop row */}
       <div className="hidden items-center gap-0 px-5 py-3 transition-colors hover:bg-studio/70 md:grid md:grid-cols-[2.5rem_7.5rem_1fr_7rem_7.5rem_3.5rem_4.5rem]">
         <span className="font-mono text-[12px] tabular-nums text-meta">{String(rank).padStart(2, '0')}</span>
@@ -509,7 +512,7 @@ function FastIndexRow({
           <button
             type="button"
             onClick={onSelect}
-            className="flex h-8 cursor-pointer items-center rounded-lg border border-[rgba(15,15,17,0.10)] bg-white px-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
+            className="flex h-8 cursor-pointer items-center rounded-lg border border-line/[0.10] bg-card px-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-studio focus-visible:outline-2 focus-visible:outline-accent"
           >
             Run
           </button>
