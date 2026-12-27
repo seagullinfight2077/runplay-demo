@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark" style="color-scheme: dark; background-color: #07080A">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="icon" type="image/png" href="./favicon-night.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#07080A" />
     <script>
-      /* Pre-paint theme (no flash): ?theme= → localStorage(runplay-theme) → light. Mirrors src/theme.tsx. */
+      /* Pre-paint theme (no flash): ?theme= → localStorage(runplay-theme) → dark (Night is the default).
+         Static markup above ships Night; Day swaps attribute, colour, favicon and theme-color here.
+         Mirrors src/theme.tsx initialTheme() — keep the two in sync. */
       (function () {
         var t = null
         try {
@@ -19,16 +21,47 @@
             if (s === 'dark' || s === 'light') t = s
           } catch (e) {}
         }
-        t = t || 'light'
+        t = t || 'dark'
         var d = document.documentElement
         d.setAttribute('data-theme', t)
         d.style.colorScheme = t
-        if (t === 'dark') {
-          d.style.backgroundColor = '#07080A'
-          var icon = document.querySelector('link[rel="icon"]')
-          if (icon) icon.setAttribute('href', './favicon-night.png')
-          var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', '#07080A')
+        var light = t === 'light'
+        d.style.backgroundColor = light ? '#FFFFFF' : '#07080A'
+        var icon = document.querySelector('link[rel="icon"]')
+        if (icon) icon.setAttribute('href', light ? './favicon.png' : './favicon-night.png')
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', light ? '#FFFFFF' : '#07080A')
+        /* Night only: start the black hole poster (also the .bh-stage CSS underlay) now,
+           not after the JS bundle — one per breakpoint, relative so the Pages base works —
+           and paint it as a temporary cover background on <html> so the black hole is on
+           screen before any JS runs. The engine removes it once .bh-stage is mounted
+           (theme.tsx removes it on a switch to Day). Day never gets either. */
+        if (!light) {
+          var mobile = false
+          try { mobile = window.matchMedia('(max-width: 767.98px)').matches } catch (e) {}
+          var ds = d.style
+          d.setAttribute('data-bh-prepaint', '')
+          ds.backgroundImage = 'url("./art/blackhole-scroll/poster-' + (mobile ? 'mobile' : 'desktop') + '.webp")'
+          ds.backgroundSize = 'cover'
+          ds.backgroundPosition = 'center'
+          ds.backgroundRepeat = 'no-repeat'
+          ds.backgroundAttachment = 'fixed'
+          ds.minHeight = '100%'
+          var posters = [
+            ['poster-desktop', '(min-width: 768px)'],
+            ['poster-mobile', '(max-width: 767.98px)']
+          ]
+          for (var i = 0; i < posters.length; i++) {
+            var l = document.createElement('link')
+            l.rel = 'preload'
+            l.as = 'image'
+            l.type = 'image/webp'
+            l.media = posters[i][1]
+            l.setAttribute('fetchpriority', 'high')
+            l.setAttribute('data-bh-preload', '')
+            l.href = './art/blackhole-scroll/' + posters[i][0] + '.webp'
+            document.head.appendChild(l)
+          }
         }
       })()
     </script>
@@ -37,12 +70,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/runplay-demo/assets/index-Ddho2_T6.js"></script>
+    <script type="module" crossorigin src="/runplay-demo/assets/index-DQeyzWzI.js"></script>
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/rolldown-runtime-Dl_DZoUm.js">
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/react-D5entB1X.js">
-    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/motion-BTwDO7Cg.js">
+    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/motion-DB3z8UvS.js">
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/vendor-Bp4bFmbg.js">
-    <link rel="stylesheet" crossorigin href="/runplay-demo/assets/index-DiQMjJJg.css">
+    <link rel="stylesheet" crossorigin href="/runplay-demo/assets/index-TUEdMipW.css">
   </head>
   <body>
     <div id="root"></div>
