@@ -31,38 +31,14 @@
         if (icon) icon.setAttribute('href', light ? './favicon.png' : './favicon-night.png')
         var meta = document.querySelector('meta[name="theme-color"]')
         if (meta) meta.setAttribute('content', light ? '#FFFFFF' : '#07080A')
-        /* Night only: start the black hole poster (also the .bh-stage CSS underlay) now,
-           not after the JS bundle — one per breakpoint, relative so the Pages base works —
-           and paint it as a temporary cover background on <html> so the black hole is on
-           screen before any JS runs. The engine removes it once .bh-stage is mounted
-           (theme.tsx removes it on a switch to Day). Day never gets either. */
-        if (!light) {
-          var mobile = false
-          try { mobile = window.matchMedia('(max-width: 767.98px)').matches } catch (e) {}
-          var ds = d.style
-          d.setAttribute('data-bh-prepaint', '')
-          ds.backgroundImage = 'url("./art/blackhole-scroll/poster-' + (mobile ? 'mobile' : 'desktop') + '.webp")'
-          ds.backgroundSize = 'cover'
-          ds.backgroundPosition = 'center'
-          ds.backgroundRepeat = 'no-repeat'
-          ds.backgroundAttachment = 'fixed'
-          ds.minHeight = '100%'
-          var posters = [
-            ['poster-desktop', '(min-width: 768px)'],
-            ['poster-mobile', '(max-width: 767.98px)']
-          ]
-          for (var i = 0; i < posters.length; i++) {
-            var l = document.createElement('link')
-            l.rel = 'preload'
-            l.as = 'image'
-            l.type = 'image/webp'
-            l.media = posters[i][1]
-            l.setAttribute('fetchpriority', 'high')
-            l.setAttribute('data-bh-preload', '')
-            l.href = './art/blackhole-scroll/' + posters[i][0] + '.webp'
-            document.head.appendChild(l)
-          }
-        }
+        /* Start the active edition's static hero poster now (never the other theme's art). */
+        var l = document.createElement('link')
+        l.rel = 'preload'
+        l.as = 'image'
+        l.type = 'image/webp'
+        l.setAttribute('fetchpriority', 'high')
+        l.href = './art/hero-poster-' + (light ? 'day' : 'night') + '.webp'
+        document.head.appendChild(l)
       })()
     </script>
     <meta name="description" content="Real-time global AI signals scanned daily from GitHub, Hacker News, Hugging Face, Dev.to, and Zenn. Remix and run in seconds." />
@@ -70,12 +46,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/runplay-demo/assets/index-DQNiI2ST.js"></script>
+    <script type="module" crossorigin src="/runplay-demo/assets/index-DUpnhrDG.js"></script>
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/rolldown-runtime-Dl_DZoUm.js">
     <link rel="modulepreload" crossorigin href="/runplay-demo/assets/react-D5entB1X.js">
-    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/motion-DB3z8UvS.js">
-    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/vendor-Bp4bFmbg.js">
-    <link rel="stylesheet" crossorigin href="/runplay-demo/assets/index-D198Jkou.css">
+    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/motion-BTwDO7Cg.js">
+    <link rel="modulepreload" crossorigin href="/runplay-demo/assets/vendor-Dzpt-5Qj.js">
+    <link rel="stylesheet" crossorigin href="/runplay-demo/assets/index-CD2hqi7j.css">
   </head>
   <body>
     <div id="root"></div>
